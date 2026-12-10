@@ -1,0 +1,91 @@
+name: Sync RenMotor Pages frontend
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,37 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-pages.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: renmotor-pages-mirror
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout Vercel mirror
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+      - name: Read canonical public frontend
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch main https://github.com/renmotor-tw/renmotor-tw.github.io.git "$RUNNER_TEMP/renmotor-pages"
+          python - <<'PY'
+          import json, os, shutil, subprocess
+          from pathlib import Path, PurePosixPath
+
+          source = Path(os.environ["RUNNER_TEMP"]) / "renmotor-pages"
+          target = Path("public")
+          target.mkdir(exist_ok=True)
+          manifest = Path(".renmotor-pages-mirror.json")
+          allowed = {".html", ".css", ".js", ".png", ".jpg", ".jpeg", ".webp", ".svg", ".ico", ".gif", ".avif", ".woff", ".woff2", ".ttf", ".txt", ".xml", ".webmanifest"}
+          dirs = {"assets", "images", "img", "fonts", "icons", "admin"}
+          extra = {"manifest.json"}
+          excluded = {"vehicles.json", "sync-status.json", "package.json", "package-lock.json", "vercel.json"}
+
+          def eligible(name):
+              p = PurePosixPath(name)
+              if p.is_absolute() or any(part.startswith(".") or part in {"..", "node_modules", "archive", "archives", "backup", "backups", "tests"} for part in p.parts):
+                  return False
+              if len(p.parts) > 1 and p.parts[0] not in dirs:
+                  return False
+              if p.name in excluded or p.name.startswith(("test_", "test-", "backup-")) or ".test." in p.name or ".spec." in p.name:
+                  return False
+              return p.suffix.lower() in allowed or p.name in extra
+
+          raw = subprocess.check_output(["git", "-C", str(source), "ls-files", "-z"])
+          names = sorted(name.decode("utf-8") for name in raw.split(b"\0") if name and eligible(name.decode("utf-8")))
+          required = {"index.html", "app.js", "styles.css", "purchase-campaign.js", "referral.html", "installment.html"}
+          if not required.issubset(names):
+              raise SystemExit("Canonical frontend incomplete; refusing to change mirror")
+
+          for name in names:
+              src = source / name
+              dst = target / name
+              if not src.is_file() or src.is_symlink():
+                  raise SystemExit(f"Unexpected source file: {name}")
+              if not dst.resolve().is_relative_to(target.resolve()) or dst.is_symlink():
+                  raise SystemExit(f"Unsafe mirror path: {name}")
+              dst.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copyfile(src, dst)
+
+          previous = json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else []
+          for name in set(previous) - set(names):
+              dst = target / name
+              if eligible(name) and dst.resolve().is_relative_to(target.resolve()) and dst.is_file() and not dst.is_symlink():
+                  dst.unlink()
+
+          manifest.write_text(json.dumps(names, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(f"Mirrored {len(names)} public frontend assets; inventory stays on live rewrite.")
+          PY
+      - name: Commit only changed frontend files
+        run: |
+          set -euo pipefail
+          git add -- public .renmotor-pages-mirror.json
+          if git diff --cached --quiet; then
+            echo "Frontend already matches canonical source"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync public frontend from canonical GitHub Pages"
+          git push origin HEAD:main
