@@ -7,6 +7,10 @@
     {
       "source": "/vehicles.json",
       "destination": "https://renmotor-tw.github.io/vehicles.json"
+    },
+    {
+      "source": "/sync-status.json",
+      "destination": "https://renmotor-tw.github.io/sync-status.json"
     }
   ]
 }
