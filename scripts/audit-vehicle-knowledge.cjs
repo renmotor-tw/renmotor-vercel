@@ -1,0 +1,3 @@
+// Node 18+: node scripts/audit-vehicle-knowledge.cjs [URL or local inventory JSON]
+const fs=require('node:fs');const path=require('node:path');const engine=require('../public/vehicle-knowledge/engine.js');const catalog=require('../public/vehicle-knowledge/catalog.json');
+(async()=>{const source=process.argv[2]||'https://renmotor-tw.github.io/vehicles.json';const rows=source.startsWith('https://')?await fetch(source).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}):JSON.parse(fs.readFileSync(source,'utf8'));if(!Array.isArray(rows))throw Error('Invalid inventory');console.log(JSON.stringify({generatedAt:new Date().toISOString(),...engine.build(catalog).audit(rows)},null,2))})().catch(e=>{console.error(e);process.exitCode=1});
