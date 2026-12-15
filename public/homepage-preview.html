@@ -25,7 +25,7 @@
 <script defer src="./i18n-site.js?v=4ca8f32e6eef"></script>
 <script defer src="./i18n-finance.js?v=9079f96e14dc"></script>
 <script defer src="./i18n.js?v=afd8d412afe9"></script>
-<link rel="stylesheet" href="./homepage-preview.css?v=2">
+<link rel="stylesheet" href="./homepage-preview.css?v=3">
 </head>
 <body class="homepage-preview"><div class="preview-flag">阿人車庫首頁設計預覽 · 非正式網站 · 使用現有公開車庫資料</div>
 <header><div id="ren-language-root" class="ren-language-root"></div><div class="wrap nav">
@@ -50,10 +50,18 @@
 </div></header>
 <main>
 <section class="hero"><div class="wrap hero-grid preview-hero-grid">
-<div class="preview-intro"><div class="eyebrow">PRE-OWNED MOTORCYCLE GARAGE</div><h1>找到你的<br><span>下一台。</span></h1><p>不知道該從哪台車開始看？說說你的騎乘需求和預算，阿人陪你一起找到適合自己的車。</p><div class="hero-actions"><a class="btn primary" href="#quickFind">幫我找車 ↘</a><a class="btn ghost" href="#inventory">直接逛全部車款</a></div><div class="preview-trust"><span>✓ 真實車況資訊</span><span>✓ 透明價格</span><span>✓ 賞車諮詢</span></div></div>
-<div class="preview-feature" id="previewCarousel"><div class="preview-feature-tabs" role="group" aria-label="推薦分類"><button type="button" data-feature="latest" aria-pressed="true">🔥 最新上架</button><button type="button" data-feature="popular" aria-pressed="false">✨ 阿人精選</button></div><div class="preview-photo"><img id="previewHeroImage" src="https://cdn.store-assets.com/s/1336053/i/114997314.jpeg" alt="現有車庫實車照片"><span class="preview-photo-tag" id="previewFeatureTag">最新上架 · 實車展示</span><button type="button" class="preview-slide-arrow prev" id="previewPrev" aria-label="上一台">‹</button><button type="button" class="preview-slide-arrow next" id="previewNext" aria-label="下一台">›</button></div><div class="preview-feature-caption"><div><div class="eyebrow" id="previewHeroStore">公開商城車款</div><strong id="previewHeroName">載入現有車款中…</strong><p id="previewHeroPrice"></p></div><button id="previewHeroDetail" class="btn ghost" type="button" disabled>查看車款 ↗</button></div><div class="preview-carousel-footer"><span id="previewFeatureInfo">載入實車資料中…</span><span id="previewSlideCount">—</span><button type="button" id="previewPause" aria-label="暫停輪播">暫停</button></div></div>
+<div class="preview-intro"><div class="eyebrow">PRE-OWNED MOTORCYCLE GARAGE</div><h1>找到你的<br><span>下一台。</span></h1><p>每一台車，都值得被好好介紹。用清楚的車況資訊、透明的價格與實在的服務，陪你找到適合自己的騎乘夥伴。</p>
+  <div class="hero-actions"><a class="btn primary" href="#inventory">瀏覽現有車款 ↘</a><a class="btn ghost" href="#faq">購車常見問題</a></div>
+  <div class="stats"><div class="stat"><strong>REAL</strong><span>真實車況資訊</span></div><div class="stat"><strong>CARE</strong><span>用心整理每台車</span></div><div class="stat"><strong>RIDE</strong><span>找到適合你的車</span></div></div></div>
+
+<section class="hero-about" aria-labelledby="hero-about-title">
+  <h2 id="hero-about-title">關於阿人車庫</h2>
+  <p>阿人車庫 RenMotor_ 由貳輪嶼中古機車在職業務獨立建立，提供中古機車資訊展示、選車建議與賞車諮詢服務。</p>
+  <p>本網站所有 LINE 聯繫按鈕及 QR Code，皆導向<strong>『貳輪嶼中古機車』全公司官方 LINE 帳號</strong>，並非連結錯誤，請安心使用。</p>
+  <p class="hero-about-note">※ 阿人車庫 RenMotor_ 為個人建立之車輛展示平台，非貳輪嶼官方網站。</p>
+</section>
+<div class="preview-dual-showcase"><section class="preview-feature" id="previewCarousel-latest" aria-labelledby="previewHeading-latest"><div class="preview-feature-heading"><h2 id="previewHeading-latest">🔥 最新上架</h2><span>NEW ARRIVALS</span></div><div class="preview-photo"><img id="previewHeroImage-latest" alt="現有車庫實車照片" hidden><span class="preview-photo-tag" id="previewFeatureTag-latest">載入中</span><button type="button" class="preview-slide-arrow prev" id="previewPrev-latest" aria-label="🔥 最新上架 上一台">‹</button><button type="button" class="preview-slide-arrow next" id="previewNext-latest" aria-label="🔥 最新上架 下一台">›</button></div><div class="preview-feature-caption"><div><div class="eyebrow" id="previewHeroStore-latest">公開商城車款</div><strong id="previewHeroName-latest">載入現有車款中…</strong><p id="previewHeroPrice-latest"></p></div><button id="previewHeroDetail-latest" class="btn ghost" type="button" disabled>查看車款 ↗</button></div><div class="preview-carousel-footer"><span id="previewFeatureInfo-latest">載入實車資料中…</span><span id="previewSlideCount-latest">—</span><button type="button" id="previewPause-latest" aria-label="暫停🔥 最新上架輪播">暫停</button></div></section><section class="preview-feature" id="previewCarousel-popular" aria-labelledby="previewHeading-popular"><div class="preview-feature-heading"><h2 id="previewHeading-popular">✨ 阿人精選</h2><span>RENMOTOR PICKS</span></div><div class="preview-photo"><img id="previewHeroImage-popular" alt="現有車庫實車照片" hidden><span class="preview-photo-tag" id="previewFeatureTag-popular">載入中</span><button type="button" class="preview-slide-arrow prev" id="previewPrev-popular" aria-label="✨ 阿人精選 上一台">‹</button><button type="button" class="preview-slide-arrow next" id="previewNext-popular" aria-label="✨ 阿人精選 下一台">›</button></div><div class="preview-feature-caption"><div><div class="eyebrow" id="previewHeroStore-popular">公開商城車款</div><strong id="previewHeroName-popular">載入現有車款中…</strong><p id="previewHeroPrice-popular"></p></div><button id="previewHeroDetail-popular" class="btn ghost" type="button" disabled>查看車款 ↗</button></div><div class="preview-carousel-footer"><span id="previewFeatureInfo-popular">載入實車資料中…</span><span id="previewSlideCount-popular">—</span><button type="button" id="previewPause-popular" aria-label="暫停✨ 阿人精選輪播">暫停</button></div></section></div>
 <div class="preview-person"><img src="./ren-logo.png" alt="阿人車庫品牌標誌"><div><strong>嗨，我是阿人 👋</strong><p>在貳輪嶼台南店服務的業務。找車不必急著決定，先聊聊你的需求，再一起看看。</p></div><a class="btn ghost" data-line-contact href="https://line.me/R/ti/p/%40motor1688" target="_blank" rel="noopener noreferrer">透過官方 LINE 諮詢</a></div>
-<p class="preview-disclaimer">阿人車庫為貳輪嶼在職業務獨立建立的展示平台，非貳輪嶼官方網站。所有 LINE 聯繫及交易皆依貳輪嶼官方流程辦理。</p>
 </div></section>
 <div class="wrap purchase-campaign" id="purchaseCampaign" hidden>
   <button class="purchase-banner" type="button" aria-haspopup="dialog" aria-controls="purchaseCampaignDialog">
@@ -345,6 +353,6 @@
 <div class="toast" id="toast"></div>
 <script src="./qrcode.js?v=510f3b947ecf"></script>
 <script src="./line-inquiry.js?v=ce624268be6f"></script>
-<script src="./homepage-preview-app.js?v=2"></script>
+<script src="./homepage-preview-app.js?v=3"></script>
 </body>
 </html>
