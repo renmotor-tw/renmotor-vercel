@@ -25,7 +25,7 @@
 <script defer src="./i18n-site.js?v=4ca8f32e6eef"></script>
 <script defer src="./i18n-finance.js?v=9079f96e14dc"></script>
 <script defer src="./i18n.js?v=afd8d412afe9"></script>
-<link rel="stylesheet" href="./homepage-preview.css?v=1">
+<link rel="stylesheet" href="./homepage-preview.css?v=2">
 </head>
 <body class="homepage-preview"><div class="preview-flag">阿人車庫首頁設計預覽 · 非正式網站 · 使用現有公開車庫資料</div>
 <header><div id="ren-language-root" class="ren-language-root"></div><div class="wrap nav">
@@ -51,7 +51,7 @@
 <main>
 <section class="hero"><div class="wrap hero-grid preview-hero-grid">
 <div class="preview-intro"><div class="eyebrow">PRE-OWNED MOTORCYCLE GARAGE</div><h1>找到你的<br><span>下一台。</span></h1><p>不知道該從哪台車開始看？說說你的騎乘需求和預算，阿人陪你一起找到適合自己的車。</p><div class="hero-actions"><a class="btn primary" href="#quickFind">幫我找車 ↘</a><a class="btn ghost" href="#inventory">直接逛全部車款</a></div><div class="preview-trust"><span>✓ 真實車況資訊</span><span>✓ 透明價格</span><span>✓ 賞車諮詢</span></div></div>
-<div class="preview-feature"><div class="preview-photo"><img id="previewHeroImage" src="https://cdn.store-assets.com/s/1336053/i/114997314.jpeg" alt="現有車庫實車照片"><span class="preview-photo-tag">現有車庫 · 實車展示</span></div><div class="preview-feature-caption"><div><div class="eyebrow" id="previewHeroStore">公開商城車款</div><strong id="previewHeroName">載入現有車款中…</strong><p id="previewHeroPrice"></p></div><button id="previewHeroDetail" class="btn ghost" type="button" disabled>查看車款 ↗</button></div></div>
+<div class="preview-feature" id="previewCarousel"><div class="preview-feature-tabs" role="group" aria-label="推薦分類"><button type="button" data-feature="latest" aria-pressed="true">🔥 最新上架</button><button type="button" data-feature="popular" aria-pressed="false">✨ 阿人精選</button></div><div class="preview-photo"><img id="previewHeroImage" src="https://cdn.store-assets.com/s/1336053/i/114997314.jpeg" alt="現有車庫實車照片"><span class="preview-photo-tag" id="previewFeatureTag">最新上架 · 實車展示</span><button type="button" class="preview-slide-arrow prev" id="previewPrev" aria-label="上一台">‹</button><button type="button" class="preview-slide-arrow next" id="previewNext" aria-label="下一台">›</button></div><div class="preview-feature-caption"><div><div class="eyebrow" id="previewHeroStore">公開商城車款</div><strong id="previewHeroName">載入現有車款中…</strong><p id="previewHeroPrice"></p></div><button id="previewHeroDetail" class="btn ghost" type="button" disabled>查看車款 ↗</button></div><div class="preview-carousel-footer"><span id="previewFeatureInfo">載入實車資料中…</span><span id="previewSlideCount">—</span><button type="button" id="previewPause" aria-label="暫停輪播">暫停</button></div></div>
 <div class="preview-person"><img src="./ren-logo.png" alt="阿人車庫品牌標誌"><div><strong>嗨，我是阿人 👋</strong><p>在貳輪嶼台南店服務的業務。找車不必急著決定，先聊聊你的需求，再一起看看。</p></div><a class="btn ghost" data-line-contact href="https://line.me/R/ti/p/%40motor1688" target="_blank" rel="noopener noreferrer">透過官方 LINE 諮詢</a></div>
 <p class="preview-disclaimer">阿人車庫為貳輪嶼在職業務獨立建立的展示平台，非貳輪嶼官方網站。所有 LINE 聯繫及交易皆依貳輪嶼官方流程辦理。</p>
 </div></section>
@@ -73,11 +73,11 @@
     </span>
   </button>
 </div>
-<section class="section preview-finder-section" id="quickFind"><div class="wrap"><div class="preview-finder"><div class="eyebrow">FIND YOUR RIDE</div><h2>兩個問題，先找到方向。</h2><p class="preview-muted">選填即可，不問年齡、不需要登入。也可以直接逛全部車款。</p>
-<div class="preview-steps"><div><h3>01　平常主要怎麼騎？</h3><div class="preview-options" role="group" aria-label="主要用途"><button type="button" data-purpose="" aria-pressed="true">不限用途</button><button type="button" data-purpose="commute" aria-pressed="false">🛵 通勤代步</button><button type="button" data-purpose="sport" aria-pressed="false">⚡ 運動風格</button><button type="button" data-purpose="tour" aria-pressed="false">🛣 舒服旅跑</button><button type="button" data-purpose="two" aria-pressed="false">👥 雙載</button><button type="button" data-purpose="manual" aria-pressed="false">🏍 街車仿賽</button></div></div>
-<div><h3>02　預算大概多少？</h3><div class="preview-options" role="group" aria-label="預算"><button type="button" data-budget="" aria-pressed="true">不限預算</button><button type="button" data-budget="under" aria-pressed="false">3 萬以下</button><button type="button" data-budget="mid" aria-pressed="false">3–5 萬</button><button type="button" data-budget="upper" aria-pressed="false">5–8 萬</button><button type="button" data-budget="high" aria-pressed="false">8 萬以上</button></div></div></div>
+<section class="section preview-finder-section" id="quickFind"><div class="wrap"><div class="preview-finder"><div class="eyebrow">FIND YOUR RIDE</div><h2>阿人智慧選車</h2><p class="preview-muted">兩個問題，找到適合你的車。依騎乘需求與預算推薦，也可以直接逛全部車款。</p>
+<div class="preview-steps"><div><h3>01　平常主要怎麼騎？</h3><div class="preview-options" role="group" aria-label="主要用途"><button type="button" data-purpose="" aria-pressed="true">不限用途</button><button type="button" data-purpose="commute" aria-pressed="false">🛵 日常通勤</button><button type="button" data-purpose="sport" aria-pressed="false">⚡ 運動操控</button><button type="button" data-purpose="tour" aria-pressed="false">🛣️ 舒適跑旅</button><button type="button" data-purpose="two" aria-pressed="false">👥 雙載實用</button><button type="button" data-purpose="manual" aria-pressed="false">🏍️ 街車／仿賽</button></div></div>
+<div><h3>02　預算大概多少？</h3><div class="preview-options" role="group" aria-label="預算"><button type="button" data-budget="" aria-pressed="true">不限預算</button><button type="button" data-budget="under" aria-pressed="false">未滿 3 萬</button><button type="button" data-budget="30to40" aria-pressed="false">3–4 萬</button><button type="button" data-budget="40to50" aria-pressed="false">4–5 萬</button><button type="button" data-budget="50to60" aria-pressed="false">5–6 萬</button><button type="button" data-budget="60to80" aria-pressed="false">6–8 萬</button><button type="button" data-budget="high" aria-pressed="false">8 萬以上</button></div></div></div>
 <div class="preview-finder-actions"><button type="button" id="previewApply" class="btn primary">查看符合車款 ↘</button><button type="button" id="previewReset" class="btn ghost">清除選擇／全部車款</button><a id="previewLine" class="btn ghost" href="https://line.me/R/ti/p/%40motor1688" target="_blank" rel="noopener noreferrer">帶著需求詢問 LINE</a></div>
-<p id="previewSelection" class="preview-muted" aria-live="polite">預覽用途分類以車款名稱及既有車種初步推估，僅供選車參考。</p></div></div></section>
+<p id="previewSelection" class="preview-muted" aria-live="polite">依品牌與車系用途推薦，同車可符合多種用途。</p></div></div></section>
 <section class="section" id="inventory" aria-labelledby="inventory-title"><div class="wrap">
   <h2 class="visually-hidden" id="inventory-title">車庫現有車款</h2>
   <div class="inventory-summary" role="group" aria-label="車輛統計與分頁" aria-live="polite">
@@ -345,6 +345,6 @@
 <div class="toast" id="toast"></div>
 <script src="./qrcode.js?v=510f3b947ecf"></script>
 <script src="./line-inquiry.js?v=ce624268be6f"></script>
-<script src="./homepage-preview-app.js?v=1"></script>
+<script src="./homepage-preview-app.js?v=2"></script>
 </body>
 </html>
