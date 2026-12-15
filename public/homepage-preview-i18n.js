@@ -298,3 +298,5 @@ Object.assign(window.RenMotorTranslations ||= {}, {
 });
 
 Object.assign(window.RenMotorTranslations ||= {}, {"V4.1.1 · 阿人車庫首頁設計預覽 · 非正式網站 · 使用現有公開車庫資料":["V4.1.1 · RenMotor design preview · Not production · Public inventory","V4.1.1 · Bản xem trước RenMotor · Không phải trang chính thức · Dữ liệu xe công khai"],"🎁 限時購車活動":["🎁 Limited-time purchase offers","🎁 Ưu đãi mua xe có thời hạn"]});
+
+Object.assign(window.RenMotorTranslations ||= {}, {"V4.2.1 · 阿人車庫首頁設計預覽 · 非正式網站 · 使用現有公開車庫資料":["V4.2.1 · RenMotor preview · Not production · Public inventory","V4.2.1 · Bản xem trước RenMotor · Không phải trang chính thức · Dữ liệu xe công khai"],"主要推薦優先，亦適合其次；用途為暫定標籤，尚待資料查證。":["Primary matches first; provisional use tags await verification.","Ưu tiên xe phù hợp nhất; nhãn nhu cầu tạm thời, đang chờ xác minh."],"車系辨識覆蓋：":["Model-family coverage:","Tỷ lệ nhận diện dòng xe:"],"查看知識庫盤點 ↗":["View knowledge audit ↗","Xem kiểm tra kho kiến thức ↗"]});
