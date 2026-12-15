@@ -28,8 +28,9 @@ const PAGE_SIZE = 50;
 const VEHICLE_HASH_PREFIX = '#vehicle/';
 let bikes = [];
 let previewPurpose='',previewBudget='';
-const previewPurposeNames={commute:'通勤代步',sport:'運動風格',tour:'舒服旅跑',two:'雙載',manual:'街車仿賽'};
-const previewBudgetNames={under:'3 萬以下',mid:'3–5 萬',upper:'5–8 萬',high:'8 萬以上'};
+const previewPurposeNames={commute:'日常通勤',sport:'運動操控',tour:'舒適跑旅',two:'雙載實用',manual:'街車／仿賽'};
+const previewBudgetNames={under:'未滿 3 萬','30to40':'3–4 萬','40to50':'4–5 萬','50to60':'5–6 萬','60to80':'6–8 萬',high:'8 萬以上'};
+const previewBudgetRanges={under:[0,30000],'30to40':[30000,40000],'40to50':[40000,50000],'50to60':[50000,60000],'60to80':[60000,80000],high:[80000,Infinity]};
 // Brand + model-family whitelist, preview v1. Editorial multi-label taxonomy.
 // References: Yamaha firstmoto/NMAX; SYM MMBCU, CLBCU, Z1 attila; KYMCO GP/RTS;
 // Suzuki GSX-S150; Jorsindo NMAX/MMBCU tests; Dcard long-commute discussions.
@@ -58,10 +59,23 @@ function purposeModel(b){
  const labels={YAMAHA:/^(?:(?:山葉|YAMAHA))+/,SYM:/^(?:(?:三陽|SYM))+/,KYMCO:/^(?:(?:光陽|KYMCO))+/,PGO:/^(?:(?:摩特動力|PGO))+/,GOGORO:/^(?:(?:睿能|GOGORO))+/,SUZUKI:/^(?:(?:台鈴|鈴木|SUZUKI))+/,HONDA:/^(?:(?:本田|HONDA))+/,AEON:/^(?:(?:宏佳騰|AEON))+/,HARTFORD:/^(?:(?:哈特佛|HARTFORD))+/,KAWASAKI:/^(?:(?:川崎|KAWASAKI))+/,VESPA:/^(?:(?:偉士牌|VESPA))+/,BMW:/^BMW/,APRILIA:/^(?:(?:APRILIA|艾普利亞|阿普利亞))+/,CFMOTO:/^(?:(?:CFMOTO|春風))+/,LAMBRETTA:/^(?:(?:LAMBRETTA|蘭美達))+/};
  return {brand,name:labels[brand]?name.replace(labels[brand],''):name};
 }
-function purposeTags(b){const {brand,name}=purposeModel(b);const family=(purposeFamilies[brand]||[]).find(([pattern])=>pattern.test(name));return family?family[1].split(' '):[]}
+// Editorial suitability levels, not measured manufacturer ratings.
+function purposeScores(b){
+ const {brand,name}=purposeModel(b),family=(purposeFamilies[brand]||[]).find(([pattern])=>pattern.test(name)),scores={};
+ if(!family)return scores;
+ for(const tag of family[1].split(' '))scores[tag]=3;
+ if(scores.sport&&!scores.manual&&!scores.commute)scores.commute=2;
+ if(scores.tour&&!scores.manual&&!scores.commute&&!/^(?:CB200X|NX500|CB500X|VERSYS|G310GS|F750GS|F850GS|R1250GS|R1300GS|450MT|800MT)/.test(name))scores.commute=2;
+ if(brand==='SYM'&&/^(?:MMBCU|曼巴)/.test(name))scores.sport=2;
+ if(brand==='YAMAHA'&&/^(?:勁豪|AXISZ)/.test(name))scores.two=2;
+ return scores;
+}
+function purposeTags(b){return Object.keys(purposeScores(b))}
+function purposeScore(b,purpose){return purposeScores(b)[purpose]||0}
 function previewMatches(b,purpose=previewPurpose,budget=previewBudget){
  const p=b.price, purposeMatch=!purpose||purposeTags(b).includes(purpose);
- const budgetMatch=!budget||(Number.isFinite(p)&&p>0&&((budget==='under'&&p<30000)||(budget==='mid'&&p>=30000&&p<50000)||(budget==='upper'&&p>=50000&&p<80000)||(budget==='high'&&p>=80000)));
+ const range=previewBudgetRanges[budget];
+ const budgetMatch=!budget||Boolean(range&&Number.isFinite(p)&&p>0&&p>=range[0]&&p<range[1]);
  return purposeMatch&&budgetMatch;
 }
 let currentPage = 1;
@@ -262,6 +276,7 @@ function filtered() {
   );
   if(sort==='low')result.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));
   if(sort==='high')result.sort((a,b)=>(b.price??-1)-(a.price??-1));
+  if(previewPurpose&&sort==='newest')result.sort((a,b)=>purposeScore(b,previewPurpose)-purposeScore(a,previewPurpose));
   return result;
 }
 function selectedInventoryCategory() {
@@ -307,7 +322,7 @@ function render(reset=false) {
     <div class="bike-img">${img}${vehicleBadge(b)}</div>
     <div class="card-body"><div class="store-name">${escapeHTML(b.store||'門市待確認')}</div><div class="card-title">${escapeHTML(b.original_name||b.model)}</div>
     <div class="specs"><span>${b.year??'年份未提供'} 年</span><span>編號 ${escapeHTML(b.stock_number||'未提供')}</span></div>
-    <div class="price-row"><div class="price">${money(b.price)}</div><span class="details-link">查看車輛 ↗</span></div></div></article>`;
+    ${previewPurpose?'<div class="preview-match-badge">'+(purposeScore(b,previewPurpose)===3?'主要推薦':'亦適合')+' · '+escapeHTML(previewPurposeNames[previewPurpose])+'</div>':''}<div class="price-row"><div class="price">${money(b.price)}</div><span class="details-link">查看車輛 ↗</span></div></div></article>`;
   }).join('');
   $('cards').querySelectorAll('.bike-card').forEach(el=>{el.addEventListener('click',()=>openDetail(el.dataset.id));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetail(el.dataset.id)}})});
   renderPages(totalPages,result.length);
@@ -563,6 +578,7 @@ function showVehicleDetail(b, opener = document.activeElement) {
   modalBox.scrollTop = 0;
   $('closeModal').focus({ preventScroll: true });
   trackVehicleEvent('vehicle_detail_view', b);
+  previewRecordView(b);
 }
 function dismissVehicleDetail() {
   if (!activeVehicle) return;
@@ -771,14 +787,54 @@ function previewUpdate(){
  for(const b of document.querySelectorAll('[data-budget]'))b.setAttribute('aria-pressed',String(b.dataset.budget===previewBudget));
  const labels=[previewPurposeNames[previewPurpose],previewBudgetNames[previewBudget]].filter(Boolean);
  const n=bikes.filter(b=>previewMatches(b)).length;
- $('previewSelection').textContent=(labels.length?'已選：'+labels.join(' ／ '):'不限用途與預算')+' · '+(bikes.length?n+' 台初步符合':'正在載入車庫')+'（依品牌與車系用途標籤推薦，未分類車款仍可在全部車款查看）';
+ $('previewSelection').textContent=(labels.length?'已選：'+labels.join(' ／ '):'不限用途與預算')+' · '+(bikes.length?n+' 台初步符合':'正在載入車庫')+'（主要推薦優先，亦適合其次；未知車系不強制推薦）';
  $('previewLine').href=createLineChatUrl('您好，我是從阿人車庫看到車庫，想詢問'+(labels.length?labels.join('、'):'適合我的車款')+'，再麻煩協助推薦，謝謝！');
 }
-function previewFeatured(){
- const photos=bikes.filter(b=>imageUrl(b.image_url));const img=$('previewHeroImage');let i=0;
- function show(){const b=photos[i];if(!b){$('previewHeroName').textContent='目前無法取得展示車款';$('previewHeroDetail').disabled=true;return}img.onerror=()=>{if(++i<Math.min(photos.length,12))show();else{$('previewHeroName').textContent='車款照片暫時載入失敗，請瀏覽下方完整車庫';$('previewHeroDetail').disabled=true}};img.src=imageUrl(b.image_url);img.alt=b.model+' 實車照片';$('previewHeroStore').textContent=b.store+' · '+(b.year||'')+'年';$('previewHeroName').textContent=b.model;$('previewHeroPrice').textContent=money(b.price);$('previewHeroDetail').disabled=false;$('previewHeroDetail').onclick=()=>openDetail(b.id);}
- show();
+// Preview ONLY: browser-local rolling 7-day detail views. No GA4 or company traffic imported.
+const previewViewKey='renmotor:homepage-preview:views:v2';
+const previewWeek=7*86400000,previewCooldown=30*60000;
+let previewViews={};
+try{const saved=JSON.parse(localStorage.getItem(previewViewKey)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))previewViews=saved}catch{}
+function previewRecordView(b){
+ const key=b.id,now=Date.now(),old=Array.isArray(previewViews[key])?previewViews[key].filter(t=>Number.isFinite(t)&&t<=now&&t>now-previewWeek):[];
+ if(old.length&&now-Math.max(...old)<previewCooldown)return;
+ previewViews[key]=[...old,now];
+ for(const k of Object.keys(previewViews)){const a=Array.isArray(previewViews[k])?previewViews[k].filter(t=>Number.isFinite(t)&&t<=now&&t>now-previewWeek):[];if(a.length)previewViews[k]=a;else delete previewViews[k]}
+ try{localStorage.setItem(previewViewKey,JSON.stringify(previewViews))}catch{}
 }
+function previewViewCount(b,now=Date.now()){return (Array.isArray(previewViews[b.id])?previewViews[b.id]:[]).filter(t=>Number.isFinite(t)&&t<=now&&t>now-previewWeek).length}
+function previewNewest(list){return [...list].sort((a,b)=>(Number.isFinite(b.sourcePublishedAt)?b.sourcePublishedAt:-Infinity)-(Number.isFinite(a.sourcePublishedAt)?a.sourcePublishedAt:-Infinity))}
+let featureMode='latest',featureList=[],featureIndex=0,featureTimer=null,featurePaused=false,featureHover=false,featureFocus=false,touchStartX=null;
+const featureFailed=new Set();
+function previewFeatured(){
+ const photos=previewNewest(bikes.filter(b=>imageUrl(b.image_url)&&!featureFailed.has(b.id)));
+ const ranked=featureMode==='popular'?photos.filter(b=>previewViewCount(b)>0).sort((a,b)=>previewViewCount(b)-previewViewCount(a)): [];
+ featureList=(featureMode==='popular'?[...ranked,...photos.filter(b=>!ranked.includes(b))]:photos).slice(0,10);
+ featureIndex=0;
+ document.querySelectorAll('[data-feature]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.feature===featureMode)));
+ $('previewFeatureInfo').textContent=featureMode==='latest'?'依官方上架時間排序 · 最新 10 台':ranked.length?'預覽：僅本瀏覽器近 7 日查看紀錄，不足以最新車補足':'尚無全站人氣資料 · 先以最新車款展示';
+ featureShow(); featureSchedule();
+}
+function featureShow(){
+ const b=featureList[featureIndex],img=$('previewHeroImage');
+ if(!b){img.hidden=true;$('previewHeroName').textContent='目前無可展示車款';$('previewHeroPrice').textContent='';$('previewHeroDetail').disabled=true;$('previewSlideCount').textContent='0 / 0';return}
+ img.hidden=false;img.onerror=()=>{featureFailed.add(b.id);previewFeatured()};
+ img.src=imageUrl(b.image_url);img.alt=b.model+' 實車照片';
+ $('previewHeroStore').textContent=b.store+' · '+(b.year||'')+'年';
+ $('previewHeroName').textContent=b.model;$('previewHeroPrice').textContent=money(b.price);
+ $('previewHeroDetail').disabled=false;$('previewHeroDetail').onclick=()=>openDetail(b.id);
+ $('previewFeatureTag').textContent=featureMode==='latest'?'最新上架 · 實車展示':previewViewCount(b)>0?'阿人精選 · 本機瀏覽測試':'阿人精選 · 新上架補足';
+ $('previewSlideCount').textContent=(featureIndex+1)+' / '+featureList.length;
+}
+function featureStep(n){if(featureList.length<2)return;featureIndex=(featureIndex+n+featureList.length)%featureList.length;featureShow();featureSchedule()}
+function featureSchedule(){clearTimeout(featureTimer);if(!featurePaused&&!featureHover&&!featureFocus&&featureList.length>1)featureTimer=setTimeout(()=>{if(!document.hidden&&!document.querySelector('dialog[open],#modal.open'))featureStep(1);else featureSchedule()},6000)}
+document.querySelectorAll('[data-feature]').forEach(b=>b.onclick=()=>{featureMode=b.dataset.feature;previewFeatured()});
+$('previewPrev').onclick=()=>featureStep(-1);$('previewNext').onclick=()=>featureStep(1);
+$('previewPause').onclick=()=>{featurePaused=!featurePaused;$('previewPause').textContent=featurePaused?'播放':'暫停';$('previewPause').setAttribute('aria-label',featurePaused?'播放輪播':'暫停輪播');featureSchedule()};
+const carousel=$('previewCarousel');carousel.addEventListener('mouseenter',()=>{featureHover=true;featureSchedule()});carousel.addEventListener('mouseleave',()=>{featureHover=false;featureSchedule()});
+carousel.addEventListener('focusin',()=>{featureFocus=true;featureSchedule()});carousel.addEventListener('focusout',e=>{if(!carousel.contains(e.relatedTarget)){featureFocus=false;featureSchedule()}});
+carousel.addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].clientX},{passive:true});carousel.addEventListener('touchend',e=>{if(touchStartX===null)return;const dx=e.changedTouches[0].clientX-touchStartX;touchStartX=null;if(Math.abs(dx)>55)featureStep(dx<0?1:-1)},{passive:true});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){featurePaused=true;$('previewPause').textContent='播放';$('previewPause').setAttribute('aria-label','播放輪播')}
 for(const b of document.querySelectorAll('[data-purpose]'))b.addEventListener('click',()=>{previewPurpose=b.dataset.purpose;previewUpdate();render(true)});
 for(const b of document.querySelectorAll('[data-budget]'))b.addEventListener('click',()=>{previewBudget=b.dataset.budget;previewUpdate();render(true)});
 $('previewApply').onclick=()=>{render(true);$('inventory').scrollIntoView()};
