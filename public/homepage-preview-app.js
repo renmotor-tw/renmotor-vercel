@@ -38,6 +38,26 @@ async function loadKnowledge(){
  try{const r=await fetch('./vehicle-knowledge/catalog.json',{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);knowledgeIndex=RenMotorKnowledge.build(await r.json())}catch(error){console.warn('Knowledge catalog unavailable',error)}
 }
 function purposeScores(b){return knowledgeIndex?knowledgeIndex.score(b):{}}
+function knowledgeBadge(b){
+ if(!previewPurpose||!knowledgeIndex)return '';
+ const r=knowledgeIndex.recommendation(b,previewPurpose);
+ if(!r.level)return '';
+ const label=r.level===3?'主要推薦':r.level===2?'亦適合':'可列入考慮';
+ const source=r.status==='reference'?'有年式參考':'暫定分類';
+ return '<div class="preview-match-badge">'+label+' · '+escapeHTML(previewPurposeNames[previewPurpose])+' · '+source+'</div>';
+}
+function knowledgeDetail(b){
+ if(!knowledgeIndex)return '';
+ const {family,reference,exact}=knowledgeIndex.research(b);
+ if(!family)return '<section class="vehicle-knowledge"><h3>🧠 車型知識庫</h3><p>此車系尚待辨識，請以門市提供的實車資訊為準。</p></section>';
+ const labels={cc:'排氣量',seatMm:'座高',weight:'重量',tankL:'油箱容量',storageL:'車廂容量'},units={cc:' cc',seatMm:' mm',tankL:' L',storageL:' L'};
+ const purposes=Object.keys(previewPurposeNames).map(p=>[p,knowledgeIndex.recommendation(b,p)]).filter(([,r])=>r.level>0);
+ const purpose=purposes.map(([p,r])=>'<span class="knowledge-chip">'+escapeHTML(previewPurposeNames[p])+' · '+(r.level===3?'主要推薦':r.level===2?'亦適合':'可列入考慮')+(r.status==='reference'?' · 有年式參考':' · 暫定')+'</span>').join('');
+ const reason=exact?purposes.filter(([,r])=>r.status==='reference'&&r.reason).map(([p,r])=>'<li><strong>'+escapeHTML(previewPurposeNames[p])+'：</strong>'+escapeHTML(r.reason)+'</li>').join(''):'';
+ const spec=reference?Object.entries(reference.specs||{}).filter(([k])=>labels[k]).map(([k,v])=>'<div><small>'+labels[k]+'</small><strong>'+escapeHTML(String(v)+(units[k]||''))+'</strong></div>').join(''):'';
+ const links=reference?reference.sources.filter(s=>/^https:\/\//.test(s.url)).map(s=>'<li><a href="'+escapeHTML(s.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(s.title)+'</a> <small>（'+(s.type==='manufacturer'?'原廠':s.type==='owner_experience'?'車主個人心得':'媒體試乘／報導')+'）</small></li>').join(''):'';
+ return '<section class="vehicle-knowledge"><h3>🧠 車型知識庫</h3><p class="knowledge-family">'+escapeHTML(family.brand+' '+family.name)+'</p><div class="knowledge-chips">'+purpose+'</div>'+(reason?'<ul class="knowledge-reasons">'+reason+'</ul>':'')+(reference?'<details><summary>查看車系參考資料與來源</summary><p class="knowledge-warning">'+(exact?'名稱及年份符合參考範圍，仍非實車規格確認。':'尚未確認與本車同一版本；以下僅供比較，不是本車規格。')+'</p><h4>'+escapeHTML(reference.label)+'</h4><div class="knowledge-specs">'+spec+'</div><p>'+escapeHTML(reference.caution)+'</p><ul class="knowledge-sources">'+links+'</ul><small>資料查閱：'+escapeHTML(reference.reviewedAt)+'</small></details>':'<p>車系用途為暫定建議，規格及推薦理由仍待研究。</p>')+'<p class="knowledge-disclaimer">選車建議非品質排名；配備、改裝、車況及實際騎乘感受以實車為準。</p></section>';
+}
 function purposeTags(b){return Object.keys(purposeScores(b))}
 function purposeScore(b,purpose){return purposeScores(b)[purpose]||0}
 function previewMatches(b,purpose=previewPurpose,budget=previewBudget){
@@ -290,7 +310,7 @@ function render(reset=false) {
     <div class="bike-img">${img}${vehicleBadge(b)}</div>
     <div class="card-body"><div class="store-name">${escapeHTML(b.store||'門市待確認')}</div><div class="card-title">${escapeHTML(b.original_name||b.model)}</div>
     <div class="specs"><span>${b.year??'年份未提供'} 年</span><span>編號 ${escapeHTML(b.stock_number||'未提供')}</span></div>
-    ${previewPurpose?'<div class="preview-match-badge">'+(purposeScore(b,previewPurpose)===3?'主要推薦':'亦適合')+' · '+escapeHTML(previewPurposeNames[previewPurpose])+'</div>':''}<div class="price-row"><div class="price">${money(b.price)}</div><span class="details-link">查看車輛 ↗</span></div></div></article>`;
+    ${knowledgeBadge(b)}<div class="price-row"><div class="price">${money(b.price)}</div><span class="details-link">查看車輛 ↗</span></div></div></article>`;
   }).join('');
   $('cards').querySelectorAll('.bike-card').forEach(el=>{el.addEventListener('click',()=>openDetail(el.dataset.id));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetail(el.dataset.id)}})});
   renderPages(totalPages,result.length);
@@ -513,6 +533,7 @@ function showVehicleDetail(b, opener = document.activeElement) {
     ${vehicleDateCell('官方上架時間', b.sourcePublishedAt)}
     ${b.sourceUpdatedAt === b.sourcePublishedAt ? '' : vehicleDateCell('官方更新時間', b.sourceUpdatedAt)}
   </div>
+  ${knowledgeDetail(b)}
   <section class="vehicle-contact" aria-labelledby="vehicleContactTitle">
     <h3 id="vehicleContactTitle">看中這台車了嗎？</h3>
     <p>透過阿人車庫找到喜歡的車款後，歡迎使用貳輪嶼官方 LINE 進行諮詢，我們將協助您確認車輛資訊、安排賞車及後續購車事宜。</p>
@@ -689,7 +710,7 @@ async function loadVehicles(refresh=false) {
   if(previewInventoryLoading)return;
   previewInventoryLoading=true;
   try {
-    if(!knowledgeIndex)await loadKnowledge();
+    await loadKnowledge();
     const response=await fetch('./vehicles.json?ts='+Date.now(),{cache:'no-store'});
     if(!response.ok)throw new Error(`HTTP ${response.status}`);
     const data=await response.json();
