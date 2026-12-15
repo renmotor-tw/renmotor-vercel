@@ -18,6 +18,7 @@ function trackVehicleEvent(event, bike) {
   if (!analyticsEnabled) return;
   window.gtag('event', event, {
     send_to: analyticsId,
+    vehicle_id: bike.productId || bike.stock_number,
     vehicle_stock_number: bike.stock_number,
     vehicle_model: bike.model.slice(0, 100),
     vehicle_store: bike.store
@@ -67,6 +68,7 @@ function purposeScores(b){
  if(scores.sport&&!scores.manual&&!scores.commute)scores.commute=2;
  if(scores.tour&&!scores.manual&&!scores.commute&&!/^(?:CB200X|NX500|CB500X|VERSYS|G310GS|F750GS|F850GS|R1250GS|R1300GS|450MT|800MT)/.test(name))scores.commute=2;
  if(brand==='SYM'&&/^(?:MMBCU|曼巴)/.test(name))scores.sport=2;
+ if(brand==='SYM'&&/^(?:Z1ATTILA|Z1125|Z1$)/.test(name))scores.sport=2;
  if(brand==='YAMAHA'&&/^(?:勁豪|AXISZ)/.test(name))scores.two=2;
  return scores;
 }
@@ -276,7 +278,7 @@ function filtered() {
   );
   if(sort==='low')result.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));
   if(sort==='high')result.sort((a,b)=>(b.price??-1)-(a.price??-1));
-  if(previewPurpose&&sort==='newest')result.sort((a,b)=>purposeScore(b,previewPurpose)-purposeScore(a,previewPurpose));
+  if(previewPurpose&&sort==='newest')result.sort((a,b)=>purposeScore(b,previewPurpose)-purposeScore(a,previewPurpose)||(Number.isFinite(b.sourcePublishedAt)?b.sourcePublishedAt:0)-(Number.isFinite(a.sourcePublishedAt)?a.sourcePublishedAt:0));
   return result;
 }
 function selectedInventoryCategory() {
@@ -326,6 +328,7 @@ function render(reset=false) {
   }).join('');
   $('cards').querySelectorAll('.bike-card').forEach(el=>{el.addEventListener('click',()=>openDetail(el.dataset.id));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetail(el.dataset.id)}})});
   renderPages(totalPages,result.length);
+  previewUpdate(result.length);
 }
 function renderPages(total,count) {
   const holder=$('pagination');holder.replaceChildren();if(count<=PAGE_SIZE)return;
@@ -577,8 +580,7 @@ function showVehicleDetail(b, opener = document.activeElement) {
   document.body.classList.add('modal-lock');
   modalBox.scrollTop = 0;
   $('closeModal').focus({ preventScroll: true });
-  trackVehicleEvent('vehicle_detail_view', b);
-  previewRecordView(b);
+  if(previewRecordView(b))trackVehicleEvent('vehicle_detail_view', b);
 }
 function dismissVehicleDetail() {
   if (!activeVehicle) return;
@@ -716,7 +718,10 @@ function inventoryBrand(value, name, model) {
   }
   return raw || '其他';
 }
-async function loadVehicles() {
+let previewInventoryLoading=false,previewLastLoad=0;
+async function loadVehicles(refresh=false) {
+  if(previewInventoryLoading)return;
+  previewInventoryLoading=true;
   try {
     const response=await fetch('./vehicles.json?ts='+Date.now(),{cache:'no-store'});
     if(!response.ok)throw new Error(`HTTP ${response.status}`);
@@ -741,6 +746,7 @@ async function loadVehicles() {
       }
       return {
         id: String(b.source_url || i),
+        productId: /^\d+$/.test(String(b.source_product_id||''))?String(b.source_product_id):'',
         store, brand, model, original_name: name, stock_number: stockNumber,
         year: Number.isInteger(b.year) ? b.year : null,
         price,
@@ -758,7 +764,7 @@ async function loadVehicles() {
       };
     });
     const updated = $('inventoryUpdated');
-    const modified = updated.dateTime || response.headers.get('Last-Modified');
+    const modified = response.headers.get('Last-Modified') || updated.dateTime;
     const timestamp = modified ? Date.parse(modified) : NaN;
     if (Number.isFinite(timestamp)) {
       const date = new Date(timestamp);
@@ -768,27 +774,42 @@ async function loadVehicles() {
         hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
       }).format(date);
     }
-    updateFilters();render(true); previewFeatured(); previewUpdate();
+    previewLastLoad=Date.now();
+    inventoryReady=true;
+    updateFilters();render(!refresh); previewFeatured();
     $('syncStatus').textContent=`已載入 ${bikes.length} 筆公開商品資料。資料為定期更新，非即時庫存。`;
     inventoryReady = true;
     for (const button of inventoryCategoryButtons.values()) button.disabled = false;
-    syncVehicleDetail();
+    if(!refresh)syncVehicleDetail();
   } catch(error) {
+    if(refresh&&inventoryReady){$('syncStatus').textContent='更新暫時失敗，保留上次庫存資料。';return;}
     $('syncStatus').textContent='目前無法讀取車庫資料，請確認 vehicles.json 已上傳及自動同步流程正常。';
     $('empty').hidden = false;
     $('empty').textContent = '車庫資料尚未準備完成。';
     console.error('RenMotor load error:',error);
-  }
+  } finally {previewInventoryLoading=false;}
 }
 $('pageSize').textContent = PAGE_SIZE;
 
-function previewUpdate(){
+function previewTrack(event,params={}){
+ if(analyticsEnabled&&typeof window.gtag==='function')window.gtag('event',event,{send_to:analyticsId,...params});
+}
+function previewMessage(){
+ const purpose=previewPurposeNames[previewPurpose]||'尚未決定',budget=previewBudgetNames[previewBudget]||'尚未決定';
+ return ['您好，我是從阿人車庫的智慧選車看到車款，想請教選車建議。','主要用途：'+purpose,'購車預算：'+budget,...(activeFilters.search?['搜尋車款：'+activeFilters.search]:[]),...(activeFilters.storeFilter?['希望門市：'+activeFilters.storeFilter]:[]),'來源：阿人車庫-業務阿人介紹'].join('\n');
+}
+function previewUpdate(n){
  for(const b of document.querySelectorAll('[data-purpose]'))b.setAttribute('aria-pressed',String(b.dataset.purpose===previewPurpose));
  for(const b of document.querySelectorAll('[data-budget]'))b.setAttribute('aria-pressed',String(b.dataset.budget===previewBudget));
- const labels=[previewPurposeNames[previewPurpose],previewBudgetNames[previewBudget]].filter(Boolean);
- const n=bikes.filter(b=>previewMatches(b)).length;
- $('previewSelection').textContent=(labels.length?'已選：'+labels.join(' ／ '):'不限用途與預算')+' · '+(bikes.length?n+' 台初步符合':'正在載入車庫')+'（主要推薦優先，亦適合其次；未知車系不強制推薦）';
- $('previewLine').href=createLineChatUrl('您好，我是從阿人車庫看到車庫，想詢問'+(labels.length?labels.join('、'):'適合我的車款')+'，再麻煩協助推薦，謝謝！');
+ $('previewSelectedPurpose').textContent=previewPurposeNames[previewPurpose]||'不限用途';
+ $('previewSelectedBudget').textContent=previewBudgetNames[previewBudget]||'不限預算';
+ if(typeof n==='number')$('previewMatchesCount').textContent=n;
+ $('previewNoResults').hidden=!(inventoryReady&&Number($('previewMatchesCount').textContent)===0);
+ const labels=[previewPurposeNames[previewPurpose],previewBudgetNames[previewBudget],activeFilters.search,activeFilters.storeFilter,activeFilters.brandFilter,activeFilters.categoryFilter&&$('categoryFilter').querySelector('option[value="'+CSS.escape(activeFilters.categoryFilter)+'"]')?.textContent,activeFilters.warrantyFilter&&inventoryCategoryCopy[activeFilters.warrantyFilter]?.title,offersOnly?'優惠車款':''].filter(Boolean);
+ $('previewActiveWrap').hidden=!labels.length;
+ $('previewActiveLabels').textContent=labels.join(' · ');
+ $('previewSearch').value=activeFilters.search;
+ $('previewLine').href=createLineChatUrl(previewMessage());
 }
 // Preview ONLY: browser-local rolling 7-day detail views. No GA4 or company traffic imported.
 const previewViewKey='renmotor:homepage-preview:views:v2';
@@ -797,14 +818,30 @@ let previewViews={};
 try{const saved=JSON.parse(localStorage.getItem(previewViewKey)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))previewViews=saved}catch{}
 function previewRecordView(b){
  const key=b.id,now=Date.now(),old=Array.isArray(previewViews[key])?previewViews[key].filter(t=>Number.isFinite(t)&&t<=now&&t>now-previewWeek):[];
- if(old.length&&now-Math.max(...old)<previewCooldown)return;
+ if(old.length&&now-Math.max(...old)<previewCooldown)return false;
  previewViews[key]=[...old,now];
  for(const k of Object.keys(previewViews)){const a=Array.isArray(previewViews[k])?previewViews[k].filter(t=>Number.isFinite(t)&&t<=now&&t>now-previewWeek):[];if(a.length)previewViews[k]=a;else delete previewViews[k]}
  try{localStorage.setItem(previewViewKey,JSON.stringify(previewViews))}catch{}
- previewFeatured();
+ previewFeatured();return true;
 }
 function previewViewCount(b,now=Date.now()){return (Array.isArray(previewViews[b.id])?previewViews[b.id]:[]).filter(t=>Number.isFinite(t)&&t<=now&&t>now-previewWeek).length}
 function previewNewest(list){return [...list].sort((a,b)=>(Number.isFinite(b.sourcePublishedAt)?b.sourcePublishedAt:-Infinity)-(Number.isFinite(a.sourcePublishedAt)?a.sourcePublishedAt:-Infinity))}
+// Optional read-only aggregate snapshot; preview does not collect production GA4 events.
+// No real ranking is shown unless the snapshot has a recent, valid own-site source.
+let previewGlobalViews=null;
+function readPopularitySnapshot(data,now=Date.now()){
+ if(!data||data.source!=='renmotor-own-ga4'||data.windowDays!==7||!Array.isArray(data.vehicles))return null;
+ const time=Date.parse(data.generatedAt);
+ if(!Number.isFinite(time)||time>now+60000||now-time>3*86400000)return null;
+ const map=new Map();
+ for(const row of data.vehicles){const id=String(row.productId||''),count=row.views;if(/^\d+$/.test(id)&&Number.isSafeInteger(count)&&count>0)map.set(id,(map.get(id)||0)+count)}
+ return map.size?map:null;
+}
+async function previewLoadPopularity(){
+ try{const r=await fetch('./homepage-preview-popularity.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);previewGlobalViews=readPopularitySnapshot(await r.json())}catch{previewGlobalViews=null}
+ if(inventoryReady)previewFeatured();
+}
+function previewPopularityCount(b){return previewGlobalViews?(previewGlobalViews.get(b.productId)||0):previewViewCount(b)}
 const featureFailed=new Set();
 function previewFeatureLists(photos,viewCount){
  const latest=photos.slice(0,10);
@@ -827,7 +864,7 @@ function makePreviewCarousel(mode){
   el('previewHeroStore').textContent=b.store+' · '+(b.year?b.year+' 年':'年份未提供');
   el('previewHeroName').textContent=b.model;el('previewHeroPrice').textContent=money(b.price);
   el('previewHeroDetail').disabled=false;el('previewHeroDetail').onclick=()=>openDetail(b.id);
-  el('previewFeatureTag').textContent=mode==='latest'?'最新上架 · 實車展示':previewViewCount(b)>0?'本機人氣測試':'新上架車款補足';
+  el('previewFeatureTag').textContent=mode==='latest'?'最新上架 · 實車展示':previewPopularityCount(b)>0?(previewGlobalViews?'近期人氣車款':'本機人氣測試'):'新上架車款補足';
   el('previewSlideCount').textContent=(index+1)+' / '+list.length;
  }
  function schedule(){clearTimeout(timer);if(!paused&&!hover&&!focus&&list.length>1)timer=setTimeout(()=>{if(!document.hidden&&!document.querySelector('dialog[open],#modal.open'))step(1);else schedule()},6000)}
@@ -840,23 +877,39 @@ function makePreviewCarousel(mode){
  root.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY},{passive:true});
  root.addEventListener('touchend',e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;touchX=touchY=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1)},{passive:true});
  root.addEventListener('touchcancel',()=>{touchX=touchY=null},{passive:true});
- return {setList(next){const current=list[index]?.id;list=next;index=Math.max(0,list.findIndex(b=>b.id===current));el('previewFeatureInfo').textContent=mode==='latest'?'依官方上架時間排序 · 最多 10 台':list.some(b=>previewViewCount(b)>0)?'預覽：本機近 7 日查看紀錄，最新車款補足':'全站人氣尚未串接 · 以其他新上架車款補足';show();schedule()}};
+ return {setList(next){const current=list[index]?.id;list=next;index=Math.max(0,list.findIndex(b=>b.id===current));el('previewFeatureInfo').textContent=mode==='latest'?'依官方上架時間排序 · 最多 10 台':previewGlobalViews?'近 7 日阿人車庫瀏覽排行，不足以新車補足':list.some(b=>previewViewCount(b)>0)?'預覽：本機近 7 日查看紀錄，最新車款補足':'全站人氣尚未串接 · 以其他新上架車款補足';show();schedule()}};
 }
 const previewCarousels={latest:makePreviewCarousel('latest'),popular:makePreviewCarousel('popular')};
 function previewFeatured(){
  const photos=previewNewest(bikes.filter(b=>imageUrl(b.image_url)&&!featureFailed.has(b.id)));
- const lists=previewFeatureLists(photos,previewViewCount);
+ const lists=previewFeatureLists(photos,previewPopularityCount);
  previewCarousels.latest.setList(lists.latest);previewCarousels.popular.setList(lists.popular);
 }
-for(const b of document.querySelectorAll('[data-purpose]'))b.addEventListener('click',()=>{previewPurpose=b.dataset.purpose;previewUpdate();render(true)});
-for(const b of document.querySelectorAll('[data-budget]'))b.addEventListener('click',()=>{previewBudget=b.dataset.budget;previewUpdate();render(true)});
-$('previewApply').onclick=()=>{render(true);$('inventory').scrollIntoView()};
-$('previewReset').onclick=()=>{previewPurpose='';previewBudget='';filterForm.reset();activeFilters=readFilters();offersOnly=false;previewUpdate();refreshInventory()};
+for(const b of document.querySelectorAll('[data-purpose]'))b.addEventListener('click',()=>{previewPurpose=b.dataset.purpose;previewTrack('finder_purpose_select',{purpose:previewPurpose||'all'});render(true)});
+for(const b of document.querySelectorAll('[data-budget]'))b.addEventListener('click',()=>{previewBudget=b.dataset.budget;previewTrack('finder_budget_select',{budget:previewBudget||'all'});render(true)});
+$('previewApply').onclick=()=>{previewTrack('finder_results_view',{purpose:previewPurpose||'all',budget:previewBudget||'all'});render(true);$('inventory').scrollIntoView()};
+function previewResetAll(scroll=true){previewPurpose='';previewBudget='';filterForm.reset();activeFilters=readFilters();offersOnly=false;if(scroll)refreshInventory();else render(true)}
+$('previewReset').onclick=()=>previewResetAll(false);
+$('previewClearAll').onclick=()=>previewResetAll();
+$('previewBrowseAll').onclick=()=>previewResetAll(false);
+$('previewRelaxBudget').onclick=()=>{previewBudget='';render(true)};
+function previewSearchNow(){const q=$('previewSearch').value.trim();previewResetAll(false);$('search').value=q;activeFilters=readFilters();previewTrack('finder_quick_search',{has_query:Boolean(q)});refreshInventory()}
+$('previewSearchBtn').onclick=previewSearchNow;
+$('previewSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();previewSearchNow()}});
+$('previewLine').addEventListener('click',e=>{
+ previewTrack('finder_line_click',{purpose:previewPurpose||'all',budget:previewBudget||'all'});
+ const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ if(mobile||e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+ e.preventDefault();lineInquiry.open({url:createLineChatUrl(previewMessage()),message:previewMessage(),profileUrl:LINE_URL,opener:$('previewLine')});
+});
 $('previewMenu').onclick=()=>{const open=$('previewMenu').getAttribute('aria-expanded')!=='true';$('previewMenu').setAttribute('aria-expanded',String(open));document.querySelector('.navlinks').classList.toggle('preview-nav-open',open)};
 document.querySelector('.navlinks').addEventListener('click',()=>{$('previewMenu').setAttribute('aria-expanded','false');document.querySelector('.navlinks').classList.remove('preview-nav-open')});
 previewUpdate();
-
+previewLoadPopularity();
 loadVehicles();
+// Refresh public inventory only while visible and not interacting with a modal.
+setInterval(()=>{if(inventoryReady&&!document.hidden&&!document.querySelector('dialog[open],#modal.open')&&Date.now()-previewLastLoad>=15*60000){loadVehicles(true);previewLoadPopularity()}},60000);
+document.addEventListener('visibilitychange',()=>{if(inventoryReady&&!document.hidden&&!document.querySelector('dialog[open],#modal.open')&&Date.now()-previewLastLoad>=15*60000){loadVehicles(true);previewLoadPopularity()}});
 
 ;
 (() => {
