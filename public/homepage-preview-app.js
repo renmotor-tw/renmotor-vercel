@@ -30,12 +30,37 @@ let bikes = [];
 let previewPurpose='',previewBudget='';
 const previewPurposeNames={commute:'通勤代步',sport:'運動風格',tour:'舒服旅跑',two:'雙載',manual:'街車仿賽'};
 const previewBudgetNames={under:'3 萬以下',mid:'3–5 萬',upper:'5–8 萬',high:'8 萬以上'};
+// Brand + model-family whitelist, preview v1. Editorial multi-label taxonomy.
+// References: Yamaha firstmoto/NMAX; SYM MMBCU, CLBCU, Z1 attila; KYMCO GP/RTS;
+// Suzuki GSX-S150; Jorsindo NMAX/MMBCU tests; Dcard long-commute discussions.
+// Unknown or conflicting brand/model records are not guessed.
+const purposeFamilies={
+YAMAHA:[[/^(?:JOG|勁豪|AXISZ|LIMI|VINOORA|RSNEO|RSZERO|NEWCUXI|CUXI|RAY|GTRAERO)/,'commute'],[/^(?:勁戰|CYGNUS|FORCE|SMAX|BWS|水冷BWS|AUGUR)/,'sport'],[/^(?:NMAX|XMAX|TMAX|TRICITY)/,'tour two'],[/^(?:MT15|MT03|MT07|MT09|R15|R3321|R3(?:[^0-9]|$)|R7|R6|R1(?:[^0-9]|$)|YZFR|XSR|FZX)/,'manual']],
+SYM:[[/^(?:全新迪爵|新迪爵|迪爵|DUKE|4MICA|螞蟻|金發財)/,'commute two'],[/^(?:活力|VIVO|CLBCU|WOO|MIO|MII|GTSUPER|GT125|GP125|FIDDLE(?!DX))/,'commute'],[/^(?:Z1ATTILA|Z1125|Z1$)/,'commute sport'],[/^(?:NEWJET|JET|DRG|FNX|KRN|FIGHTER|FIDDLEDX)/,'sport'],[/^(?:MMBCU|曼巴|MAXSYM|JOYMAX|JOYRIDE|CRUISYM|TTLBT|ADXTG|ADX)/,'tour two'],[/^(?:野狼|T1150|T2250|SB300|T3|WOLF)/,'manual']],
+KYMCO:[[/^(?:大地名流|新名流|名流|GOODWAY|新豪邁|超級金牌|金牌|勁多利|DOLLAR)/,'commute two'],[/^(?:GP125|GP$|MANY|NEWMANY|LIKE|ROMEO|哥倫布|NICE|CUE|V2|奔騰V2|XSENSE|CHERRY|俏麗|K1|優格|YOGURT|XGOING|得意|GENIE)/,'commute'],[/^(?:XTOWN|ROMAGT|AK550|DOWNTOWN|KRVGT|KXCT|XCITING)/,'tour two'],[/^(?:KRV|RTS|雷霆|RACING|RCS|VJR|G6)/,'sport'],[/^(?:KRIDER|KTR|酷龍|QUANNON|KPIPE)/,'manual']],
+PGO:[[/^(?:NEWJBUBU|JBUBU|BON|春天|SPRING|UR1)/,'commute'],[/^(?:ALPHAMAX|阿法妹|TIGRA|彪虎|TIG170)/,'sport']],
+GOGORO:[[/^(?:VIVAXL|3PLUS|3鑰匙版|3$|2PLUS)/,'commute two'],[/^(?:VIVA|JEGO|DELIGHT|2DELIGHT|1PLUS)/,'commute'],[/^(?:SUPERSPORT|S2|S3)/,'sport']],
+SUZUKI:[[/^(?:SALUTO|SUI|SWISH|NEWNEX|NEX|ADDRESS)/,'commute'],[/^(?:GSX|小阿魯|GIXXER|BANDIT)/,'manual'],[/^BURGMAN/,'tour two']],
+HONDA:[[/^(?:MSX|GROM|CBR|CB300F|CB650R|HORNET)/,'manual'],[/^(?:CB200X|NX500|CB500X|FORZA|ADV)/,'tour two'],[/^(?:SUPERCUB|CUB)/,'commute']],
+AEON:[[/^(?:NEWCOIN|COIN)/,'commute'],[/^MY150/,'manual'],[/^(?:BRERAX|STR300)/,'tour two']],
+HARTFORD:[[/^(?:雲豹|MINI|VR|HD)/,'manual']],
+KAWASAKI:[[/^(?:忍者|NINJA|Z125|Z250|Z300|Z400|Z650|Z900|ZX)/,'manual'],[/^VERSYS/,'tour two']],
+VESPA:[[/^(?:衝刺|SPRINT|PRIMAVERA|LX|ET)/,'commute'],[/^(?:GTS|GTV)/,'commute two']],
+BMW:[[/^(?:G310R|S1000R|F900R)/,'manual'],[/^(?:G310GS|F750GS|F850GS|R1250GS|R1300GS|C400)/,'tour two']],
+APRILIA:[[/^(?:RS125|RS457|RS660|RSV4|TUONO|GPR)/,'manual'],[/^(?:SRGT|SR150|SR125)/,'sport']],
+CFMOTO:[[/^(?:450SR|250SR|300SR|675SR|450NK|250NK|300NK|800NK)/,'manual'],[/^(?:450MT|800MT)/,'tour two']],
+LAMBRETTA:[[/^(?:V125|V200|VSPECIAL|X125|X300|G350)/,'commute']],
+'其他':[[/^(?:哈雷HARLEYDAVIDSONX440|HARLEYDAVIDSONX440|X440)/,'manual']]
+};
+function purposeModel(b){
+ const brand=String(b.brand||'').toUpperCase().replace(/\s/g,'');
+ const name=String(b.model||'').normalize('NFKC').toUpperCase().replace(/^【[^】]*】\s*/,'').replace(/^【[^\d]*?(?=\d{4})/,'').replace(/^\d{4}\s*/,'').replace(/[\s\-_'’·.]/g,'');
+ const labels={YAMAHA:/^(?:(?:山葉|YAMAHA))+/,SYM:/^(?:(?:三陽|SYM))+/,KYMCO:/^(?:(?:光陽|KYMCO))+/,PGO:/^(?:(?:摩特動力|PGO))+/,GOGORO:/^(?:(?:睿能|GOGORO))+/,SUZUKI:/^(?:(?:台鈴|鈴木|SUZUKI))+/,HONDA:/^(?:(?:本田|HONDA))+/,AEON:/^(?:(?:宏佳騰|AEON))+/,HARTFORD:/^(?:(?:哈特佛|HARTFORD))+/,KAWASAKI:/^(?:(?:川崎|KAWASAKI))+/,VESPA:/^(?:(?:偉士牌|VESPA))+/,BMW:/^BMW/,APRILIA:/^(?:(?:APRILIA|艾普利亞|阿普利亞))+/,CFMOTO:/^(?:(?:CFMOTO|春風))+/,LAMBRETTA:/^(?:(?:LAMBRETTA|蘭美達))+/};
+ return {brand,name:labels[brand]?name.replace(labels[brand],''):name};
+}
+function purposeTags(b){const {brand,name}=purposeModel(b);const family=(purposeFamilies[brand]||[]).find(([pattern])=>pattern.test(name));return family?family[1].split(' '):[]}
 function previewMatches(b,purpose=previewPurpose,budget=previewBudget){
- const name=b.model||'', cat=b.categories||[], p=b.price;
- const sport=/勁戰|CYGNUS|JET|DRG|KRV|雷霆|RACING|FORCE|SMAX|BWS|BWS|VJR|FIDDLE|SR GT/i.test(name);
- const tour=/MMBCU|曼巴|NMAX|XMAX|FORZA|BURGMAN|JOYMAX|RV|AK550|TMAX|DOWNTOWN|KRV|大羊|MAXSYM|CRUISYM|大地名流/i.test(name);
- const manual=cat.includes('white-manual')||/MT[- ]?\d|YZF|R15|R3\b|CBR|CB\d|NINJA|Z\d|GSX|DUKE|RC\d|野狼|KTR|檔車|街車|仿賽/i.test(name);
- const purposeMatch=!purpose||(purpose==='commute'&&!manual&&!tour&&(cat.some(c=>['electric','green-50','up-to-125','126-150'].includes(c))))||(purpose==='sport'&&sport)||(purpose==='tour'&&tour)||(purpose==='two'&&(tour||/MMBCU|曼巴|迪爵|名流|新豪邁|勁豪|全新迪爵|活力|LIKE|FIDDLE|VIVO|NMAX|XMAX/i.test(name)))||(purpose==='manual'&&manual);
+ const p=b.price, purposeMatch=!purpose||purposeTags(b).includes(purpose);
  const budgetMatch=!budget||(Number.isFinite(p)&&p>0&&((budget==='under'&&p<30000)||(budget==='mid'&&p>=30000&&p<50000)||(budget==='upper'&&p>=50000&&p<80000)||(budget==='high'&&p>=80000)));
  return purposeMatch&&budgetMatch;
 }
@@ -746,7 +771,7 @@ function previewUpdate(){
  for(const b of document.querySelectorAll('[data-budget]'))b.setAttribute('aria-pressed',String(b.dataset.budget===previewBudget));
  const labels=[previewPurposeNames[previewPurpose],previewBudgetNames[previewBudget]].filter(Boolean);
  const n=bikes.filter(b=>previewMatches(b)).length;
- $('previewSelection').textContent=(labels.length?'已選：'+labels.join(' ／ '):'不限用途與預算')+' · '+(bikes.length?n+' 台初步符合':'正在載入車庫')+'（用途為初步分類，仍需確認實車需求）';
+ $('previewSelection').textContent=(labels.length?'已選：'+labels.join(' ／ '):'不限用途與預算')+' · '+(bikes.length?n+' 台初步符合':'正在載入車庫')+'（依品牌與車系用途標籤推薦，未分類車款仍可在全部車款查看）';
  $('previewLine').href=createLineChatUrl('您好，我是從阿人車庫看到車庫，想詢問'+(labels.length?labels.join('、'):'適合我的車款')+'，再麻煩協助推薦，謝謝！');
 }
 function previewFeatured(){
