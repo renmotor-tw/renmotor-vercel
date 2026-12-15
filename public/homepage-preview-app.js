@@ -32,46 +32,12 @@ let previewPurpose='',previewBudget='';
 const previewPurposeNames={commute:'日常通勤',sport:'運動操控',tour:'舒適跑旅',two:'雙載實用',manual:'街車／仿賽'};
 const previewBudgetNames={under:'未滿 3 萬','30to40':'3–4 萬','40to50':'4–5 萬','50to60':'5–6 萬','60to80':'6–8 萬',high:'8 萬以上'};
 const previewBudgetRanges={under:[0,30000],'30to40':[30000,40000],'40to50':[40000,50000],'50to60':[50000,60000],'60to80':[60000,80000],high:[80000,Infinity]};
-// Brand + model-family whitelist, preview v1. Editorial multi-label taxonomy.
-// References: Yamaha firstmoto/NMAX; SYM MMBCU, CLBCU, Z1 attila; KYMCO GP/RTS;
-// Suzuki GSX-S150; Jorsindo NMAX/MMBCU tests; Dcard long-commute discussions.
-// Unknown or conflicting brand/model records are not guessed.
-const purposeFamilies={
-YAMAHA:[[/^(?:JOG|勁豪|AXISZ|LIMI|VINOORA|RSNEO|RSZERO|NEWCUXI|CUXI|RAY|GTRAERO)/,'commute'],[/^(?:勁戰|CYGNUS|FORCE|SMAX|BWS|水冷BWS|AUGUR)/,'sport'],[/^(?:NMAX|XMAX|TMAX|TRICITY)/,'tour two'],[/^(?:MT15|MT03|MT07|MT09|R15|R3321|R3(?:[^0-9]|$)|R7|R6|R1(?:[^0-9]|$)|YZFR|XSR|FZX)/,'manual']],
-SYM:[[/^(?:全新迪爵|新迪爵|迪爵|DUKE|4MICA|螞蟻|金發財)/,'commute two'],[/^(?:活力|VIVO|CLBCU|WOO|MIO|MII|GTSUPER|GT125|GP125|FIDDLE(?!DX))/,'commute'],[/^(?:Z1ATTILA|Z1125|Z1$)/,'commute sport'],[/^(?:NEWJET|JET|DRG|FNX|KRN|FIGHTER|FIDDLEDX)/,'sport'],[/^(?:MMBCU|曼巴|MAXSYM|JOYMAX|JOYRIDE|CRUISYM|TTLBT|ADXTG|ADX)/,'tour two'],[/^(?:野狼|T1150|T2250|SB300|T3|WOLF)/,'manual']],
-KYMCO:[[/^(?:大地名流|新名流|名流|GOODWAY|新豪邁|超級金牌|金牌|勁多利|DOLLAR)/,'commute two'],[/^(?:GP125|GP$|MANY|NEWMANY|LIKE|ROMEO|哥倫布|NICE|CUE|V2|奔騰V2|XSENSE|CHERRY|俏麗|K1|優格|YOGURT|XGOING|得意|GENIE)/,'commute'],[/^(?:XTOWN|ROMAGT|AK550|DOWNTOWN|KRVGT|KXCT|XCITING)/,'tour two'],[/^(?:KRV|RTS|雷霆|RACING|RCS|VJR|G6)/,'sport'],[/^(?:KRIDER|KTR|酷龍|QUANNON|KPIPE)/,'manual']],
-PGO:[[/^(?:NEWJBUBU|JBUBU|BON|春天|SPRING|UR1)/,'commute'],[/^(?:ALPHAMAX|阿法妹|TIGRA|彪虎|TIG170)/,'sport']],
-GOGORO:[[/^(?:VIVAXL|3PLUS|3鑰匙版|3$|2PLUS)/,'commute two'],[/^(?:VIVA|JEGO|DELIGHT|2DELIGHT|1PLUS)/,'commute'],[/^(?:SUPERSPORT|S2|S3)/,'sport']],
-SUZUKI:[[/^(?:SALUTO|SUI|SWISH|NEWNEX|NEX|ADDRESS)/,'commute'],[/^(?:GSX|小阿魯|GIXXER|BANDIT)/,'manual'],[/^BURGMAN/,'tour two']],
-HONDA:[[/^(?:MSX|GROM|CBR|CB300F|CB650R|HORNET)/,'manual'],[/^(?:CB200X|NX500|CB500X|FORZA|ADV)/,'tour two'],[/^(?:SUPERCUB|CUB)/,'commute']],
-AEON:[[/^(?:NEWCOIN|COIN)/,'commute'],[/^MY150/,'manual'],[/^(?:BRERAX|STR300)/,'tour two']],
-HARTFORD:[[/^(?:雲豹|MINI|VR|HD)/,'manual']],
-KAWASAKI:[[/^(?:忍者|NINJA|Z125|Z250|Z300|Z400|Z650|Z900|ZX)/,'manual'],[/^VERSYS/,'tour two']],
-VESPA:[[/^(?:衝刺|SPRINT|PRIMAVERA|LX|ET)/,'commute'],[/^(?:GTS|GTV)/,'commute two']],
-BMW:[[/^(?:G310R|S1000R|F900R)/,'manual'],[/^(?:G310GS|F750GS|F850GS|R1250GS|R1300GS|C400)/,'tour two']],
-APRILIA:[[/^(?:RS125|RS457|RS660|RSV4|TUONO|GPR)/,'manual'],[/^(?:SRGT|SR150|SR125)/,'sport']],
-CFMOTO:[[/^(?:450SR|250SR|300SR|675SR|450NK|250NK|300NK|800NK)/,'manual'],[/^(?:450MT|800MT)/,'tour two']],
-LAMBRETTA:[[/^(?:V125|V200|VSPECIAL|X125|X300|G350)/,'commute']],
-'其他':[[/^(?:哈雷HARLEYDAVIDSONX440|HARLEYDAVIDSONX440|X440)/,'manual']]
-};
-function purposeModel(b){
- const brand=String(b.brand||'').toUpperCase().replace(/\s/g,'');
- const name=String(b.model||'').normalize('NFKC').toUpperCase().replace(/^【[^】]*】\s*/,'').replace(/^【[^\d]*?(?=\d{4})/,'').replace(/^\d{4}\s*/,'').replace(/[\s\-_'’·.]/g,'');
- const labels={YAMAHA:/^(?:(?:山葉|YAMAHA))+/,SYM:/^(?:(?:三陽|SYM))+/,KYMCO:/^(?:(?:光陽|KYMCO))+/,PGO:/^(?:(?:摩特動力|PGO))+/,GOGORO:/^(?:(?:睿能|GOGORO))+/,SUZUKI:/^(?:(?:台鈴|鈴木|SUZUKI))+/,HONDA:/^(?:(?:本田|HONDA))+/,AEON:/^(?:(?:宏佳騰|AEON))+/,HARTFORD:/^(?:(?:哈特佛|HARTFORD))+/,KAWASAKI:/^(?:(?:川崎|KAWASAKI))+/,VESPA:/^(?:(?:偉士牌|VESPA))+/,BMW:/^BMW/,APRILIA:/^(?:(?:APRILIA|艾普利亞|阿普利亞))+/,CFMOTO:/^(?:(?:CFMOTO|春風))+/,LAMBRETTA:/^(?:(?:LAMBRETTA|蘭美達))+/};
- return {brand,name:labels[brand]?name.replace(labels[brand],''):name};
+// V4.2.1: load independently versioned knowledge, no model is guessed when unavailable.
+let knowledgeIndex=null;
+async function loadKnowledge(){
+ try{const r=await fetch('./vehicle-knowledge/catalog.json',{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);knowledgeIndex=RenMotorKnowledge.build(await r.json())}catch(error){console.warn('Knowledge catalog unavailable',error)}
 }
-// Editorial suitability levels, not measured manufacturer ratings.
-function purposeScores(b){
- const {brand,name}=purposeModel(b),family=(purposeFamilies[brand]||[]).find(([pattern])=>pattern.test(name)),scores={};
- if(!family)return scores;
- for(const tag of family[1].split(' '))scores[tag]=3;
- if(scores.sport&&!scores.manual&&!scores.commute)scores.commute=2;
- if(scores.tour&&!scores.manual&&!scores.commute&&!/^(?:CB200X|NX500|CB500X|VERSYS|G310GS|F750GS|F850GS|R1250GS|R1300GS|450MT|800MT)/.test(name))scores.commute=2;
- if(brand==='SYM'&&/^(?:MMBCU|曼巴)/.test(name))scores.sport=2;
- if(brand==='SYM'&&/^(?:Z1ATTILA|Z1125|Z1$)/.test(name))scores.sport=2;
- if(brand==='YAMAHA'&&/^(?:勁豪|AXISZ)/.test(name))scores.two=2;
- return scores;
-}
+function purposeScores(b){return knowledgeIndex?knowledgeIndex.score(b):{}}
 function purposeTags(b){return Object.keys(purposeScores(b))}
 function purposeScore(b,purpose){return purposeScores(b)[purpose]||0}
 function previewMatches(b,purpose=previewPurpose,budget=previewBudget){
@@ -723,6 +689,7 @@ async function loadVehicles(refresh=false) {
   if(previewInventoryLoading)return;
   previewInventoryLoading=true;
   try {
+    if(!knowledgeIndex)await loadKnowledge();
     const response=await fetch('./vehicles.json?ts='+Date.now(),{cache:'no-store'});
     if(!response.ok)throw new Error(`HTTP ${response.status}`);
     const data=await response.json();
@@ -777,6 +744,7 @@ async function loadVehicles(refresh=false) {
     previewLastLoad=Date.now();
     inventoryReady=true;
     updateFilters();render(!refresh); previewFeatured();
+    const summary=$('previewKnowledgeSummary');if(summary){if(knowledgeIndex){const a=knowledgeIndex.audit(bikes);summary.textContent=a.matched+' / '+a.total;}else summary.textContent='—';}
     $('syncStatus').textContent=`已載入 ${bikes.length} 筆公開商品資料。資料為定期更新，非即時庫存。`;
     inventoryReady = true;
     for (const button of inventoryCategoryButtons.values()) button.disabled = false;
