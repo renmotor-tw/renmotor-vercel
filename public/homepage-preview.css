@@ -71,3 +71,5 @@
 .preview-promotion-exclusive{display:block;color:var(--lime);font-weight:750}
 @media(max-width:850px){.homepage-preview .preview-hero-grid>.preview-hero-side{order:1}.homepage-preview .preview-hero-grid>.preview-finder-section{order:2}.homepage-preview .preview-hero-side{gap:10px}.preview-promotion{padding:11px}}
 @media(max-width:560px){.preview-promotion .purchase-banner{padding:9px 10px;gap:4px 8px}.preview-promotion .purchase-banner-copy strong{font-size:13px}.preview-promotion .purchase-banner-amount>strong{font-size:25px}.preview-promotion-heading>span{font-size:9px}.preview-promotion .purchase-banner-action-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+
+.preview-knowledge-note{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:#a8b3a5;font-size:12px;margin-top:8px}.preview-knowledge-note strong{color:var(--lime)}.preview-knowledge-note a{margin-left:auto;color:var(--lime);text-decoration:underline;text-underline-offset:3px}
