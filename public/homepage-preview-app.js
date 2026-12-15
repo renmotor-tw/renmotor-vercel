@@ -801,40 +801,53 @@ function previewRecordView(b){
  previewViews[key]=[...old,now];
  for(const k of Object.keys(previewViews)){const a=Array.isArray(previewViews[k])?previewViews[k].filter(t=>Number.isFinite(t)&&t<=now&&t>now-previewWeek):[];if(a.length)previewViews[k]=a;else delete previewViews[k]}
  try{localStorage.setItem(previewViewKey,JSON.stringify(previewViews))}catch{}
+ previewFeatured();
 }
 function previewViewCount(b,now=Date.now()){return (Array.isArray(previewViews[b.id])?previewViews[b.id]:[]).filter(t=>Number.isFinite(t)&&t<=now&&t>now-previewWeek).length}
 function previewNewest(list){return [...list].sort((a,b)=>(Number.isFinite(b.sourcePublishedAt)?b.sourcePublishedAt:-Infinity)-(Number.isFinite(a.sourcePublishedAt)?a.sourcePublishedAt:-Infinity))}
-let featureMode='latest',featureList=[],featureIndex=0,featureTimer=null,featurePaused=false,featureHover=false,featureFocus=false,touchStartX=null;
 const featureFailed=new Set();
+function previewFeatureLists(photos,viewCount){
+ const latest=photos.slice(0,10);
+ const ranked=photos.filter(b=>viewCount(b)>0).sort((a,b)=>viewCount(b)-viewCount(a));
+ const latestIds=new Set(latest.map(b=>b.id)),rankedIds=new Set(ranked.map(b=>b.id));
+ // Prefer different inventory for fallback, but genuine local popularity takes precedence.
+ const fallback=[...photos.filter(b=>!rankedIds.has(b.id)&&!latestIds.has(b.id)),...photos.filter(b=>!rankedIds.has(b.id)&&latestIds.has(b.id))];
+ return {latest,popular:[...ranked,...fallback].slice(0,10)};
+}
+function makePreviewCarousel(mode){
+ const el=name=>$(name+'-'+mode),root=el('previewCarousel'),img=el('previewHeroImage');
+ let list=[],index=0,timer=null,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,hover=false,focus=false,touchX=null,touchY=null;
+ const title=mode==='latest'?'最新上架':'阿人精選';
+ function show(){
+  const b=list[index];
+  el('previewPrev').disabled=el('previewNext').disabled=list.length<2;
+  if(!b){img.hidden=true;img.onerror=null;el('previewHeroName').textContent='目前無可展示車款';el('previewHeroStore').textContent='';el('previewHeroPrice').textContent='';el('previewHeroDetail').disabled=true;el('previewSlideCount').textContent='0 / 0';el('previewFeatureTag').textContent='暫無車款';return}
+  img.onerror=()=>{if(!featureFailed.has(b.id)){featureFailed.add(b.id);previewFeatured()}};
+  img.hidden=false;img.alt=b.model+' 實車照片';img.src=imageUrl(b.image_url);
+  el('previewHeroStore').textContent=b.store+' · '+(b.year?b.year+' 年':'年份未提供');
+  el('previewHeroName').textContent=b.model;el('previewHeroPrice').textContent=money(b.price);
+  el('previewHeroDetail').disabled=false;el('previewHeroDetail').onclick=()=>openDetail(b.id);
+  el('previewFeatureTag').textContent=mode==='latest'?'最新上架 · 實車展示':previewViewCount(b)>0?'本機人氣測試':'新上架車款補足';
+  el('previewSlideCount').textContent=(index+1)+' / '+list.length;
+ }
+ function schedule(){clearTimeout(timer);if(!paused&&!hover&&!focus&&list.length>1)timer=setTimeout(()=>{if(!document.hidden&&!document.querySelector('dialog[open],#modal.open'))step(1);else schedule()},6000)}
+ function step(n){if(list.length<2)return;index=(index+n+list.length)%list.length;show();schedule()}
+ function pauseLabel(){el('previewPause').textContent=paused?'播放':'暫停';el('previewPause').setAttribute('aria-label',(paused?'播放':'暫停')+title+'輪播')}
+ el('previewPrev').onclick=()=>step(-1);el('previewNext').onclick=()=>step(1);
+ el('previewPause').onclick=()=>{paused=!paused;pauseLabel();schedule()};pauseLabel();
+ root.addEventListener('mouseenter',()=>{hover=true;schedule()});root.addEventListener('mouseleave',()=>{hover=false;schedule()});
+ root.addEventListener('focusin',()=>{focus=true;schedule()});root.addEventListener('focusout',e=>{if(!root.contains(e.relatedTarget)){focus=false;schedule()}});
+ root.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY},{passive:true});
+ root.addEventListener('touchend',e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;touchX=touchY=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1)},{passive:true});
+ root.addEventListener('touchcancel',()=>{touchX=touchY=null},{passive:true});
+ return {setList(next){const current=list[index]?.id;list=next;index=Math.max(0,list.findIndex(b=>b.id===current));el('previewFeatureInfo').textContent=mode==='latest'?'依官方上架時間排序 · 最多 10 台':list.some(b=>previewViewCount(b)>0)?'預覽：本機近 7 日查看紀錄，最新車款補足':'全站人氣尚未串接 · 以其他新上架車款補足';show();schedule()}};
+}
+const previewCarousels={latest:makePreviewCarousel('latest'),popular:makePreviewCarousel('popular')};
 function previewFeatured(){
  const photos=previewNewest(bikes.filter(b=>imageUrl(b.image_url)&&!featureFailed.has(b.id)));
- const ranked=featureMode==='popular'?photos.filter(b=>previewViewCount(b)>0).sort((a,b)=>previewViewCount(b)-previewViewCount(a)): [];
- featureList=(featureMode==='popular'?[...ranked,...photos.filter(b=>!ranked.includes(b))]:photos).slice(0,10);
- featureIndex=0;
- document.querySelectorAll('[data-feature]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.feature===featureMode)));
- $('previewFeatureInfo').textContent=featureMode==='latest'?'依官方上架時間排序 · 最新 10 台':ranked.length?'預覽：僅本瀏覽器近 7 日查看紀錄，不足以最新車補足':'尚無全站人氣資料 · 先以最新車款展示';
- featureShow(); featureSchedule();
+ const lists=previewFeatureLists(photos,previewViewCount);
+ previewCarousels.latest.setList(lists.latest);previewCarousels.popular.setList(lists.popular);
 }
-function featureShow(){
- const b=featureList[featureIndex],img=$('previewHeroImage');
- if(!b){img.hidden=true;$('previewHeroName').textContent='目前無可展示車款';$('previewHeroPrice').textContent='';$('previewHeroDetail').disabled=true;$('previewSlideCount').textContent='0 / 0';return}
- img.hidden=false;img.onerror=()=>{featureFailed.add(b.id);previewFeatured()};
- img.src=imageUrl(b.image_url);img.alt=b.model+' 實車照片';
- $('previewHeroStore').textContent=b.store+' · '+(b.year||'')+'年';
- $('previewHeroName').textContent=b.model;$('previewHeroPrice').textContent=money(b.price);
- $('previewHeroDetail').disabled=false;$('previewHeroDetail').onclick=()=>openDetail(b.id);
- $('previewFeatureTag').textContent=featureMode==='latest'?'最新上架 · 實車展示':previewViewCount(b)>0?'阿人精選 · 本機瀏覽測試':'阿人精選 · 新上架補足';
- $('previewSlideCount').textContent=(featureIndex+1)+' / '+featureList.length;
-}
-function featureStep(n){if(featureList.length<2)return;featureIndex=(featureIndex+n+featureList.length)%featureList.length;featureShow();featureSchedule()}
-function featureSchedule(){clearTimeout(featureTimer);if(!featurePaused&&!featureHover&&!featureFocus&&featureList.length>1)featureTimer=setTimeout(()=>{if(!document.hidden&&!document.querySelector('dialog[open],#modal.open'))featureStep(1);else featureSchedule()},6000)}
-document.querySelectorAll('[data-feature]').forEach(b=>b.onclick=()=>{featureMode=b.dataset.feature;previewFeatured()});
-$('previewPrev').onclick=()=>featureStep(-1);$('previewNext').onclick=()=>featureStep(1);
-$('previewPause').onclick=()=>{featurePaused=!featurePaused;$('previewPause').textContent=featurePaused?'播放':'暫停';$('previewPause').setAttribute('aria-label',featurePaused?'播放輪播':'暫停輪播');featureSchedule()};
-const carousel=$('previewCarousel');carousel.addEventListener('mouseenter',()=>{featureHover=true;featureSchedule()});carousel.addEventListener('mouseleave',()=>{featureHover=false;featureSchedule()});
-carousel.addEventListener('focusin',()=>{featureFocus=true;featureSchedule()});carousel.addEventListener('focusout',e=>{if(!carousel.contains(e.relatedTarget)){featureFocus=false;featureSchedule()}});
-carousel.addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].clientX},{passive:true});carousel.addEventListener('touchend',e=>{if(touchStartX===null)return;const dx=e.changedTouches[0].clientX-touchStartX;touchStartX=null;if(Math.abs(dx)>55)featureStep(dx<0?1:-1)},{passive:true});
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){featurePaused=true;$('previewPause').textContent='播放';$('previewPause').setAttribute('aria-label','播放輪播')}
 for(const b of document.querySelectorAll('[data-purpose]'))b.addEventListener('click',()=>{previewPurpose=b.dataset.purpose;previewUpdate();render(true)});
 for(const b of document.querySelectorAll('[data-budget]'))b.addEventListener('click',()=>{previewBudget=b.dataset.budget;previewUpdate();render(true)});
 $('previewApply').onclick=()=>{render(true);$('inventory').scrollIntoView()};
