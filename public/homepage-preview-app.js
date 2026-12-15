@@ -806,6 +806,9 @@ function previewUpdate(n){
  if(typeof n==='number')$('previewMatchesCount').textContent=n;
  $('previewNoResults').hidden=!(inventoryReady&&Number($('previewMatchesCount').textContent)===0);
  const labels=[previewPurposeNames[previewPurpose],previewBudgetNames[previewBudget],activeFilters.search,activeFilters.storeFilter,activeFilters.brandFilter,activeFilters.categoryFilter&&$('categoryFilter').querySelector('option[value="'+CSS.escape(activeFilters.categoryFilter)+'"]')?.textContent,activeFilters.warrantyFilter&&inventoryCategoryCopy[activeFilters.warrantyFilter]?.title,offersOnly?'優惠車款':''].filter(Boolean);
+ const hasFilters=Boolean(previewPurpose||previewBudget||offersOnly||filterIds.some(id=>activeFilters[id]!==defaultFilters[id]));
+ filterToggle.classList.toggle('has-filters',hasFilters);
+ filterToggle.setAttribute('aria-label',hasFilters?'篩選車款，已套用條件':'篩選車款');
  $('previewActiveWrap').hidden=!labels.length;
  $('previewActiveLabels').textContent=labels.join(' · ');
  $('previewSearch').value=activeFilters.search;
