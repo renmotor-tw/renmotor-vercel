@@ -953,21 +953,21 @@ document.addEventListener('visibilitychange',()=>{if(inventoryReady&&!document.h
       }
     }
   }
-  giftBanner.style.marginTop = '10px';
+  // Preview: spacing is controlled by the compact promotion panel stylesheet.
   originalBanner.after(giftBanner);
   originalDialog.after(giftDialog);
 
   // 共用活動注意事項：有活動才顯示，僅剩一項時不再顯示二選一提醒。
   const campaignNotice = document.createElement('div');
-  campaignNotice.className = 'wrap purchase-campaign';
+  campaignNotice.className = 'purchase-campaign';
   campaignNotice.id = 'purchaseCampaignNotice';
   campaignNotice.hidden = true;
   const noticeText = document.createElement('p');
-  noticeText.style.cssText = 'margin:10px 0 0;padding:0 4px;color:#b9beb4;font-size:.875rem;line-height:1.7;';
+  noticeText.className = 'preview-promotion-notice';
   const purchaseOnly = document.createElement('span');
-  purchaseOnly.style.cssText = 'display:block;color:#a3ff12;font-weight:750;';
+  purchaseOnly.className = 'preview-promotion-purchase-only';
   const exclusive = document.createElement('strong');
-  exclusive.style.cssText = 'display:block;color:#a3ff12;font-weight:750;';
+  exclusive.className = 'preview-promotion-exclusive';
   exclusive.textContent = '・兩項優惠不能同時使用，一台車選其中一項！！';
   noticeText.append(purchaseOnly, exclusive);
   campaignNotice.append(noticeText);
@@ -1062,6 +1062,7 @@ document.addEventListener('visibilitychange',()=>{if(inventoryReady&&!document.h
   function updateCampaignNotice() {
     const activeCount = Number(!originalBanner.hidden) + Number(!giftBanner.hidden);
     campaignNotice.hidden = activeCount === 0;
+    $('previewPromotion').hidden = activeCount === 0;
     purchaseOnly.textContent = activeCount === 2
       ? '※兩項優惠活動只適用購車，不適用販售車輛(收購車輛)'
       : '※本優惠活動只適用購車，不適用販售車輛(收購車輛)';
