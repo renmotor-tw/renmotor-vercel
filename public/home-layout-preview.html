@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="renmotor-release" content="V4.6.8-preview">
+<meta name="renmotor-release" content="V4.6.9-preview">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="theme-color" content="#090909">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vZ8yCL32pHidT0uAPjjKKcWY0wC6vhXxW0AxsTrKnfs='; style-src 'self' 'sha256-I6r+aCB6O24Spm06+plebTzB2UmuXjkNbv8rUxQJM7s='; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; img-src 'self' https://cdn.store-assets.com https://www.googletagmanager.com https://*.google-analytics.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
-<title>阿人車庫 RenMotor｜首頁預覽 V4.6.8</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-FqrJiiAgKQwOu7STr4KQEJ3HXsJP1tnLFiYEtj/EUUY='; style-src 'self' 'sha256-UZPBFwG+RyUMO9KHxQQqN0KLARvdBExf0EXs2aBcnM8='; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; img-src 'self' https://cdn.store-assets.com https://www.googletagmanager.com https://*.google-analytics.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>阿人車庫 RenMotor｜首頁預覽 V4.6.9</title>
 <meta name="description" content="阿人車庫 RenMotor_ 為貳輪嶼中古機車在職業務獨立建立的車輛展示平台。瀏覽中古機車並透過貳輪嶼官方 LINE 詢問車況、價格與賞車安排。">
 
 <link rel="icon" href="./favicon.png" type="image/png" sizes="96x96">
@@ -110,6 +110,23 @@
 .hp-review-board>.hp-review-source{color:var(--hp-muted);font-size:13px;margin:12px 0 0}
 @media(max-width:700px){.hp-review-store-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.hp-review-track>.hp-review-card{flex-basis: min(83%,300px);width:min(83%,300px)}.hp-review-stores summary{width:100%}}
+
+.hp-feature-label{color:var(--hp-mint);font-size:clamp(16px,2vw,21px);margin-right:8px}
+.hp-review-tools #hp-review-count{display:inline-block;color:var(--hp-muted);font-size:12px}
+.hp-latest-board{margin:24px 0 14px;border-top:1px solid var(--hp-line);padding-top:17px}
+.hp-latest-head h3{color:var(--hp-fg);margin:0 0 4px;font-size:clamp(19px,2vw,25px)}
+.hp-latest-head p{margin:0 0 12px;font-size:13px;color:var(--hp-muted);line-height:1.55}
+.hp-latest-board .hp-review-card{min-height:145px}
+
+#contact .hp-footer-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr) minmax(0,1.48fr);gap:clamp(12px,2.2vw,32px);align-items:center}
+#contact .hp-footer-grid>*{min-width:0}
+#contact .hp-footer-about{border:1px solid #627338;background:#121510;padding:clamp(14px,1.5vw,22px);border-radius:4px}
+#contact .hp-footer-about h2{margin:0 0 8px;color:var(--hp-mint);font-size:18px;line-height:1.4}
+#contact .hp-footer-about p{color:var(--hp-fg);margin:0;line-height:1.65;font-size:14px}
+#contact .hp-footer-about p+p{margin-top:8px;padding-top:8px;border-top:1px solid var(--hp-line);color:var(--hp-muted)}
+#contact .hp-footer-grid .line-contact{width:auto;max-width:none}
+#contact .hp-footer-grid .line-contact .line-qr{max-width:25%;height:auto;object-fit:contain;flex:none}
+@media(max-width:970px){#contact .hp-footer-grid{grid-template-columns:minmax(0,1fr);align-items:start;gap:16px}}
 </style>
 </head>
 <body>
@@ -268,13 +285,13 @@
 <section class="wrap hp-reviews" aria-labelledby="hp-review-title"><div class="hp-review-board">
 <div class="hp-review-heading"><div><span class="eyebrow">CUSTOMER REVIEWS / 2MOTOR</span>
 <h2 id="hp-review-title" data-hpt="reviewTitle">各間門市的真實顧客評價</h2>
-<p data-hpt="reviewIntro">最新兩則排最前，其他四則每天輪換，不卡星等、不標分店。</p></div>
+<p data-hpt="reviewIntro">上方精選輪播以最新兩則開頭，其餘優先選 4～5 星；下方最新九則不挑星。</p></div>
 <button type="button" class="btn ghost" id="hp-review-day" aria-controls="hp-review-track">模擬隔天</button></div>
 <p class="hp-review-notice" data-hpt="reviewNotice">版型預覽：星等和日期都是測試資料，不是真實評論，也沒有自動抓 Google 評論。</p>
-<div class="hp-review-tools"><span id="hp-review-count" role="status" aria-atomic="true"></span><div class="hp-controls" role="group" aria-labelledby="hp-review-title">
+<div class="hp-review-tools"><div><strong class="hp-feature-label" data-hpt="reviewFeatured">精選顧客回饋</strong> <span id="hp-review-count" role="status" aria-atomic="true"></span></div><div class="hp-controls" role="group" aria-labelledby="hp-review-title">
 <button type="button" id="hp-review-prev" aria-controls="hp-review-track">‹</button><button type="button" id="hp-review-next" aria-controls="hp-review-track">›</button><button type="button" id="hp-review-toggle" aria-controls="hp-review-track" aria-pressed="false">暫停</button></div></div>
 <div class="hp-review-track" id="hp-review-track" role="region" tabindex="0" aria-labelledby="hp-review-title"></div>
-<details class="hp-review-more"><summary class="btn ghost"><span class="hp-review-more-open" data-hpt="reviewMore">看更多示意卡 ↓</span><span class="hp-review-more-close" data-hpt="reviewLess">收起示意卡 ↑</span></summary><div class="hp-review-grid" id="hp-review-more-cards"></div></details>
+<section class="hp-latest-board" aria-labelledby="hp-latest-title"><div class="hp-latest-head"><h3 id="hp-latest-title" data-hpt="reviewLatestTitle">最新 9 則</h3><p data-hpt="reviewLatestNote">按留言時間由新到舊，不挑星。下方不隨精選輪換而改變。</p></div><div class="hp-review-grid" id="hp-review-more-cards"></div></section>
 <details class="hp-review-stores" id="hp-review-stores"><summary class="btn primary" data-hpt="reviewGo">選門市看 Google 原評</summary>
 <div class="hp-review-store-panel"><p data-hpt="reviewStoreHint">每個入口只開指定門市。若裝置顯示的是商家首頁，再點「評論」即可。</p>
 <div class="hp-review-store-list"><a href="https://www.google.com/maps/place//data=!4m4!3m3!1s0x34680274588d41d5:0xf5577b595d7fa241!9m1!1b1" target="_blank" rel="noopener noreferrer" data-hpt="store0">新北中和店 <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/place//data=!4m4!3m3!1s0x3442a9545795de5f:0x7ba1c520b4e53de4!9m1!1b1" target="_blank" rel="noopener noreferrer" data-hpt="store1">新莊三重店 <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/place//data=!4m4!3m3!1s0x34681dc7ca74185f:0xd410d4f8f402beb!9m1!1b1" target="_blank" rel="noopener noreferrer" data-hpt="store2">新北樹林店 <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/place//data=!4m4!3m3!1s0x3468235020850117:0xbde9051dc3cdfad9!9m1!1b1" target="_blank" rel="noopener noreferrer" data-hpt="store3">桃園中壢店 <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/place//data=!4m4!3m3!1s0x3468359304266fcf:0xe330ef3377ad4f88!9m1!1b1" target="_blank" rel="noopener noreferrer" data-hpt="store4">新竹店 <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/place//data=!4m4!3m3!1s0x3469170f34889a11:0x8d3709e8058f1f20!9m1!1b1" target="_blank" rel="noopener noreferrer" data-hpt="store5">台中旗艦店 <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/place//data=!4m4!3m3!1s0x3469176028748939:0x5f6074b85b65888e!9m1!1b1" target="_blank" rel="noopener noreferrer" data-hpt="store6">南台中店 <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/place//data=!4m4!3m3!1s0x346923d3a2b8cadd:0xa5570739ee4de3d8!9m1!1b1" target="_blank" rel="noopener noreferrer" data-hpt="store7">台中太平店 <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/place//data=!4m4!3m3!1s0x346e7704a72221cf:0x60e6dc7ae9c751a!9m1!1b1" target="_blank" rel="noopener noreferrer" data-hpt="store8">台南店 <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/place//data=!4m4!3m3!1s0x346e0563c5a16da5:0x460164a4ba508da7!9m1!1b1" target="_blank" rel="noopener noreferrer" data-hpt="store9">高雄店 <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/place//data=!4m4!3m3!1s0x34689fe6b8f2b733:0xb326434532e94b5f!9m1!1b1" target="_blank" rel="noopener noreferrer" data-hpt="store10">花蓮店 <span aria-hidden="true">↗</span></a></div><a class="hp-review-office" href="https://shop.2motor.tw/pages/allstoreinfo" target="_blank" rel="noopener noreferrer" data-hpt="reviewOfficial">核對貳輪嶼官方分店資訊 ↗</a></div>
@@ -282,19 +299,20 @@
 <p class="hp-review-source" data-hpt="reviewSource">上方輪播未接正式資料；Google 原評和本站顧客回饋是不同來源。</p>
 </div></section>
 </main>
-<footer id="contact"><div class="wrap footer-row">
+<footer id="contact"><div class="wrap footer-row hp-footer-grid">
   <div>
     <div class="footer-brand">Ren<span>Motor_</span> 阿人車庫</div>
     <div class="footer-note">中古機車精選 · FIND YOUR RIDE</div>
     <div class="footer-disclaimer">車況、價格與保固以實際確認及書面約定為準。</div>
     <div class="footer-copyright">© 2026 阿人車庫製作.</div>
   </div>
+  <section id="about-renmotor" class="hp-footer-about" aria-labelledby="hp-footer-about-title"><h2 id="hp-footer-about-title" data-hpt="about">關於阿人車庫</h2><p data-hpt="aboutA">阿人車庫由貳輪嶼中古機車在職業務獨立建立，提供選車建議、車款展示與賞車諮詢，並非貳輪嶼官方網站。</p><p data-hpt="aboutB">首頁「找阿人聊車」通往阿人車庫官方 LINE；其他車款詢問、聯繫按鈕和 QR Code 仍通往貳輪嶼官方 LINE。實際銷售、簽約及交易依公司流程辦理。</p></section>
   <section class="line-contact" aria-labelledby="line-contact-title">
     <div>
       <h2 id="line-contact-title">有喜歡的車輛嗎？</h2>
       <p>透過阿人車庫找到心儀的車款後，歡迎透過貳輪嶼官方 LINE 聯繫，進行車輛諮詢、車況確認及賞車安排。</p>
       <a class="line-action" id="lineAddFriend" data-line-contact href="https://line.me/R/ti/p/%40motor1688" target="_blank" rel="noopener noreferrer">聯繫貳輪嶼官方 LINE</a>
-      <details id="about-renmotor" class="hp-about"><summary data-hpt="about">關於阿人車庫</summary><p data-hpt="aboutA">阿人車庫由貳輪嶼中古機車在職業務獨立建立，提供選車建議、車款展示與賞車諮詢，並非貳輪嶼官方網站。</p><p data-hpt="aboutB">首頁「找阿人聊車」通往阿人車庫官方 LINE；其他車款詢問、聯繫按鈕和 QR Code 仍通往貳輪嶼官方 LINE。實際銷售、簽約及交易依公司流程辦理。</p></details>
+
     </div>
     <img class="line-qr" src="./line-qr.png?v=bb7c1af05fe2" width="120" height="120" loading="lazy" alt="掃描 QR Code 加入貳輪嶼車業官方 LINE @motor1688">
   </section>
@@ -490,6 +508,7 @@
     vi:{banner:"BẢN XEM TRƯỚC · TRANG CHÍNH KHÔNG ĐỔI",hello:"Chào bạn, mình là Ren 👋",job:"Tư vấn xe máy đã qua sử dụng",lead:"Bạn muốn mua, bán xe hoặc chưa biết chọn xe nào?",leadFollow:"Mình có thể tư vấn theo nhu cầu và ngân sách của bạn.",line:"Trò chuyện với Ren ↗",search:"Tìm xe",searchHint:"Tìm theo mẫu xe, hãng hoặc mã xe",newTitle:"Xe mới đăng",newDesc:"Sắp theo thời điểm đăng",picksTitle:"Xe Ren chọn",picksDesc:"Xe đi làm, chở hai người, xe thể thao và xe côn tay",all:"Xem tất cả xe ↘",reviewTitle:"Đánh giá thật của khách hàng tại các cửa hàng",reviewIntro:"Xem nhận xét mới nhất ngay tại đây. Không lọc theo sao hay ghi tên chi nhánh.",reviewGo:"Đánh giá gốc trên Google Maps ↗",reviewCardBadge:"Mẫu bố cục",reviewOrder:"Mới nhất",reviewNotice:"Bản xem trước bố cục. Số sao và nội dung chỉ để minh họa, không phải đánh giá thật.",reviewBody:"Nội dung đánh giá sẽ hiển thị tại đây",reviewName:"Tên hiển thị của khách",reviewDate:"Ngày đánh giá",reviewMore:"Xem thêm đánh giá ↓",reviewLess:"Thu gọn đánh giá ↑",reviewSource:"Chỉ hiển thị phản hồi khi khách đồng ý công khai. Đánh giá Google được xem riêng.",about:"Về RenMotor",aboutA:"RenMotor là trang giới thiệu xe độc lập, không phải trang chính thức của 2Motor.",aboutB:"Nút trò chuyện với Ren trên trang chủ mở LINE của RenMotor. Các liên kết hỏi xe khác và mã QR vẫn mở LINE chính thức của 2Motor.",pause:"Tạm dừng",play:"Tiếp tục",prev:"Xe trước",next:"Xe tiếp theo",loading:"Đang tải danh sách xe…",empty:"Không có xe phù hợp.",snapshot:"Đang hiển thị dữ liệu đã lưu; vui lòng xác nhận xe với cửa hàng.",noPhoto:"Không có ảnh",priceNA:"Hỏi giá"}
   };
   for(const [language,labels] of Object.entries({"zh": {"reviewSampleLatest": "最新・版型示意", "reviewSample": "示意卡", "reviewToday": "回到今天", "reviewTomorrow": "模擬隔天", "reviewDayNow": "今天的示意輪換", "reviewDayNext": "隔天的示意輪換", "reviewPrev": "上一張評價", "reviewNext": "下一張評價"}, "en": {"reviewSampleLatest": "Latest · sample", "reviewSample": "Sample", "reviewToday": "Back to today", "reviewTomorrow": "Simulate tomorrow", "reviewDayNow": "Today’s sample rotation", "reviewDayNext": "Tomorrow’s sample rotation", "reviewPrev": "Previous review", "reviewNext": "Next review", "reviewIntro": "The newest two appear first; four more rotate daily. No star filter or branch label.", "reviewNotice": "Layout preview. The ratings and dates are test data; no Google reviews are imported.", "reviewGo": "Choose a store to see Google reviews", "reviewMore": "See more samples ↓", "reviewLess": "Hide samples ↑", "reviewStoreHint": "Each link opens just that store. If Maps shows the store profile, tap Reviews.", "reviewOfficial": "Verify official 2Motor locations ↗", "reviewSource": "The carousel is not connected to real data. Google reviews and feedback collected here are separate.", "store0": "Zhonghe ↗", "store1": "Xinzhuang–Sanchong ↗", "store2": "Shulin ↗", "store3": "Zhongli ↗", "store4": "Hsinchu ↗", "store5": "Taichung Flagship ↗", "store6": "South Taichung ↗", "store7": "Taiping ↗", "store8": "Tainan ↗", "store9": "Kaohsiung ↗", "store10": "Hualien ↗"}, "vi": {"reviewSampleLatest": "Mới nhất · mẫu", "reviewSample": "Mẫu", "reviewToday": "Về hôm nay", "reviewTomorrow": "Mô phỏng ngày mai", "reviewDayNow": "Mẫu hôm nay", "reviewDayNext": "Mẫu ngày mai", "reviewPrev": "Đánh giá trước", "reviewNext": "Đánh giá tiếp", "reviewIntro": "Hai đánh giá mới nhất ở đầu, bốn đánh giá khác đổi mỗi ngày. Không lọc theo sao hay hiện tên cửa hàng.", "reviewNotice": "Bản xem trước. Sao và ngày là dữ liệu mẫu, không lấy đánh giá từ Google.", "reviewGo": "Chọn cửa hàng để xem đánh giá Google", "reviewMore": "Xem thêm mẫu ↓", "reviewLess": "Thu gọn mẫu ↑", "reviewStoreHint": "Mỗi liên kết mở một cửa hàng. Nếu hiện trang cửa hàng, hãy chạm Đánh giá.", "reviewOfficial": "Đối chiếu cửa hàng chính thức 2Motor ↗", "reviewSource": "Băng chuyền chưa kết nối dữ liệu thật. Đánh giá Google và phản hồi tại đây là hai nguồn riêng.", "store0": "Zhonghe ↗", "store1": "Xinzhuang–Sanchong ↗", "store2": "Shulin ↗", "store3": "Zhongli ↗", "store4": "Hsinchu ↗", "store5": "Taichung Flagship ↗", "store6": "South Taichung ↗", "store7": "Taiping ↗", "store8": "Tainan ↗", "store9": "Kaohsiung ↗", "store10": "Hualien ↗"}}))Object.assign(text[language],labels);
+  for(const [language,labels] of Object.entries({"zh": {"reviewBody": "評價原文顯示於此", "reviewCardBadge": "版型示意", "reviewFeatured": "精選顧客回饋", "reviewLatestTitle": "最新 9 則", "reviewLatestNote": "按留言時間由新到舊，不挑星。下方不隨精選輪換而改變。"}, "en": {"reviewFeatured": "Featured feedback", "reviewLatestTitle": "9 latest reviews", "reviewLatestNote": "Newest first, all star ratings. This list does not change with the featured rotation.", "reviewIntro": "The newest two lead the featured row; it favors 4–5 star feedback in the other slots. The latest nine below are unfiltered."}, "vi": {"reviewFeatured": "Phản hồi nổi bật", "reviewLatestTitle": "9 đánh giá mới nhất", "reviewLatestNote": "Mới nhất trước, không lọc sao. Danh sách không đổi theo hàng nổi bật.", "reviewIntro": "Hai đánh giá mới nhất đứng đầu hàng nổi bật. Các vị trí còn lại ưu tiên 4–5 sao. Chín đánh giá bên dưới không lọc sao."}}))Object.assign(text[language],labels);
   document.querySelectorAll("[data-hpt]").forEach(el=>{text.zh[el.dataset.hpt] ||= el.textContent;});
   const tr=k=>text[document.documentElement.lang]?.[k]||text.zh[k]||"";
   const pickIds=["17853245","17776419","17951510","17936099","17957095","17964144","17938874","17661572"];
@@ -575,15 +594,22 @@
   }
   // The dataset is deliberately synthetic; no live review API or customer data is used.
   const dayKey = date => Math.floor((date.getTime()+28800000)/86400000);
-  const samples = [5,1,4,2,5,3,4,1,5,2,4,3,5,1].map((stars,index)=>({
+  const samples = [5,4,1,2,5,3,4,1,5,2,4,3,5,1].map((stars,index)=>({
     id:index+1,stars,publishedAt:Date.UTC(2026,11,16-index,4)
   }));
-  function dailyReviews(input, day){
-    const rows=[...new Map(input.map(r=>[r.id,r])).values()].sort((a,b)=>b.publishedAt-a.publishedAt||a.id-b.id);
-    const latest=rows.slice(0,2), rest=rows.slice(2);
-    if(rest.length<=4)return latest.concat(rest);
-    const start=((day*3)%rest.length+rest.length)%rest.length;
-    return latest.concat(Array.from({length:4},(_,i)=>rest[(start+i)%rest.length]));
+  function newestReviews(input){
+    return [...new Map(input.map(r=>[r.id,r])).values()]
+      .sort((a,b)=>b.publishedAt-a.publishedAt||a.id-b.id);
+  }
+  function dailyReviews(input,day){
+    const rows=newestReviews(input),latest=rows.slice(0,2),rest=rows.slice(2);
+    const rotate=pool=>{
+      if(!pool.length)return [];
+      const offset=((day%pool.length)+pool.length)%pool.length;
+      return pool.slice(offset).concat(pool.slice(0,offset));
+    };
+    const high=rotate(rest.filter(r=>r.stars>=4)), others=rotate(rest.filter(r=>r.stars<4));
+    return latest.concat(high.concat(others).slice(0,4));
   }
   const rev=document.getElementById("hp-review-track"), more=document.getElementById("hp-review-more-cards");
   const rt=document.getElementById("hp-review-toggle"), nextDay=document.getElementById("hp-review-day");
@@ -628,7 +654,7 @@
     const day=dayKey(new Date())+(previewTomorrow?1:0);currentDay=day;
     const chosen=dailyReviews(samples,day);rCount=chosen.length;
     rev.replaceChildren(...chosen.map((r,i)=>reviewCard(r,i<2)),...chosen.map((r,i)=>reviewCard(r,i<2,true)));
-    more.replaceChildren(...samples.filter(r=>!chosen.some(c=>c.id===r.id)).map(r=>reviewCard(r,false)));
+    more.replaceChildren(...newestReviews(samples).slice(0,9).map(r=>reviewCard(r,false)));
     rev.scrollLeft=0;rCarry=0;holdReview();updateReviewLabels();
   }
   const moveReview=x=>{const l=reviewCycle();if(l>0)rev.scrollLeft=((x%l)+l)%l;};
