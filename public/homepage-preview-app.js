@@ -80,10 +80,10 @@ const $ = id => document.getElementById(id);
 const LINE_URL = $('lineAddFriend').href;
 const LINE_ID = new URL(LINE_URL).pathname.split('/').at(-1);
 const LINE_INQUIRY = '您好，我是從阿人車庫看到這台車，想詢問車輛資訊。';
-const LINE_CONTACT_MESSAGE = [
+const LINE_CONTACT_MESSAGE = RenMotorOpsTracking.appendSource([
   '您好，我是從外部網站-阿人車庫搜尋看見您們的線上車庫！',
   '在麻煩您們介紹及建議我車輛的部分😊'
-].join('\n');
+].join('\n'));
 
 function createVehicleInquiryMessage(b, vehicleUrl) {
   const store = String(b.store || '門市待確認').trim() || '門市待確認';
@@ -95,14 +95,14 @@ function createVehicleInquiryMessage(b, vehicleUrl) {
     .some(match => match[1] === stockNumber);
   if (stockNumber && !hasStockNumber) name += ` #${stockNumber}`;
 
-  return [
+  return RenMotorOpsTracking.appendSource([
     LINE_INQUIRY,
     ...(vehicleUrl ? [vehicleUrl] : []),
     '',
     `車款：${name}`,
     `門市：${store}`,
     '來源：阿人車庫-業務阿人介紹'
-  ].join('\n');
+  ].join('\n'));
 }
 
 function createLineChatUrl(message) {
@@ -699,6 +699,8 @@ filterForm.addEventListener('submit', event => {
   event.preventDefault();
   filterDrawer.close();
   activeFilters = readFilters();
+  for(const [kind,id] of [['brand','brandFilter'],['category','categoryFilter'],['warranty','warrantyFilter']])RenMotorOpsTracking.choice(kind,activeFilters[id]);
+  if(activeFilters.search.trim())RenMotorOpsTracking.choice('search','used');
   refreshInventory();
 });
 $('resetBtn').addEventListener('click', () => {
@@ -802,7 +804,7 @@ function previewTrack(event,params={}){
 }
 function previewMessage(){
  const purpose=previewPurposeNames[previewPurpose]||'尚未決定',budget=previewBudgetNames[previewBudget]||'尚未決定';
- return ['您好，我是從阿人車庫的智慧選車看到車款，想請教選車建議。','主要用途：'+purpose,'購車預算：'+budget,...(riderFit.band?['身高：'+fitBandLabels[riderFit.band]]:[]),...(riderFit.preference?['騎乘偏好：'+fitPreferenceLabels[riderFit.preference]]:[]),...(activeFilters.search?['搜尋車款：'+activeFilters.search]:[]),...(activeFilters.storeFilter?['希望門市：'+activeFilters.storeFilter]:[]),'來源：阿人車庫-業務阿人介紹'].join('\n');
+ return RenMotorOpsTracking.appendSource(['您好，我是從阿人車庫的智慧選車看到車款，想請教選車建議。','主要用途：'+purpose,'購車預算：'+budget,...(riderFit.band?['身高：'+fitBandLabels[riderFit.band]]:[]),...(riderFit.preference?['騎乘偏好：'+fitPreferenceLabels[riderFit.preference]]:[]),...(activeFilters.search?['搜尋車款：'+activeFilters.search]:[]),...(activeFilters.storeFilter?['希望門市：'+activeFilters.storeFilter]:[]),'來源：阿人車庫-業務阿人介紹'].join('\n'));
 }
 function previewUpdate(n){
  for(const b of document.querySelectorAll('[data-purpose]'))b.setAttribute('aria-pressed',String(b.dataset.purpose===previewPurpose));
@@ -896,8 +898,8 @@ function previewFeatured(){
  const lists=previewFeatureLists(photos,previewPopularityCount);
  previewCarousels.latest.setList(lists.latest);previewCarousels.popular.setList(lists.popular);
 }
-for(const b of document.querySelectorAll('[data-purpose]'))b.addEventListener('click',()=>{previewPurpose=b.dataset.purpose;previewTrack('finder_purpose_select',{purpose:previewPurpose||'all'});render(true)});
-for(const b of document.querySelectorAll('[data-budget]'))b.addEventListener('click',()=>{previewBudget=b.dataset.budget;previewTrack('finder_budget_select',{budget:previewBudget||'all'});render(true)});
+for(const b of document.querySelectorAll('[data-purpose]'))b.addEventListener('click',()=>{previewPurpose=b.dataset.purpose;RenMotorOpsTracking.choice('purpose',previewPurpose);render(true)});
+for(const b of document.querySelectorAll('[data-budget]'))b.addEventListener('click',()=>{previewBudget=b.dataset.budget;RenMotorOpsTracking.choice('budget',previewBudget);render(true)});
 $('previewApply').onclick=()=>{readFit();previewTrack('finder_results_view',{purpose:previewPurpose||'all',budget:previewBudget||'all'});render(true);$('inventory').scrollIntoView()};
 function previewResetAll(scroll=true){previewPurpose='';previewBudget='';resetFit();filterForm.reset();activeFilters=readFilters();offersOnly=false;if(scroll)refreshInventory();else render(true)}
 for(const b of document.querySelectorAll('[data-height-band]'))b.onclick=()=>{riderFit.band=b.dataset.heightBand;fitGroup='recommended';render(true)};
@@ -1018,7 +1020,7 @@ document.addEventListener('visibilitychange',()=>{if(inventoryReady&&!document.h
     const card = document.createElement('article');
     card.className = 'purchase-overview-card';
     const isGift = Boolean(campaign.gift);
-    const message = `阿人車庫看見，我要參加${campaign.title}活動：${campaign.passphrase}`;
+    const message = RenMotorOpsTracking.appendSource(`阿人車庫看見，我要參加${campaign.title}活動：${campaign.passphrase}`,campaign.gift?'gift_20270131':'discount_20270120');
     const url = createLineChatUrl(message);
     const qrUrl = new URL('./', location.href);
     qrUrl.searchParams.set('purchase-line', campaign.endsOn);
@@ -1176,7 +1178,7 @@ document.addEventListener('visibilitychange',()=>{if(inventoryReady&&!document.h
     byId('purchaseSubtitleDiscount').textContent = `${discount}`;
   }
 
-  const message = `阿人車庫看見，我要參加${campaign.title}活動：${campaign.passphrase}`;
+  const message = RenMotorOpsTracking.appendSource(`阿人車庫看見，我要參加${campaign.title}活動：${campaign.passphrase}`,campaign.gift?'gift_20270131':'discount_20270120');
   const url = createLineChatUrl(message);
   joinLink.addEventListener('click', event => {
     if (!checkExpiry()) return;

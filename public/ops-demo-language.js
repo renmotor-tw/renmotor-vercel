@@ -1,0 +1,1 @@
+document.getElementById('demoLanguage').onchange=e=>{document.documentElement.lang=e.target.value;window.RenMotorOps.refreshCrm()};
