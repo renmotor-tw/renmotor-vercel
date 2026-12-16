@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="renmotor-release" content="V4.6.4-preview">
+<meta name="renmotor-release" content="V4.6.5-preview">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="theme-color" content="#090909">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-q2pEVEiiHL8+OueApm313d+DO88c76jjtsY5+ciXUJc='; style-src 'self' 'sha256-hjJPC25HfGi/n3TBvtMBtshoYut4bcj5gVH7XeSwdmY='; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; img-src 'self' https://cdn.store-assets.com https://www.googletagmanager.com https://*.google-analytics.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
-<title>阿人車庫 RenMotor｜首頁預覽 V4.6.4</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-RwvDBW1mY1VBHZ9YJ5EItt0ueOU6nuyt1SjAVY5proE='; style-src 'self' 'sha256-brOJKy33giGMcIILiiCGHyISer6UZaDDBiYPSeq8nXc='; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; img-src 'self' https://cdn.store-assets.com https://www.googletagmanager.com https://*.google-analytics.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>阿人車庫 RenMotor｜首頁預覽 V4.6.5</title>
 <meta name="description" content="阿人車庫 RenMotor_ 為貳輪嶼中古機車在職業務獨立建立的車輛展示平台。瀏覽中古機車並透過貳輪嶼官方 LINE 詢問車況、價格與賞車安排。">
 
 <link rel="icon" href="./favicon.png" type="image/png" sizes="96x96">
@@ -69,6 +69,29 @@
 .hp-hero .hp-profile .hp-lede{margin:0 0 13px;max-width:54ch}.hp-profile .btn{margin:0}
 .hp-offers{grid-area:offers;min-width:0}
 @media(max-width:790px){.hp-hero .hero-grid{grid-template-areas:"profile" "main" "offers";grid-template-rows:auto auto auto;row-gap:20px}.hp-main h1{margin-bottom:12px}.hp-hero .hp-profile .hp-lede{margin-bottom:12px}}
+
+.hp-review-board{padding:clamp(16px,3vw,34px);border:1px solid var(--hp-line);border-radius:18px;background:linear-gradient(118deg,#1b2417,#121810)}
+.hp-review-heading{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.hp-review-heading h2{margin:7px 0 5px;font-size:clamp(23px,3vw,37px);line-height:1.3;color:var(--hp-fg)}
+.hp-review-heading p,.hp-review-source p{color:var(--hp-muted);line-height:1.65;margin:6px 0}
+.hp-review-pill{border:1px solid var(--hp-line);border-radius:7px;background:#242e20;padding:3px 8px;color:var(--hp-muted);font-size:11px;white-space:nowrap}
+.hp-review-heading .hp-review-pill{padding:7px 12px;font-size:13px;color:var(--hp-fg)}
+.hp-review-notice{color:var(--hp-muted);font-size:13px;border-inline-start:2px solid var(--hp-mint);padding-inline-start:10px;margin:15px 0 18px}
+.hp-review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hp-review-card{min-width:0;padding:16px 17px 12px;background:#1a2317;border:1px solid var(--hp-line);border-radius:13px}
+.hp-review-card-top,.hp-review-meta{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.hp-review-stars{white-space:nowrap;display:inline-flex;gap:3px;color:var(--hp-mint);font-size:18px}
+.hp-review-stars i{font-style:normal;color:#53604c}.hp-review-card p{color:var(--hp-fg);margin:15px 0 8px}
+.hp-review-lines span{display:block;height:6px;border-radius:8px;background:#35412f;margin:8px 0}
+.hp-review-lines span:last-child{width:57%}
+.hp-review-meta{border-top:1px solid var(--hp-line);padding-top:9px;margin-top:20px;color:var(--hp-muted);font-size:12px}
+.hp-review-more{margin-top:15px}.hp-review-more summary{list-style:none;width:fit-content;cursor:pointer}
+.hp-review-more summary::-webkit-details-marker{display:none}.hp-review-more .hp-review-grid{margin-top:12px}
+.hp-review-more:not([open]) .hp-review-more-close,.hp-review-more[open] .hp-review-more-open{display:none}
+.hp-review-source{display:flex;align-items:center;gap:13px;margin-top:14px;flex-wrap:wrap}
+.hp-review-source p{margin:0;font-size:13px}
+@media(max-width:800px){.hp-review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.hp-review-heading{align-items:flex-start;flex-direction:column}.hp-review-grid{grid-template-columns:minmax(0,1fr)}.hp-review-more summary{width:100%}.hp-review-source{gap:8px}}
 </style>
 </head>
 <body>
@@ -97,8 +120,8 @@
 <section class="hero hp-hero"><div class="wrap hero-grid">
 <section class="hp-profile" aria-labelledby="hp-profile-title">
    <div class="hp-intro"><img src="./ren-logo.png" alt="" width="52" height="52"><div><strong id="hp-profile-title" data-hpt="hello">嗨，我是阿人 👋</strong><small data-hpt="job">貳輪嶼中古機車 · 台南店</small></div></div>
-   <p class="hp-lede" data-hpt="lead">想買車、賣車，或還不知道哪台適合你，都可以找我聊。跟我說你平常怎麼騎，我陪你一起挑。</p>
-<a class="btn primary" href="https://line.me/R/oaMessage/%40motor1688/?%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E5%BE%9E%E9%98%BF%E4%BA%BA%E8%BB%8A%E5%BA%AB%E4%BE%86%EF%BC%8C%E6%83%B3%E6%89%BE%E5%8F%B0%E5%8D%97%E5%BA%97%E7%9A%84%E9%98%BF%E4%BA%BA%E8%81%8A%E8%81%8A%E8%BB%8A%E3%80%82" target="_blank" rel="noopener noreferrer" data-hpt="line">透過官方 LINE 找阿人 ↗</a>
+   <p class="hp-lede"><span data-hpt="lead">想買車、賣車，或還不知道哪台適合你，都可以找我聊。</span><br><span data-hpt="leadFollow">跟我說你平常怎麼騎，我陪你一起挑。</span></p>
+<a class="btn primary" href="https://line.me/R/ti/p/%40499lpcrb" target="_blank" rel="noopener noreferrer" data-hpt="line">找阿人聊車↗ @499lpcrb</a>
 </section>
 <div class="hp-main">
 <div class="eyebrow">PRE-OWNED MOTORCYCLE GARAGE</div><h1>找到你的<br><span>下一台。</span></h1><p>每一台車，都值得被好好介紹。用清楚的車況資訊、透明的價格與實在的服務，陪你找到適合自己的騎乘夥伴。</p>
@@ -224,10 +247,39 @@
     <a class="line-action" data-line-contact href="https://line.me/R/ti/p/%40motor1688" target="_blank" rel="noopener noreferrer">聯繫貳輪嶼官方 LINE</a>
   </div>
 </div></section>
-<section class="wrap hp-reviews" aria-labelledby="hp-review-title"><div class="hp-review-box">
-<div><span class="eyebrow">GOOGLE MAPS · 2MOTOR</span><h2 id="hp-review-title" data-hpt="reviewTitle">貳輪嶼 11 間門市｜Google 評論</h2>
-<p data-hpt="reviewIntro">正評、負評都能在 Google Maps 看原文。這裡是貳輪嶼門市的評價，不是阿人個人的評價。</p></div>
-<a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%B2%B3%E8%BC%AA%E5%B6%BC%E4%B8%AD%E5%8F%A4%E6%A9%9F%E8%BB%8A" target="_blank" rel="noopener noreferrer" data-hpt="reviewGo">到 Google Maps 看原評 ↗</a>
+<section class="wrap hp-reviews" aria-labelledby="hp-review-title"><div class="hp-review-board">
+<div class="hp-review-heading"><div><span class="eyebrow">CUSTOMER REVIEWS / 2MOTOR</span>
+<h2 id="hp-review-title" data-hpt="reviewTitle">各間門市的真實顧客評價</h2>
+<p data-hpt="reviewIntro">最新留言直接在首頁看，不按星數篩選，也不標出分店名稱。</p></div>
+<span class="hp-review-pill" data-hpt="reviewOrder">最新留言</span></div>
+<p class="hp-review-notice" data-hpt="reviewNotice">這裡是版型預覽。星等與文字皆非顧客留言，還沒有接入評價資料。</p>
+<div class="hp-review-grid"><article class="hp-review-card">
+<div class="hp-review-card-top"><span class="hp-review-stars" aria-hidden="true"><b>★</b><b>★</b><b>★</b><b>★</b><b>★</b></span><span class="visually-hidden">5 / 5</span><small class="hp-review-pill" data-hpt="reviewCardBadge">版型示意</small></div>
+<p data-hpt="reviewBody">評價原文顯示於此</p><div class="hp-review-lines" aria-hidden="true"><span></span><span></span></div>
+<div class="hp-review-meta"><span data-hpt="reviewName">顧客顯示名稱</span><span data-hpt="reviewDate">留言日期</span></div>
+</article><article class="hp-review-card">
+<div class="hp-review-card-top"><span class="hp-review-stars" aria-hidden="true"><b>★</b><b>★</b><b>★</b><i>★</i><i>★</i></span><span class="visually-hidden">3 / 5</span><small class="hp-review-pill" data-hpt="reviewCardBadge">版型示意</small></div>
+<p data-hpt="reviewBody">評價原文顯示於此</p><div class="hp-review-lines" aria-hidden="true"><span></span><span></span></div>
+<div class="hp-review-meta"><span data-hpt="reviewName">顧客顯示名稱</span><span data-hpt="reviewDate">留言日期</span></div>
+</article><article class="hp-review-card">
+<div class="hp-review-card-top"><span class="hp-review-stars" aria-hidden="true"><b>★</b><i>★</i><i>★</i><i>★</i><i>★</i></span><span class="visually-hidden">1 / 5</span><small class="hp-review-pill" data-hpt="reviewCardBadge">版型示意</small></div>
+<p data-hpt="reviewBody">評價原文顯示於此</p><div class="hp-review-lines" aria-hidden="true"><span></span><span></span></div>
+<div class="hp-review-meta"><span data-hpt="reviewName">顧客顯示名稱</span><span data-hpt="reviewDate">留言日期</span></div>
+</article></div>
+<details class="hp-review-more"><summary class="btn primary"><span class="hp-review-more-open" data-hpt="reviewMore">看更多評價 ↓</span><span class="hp-review-more-close" data-hpt="reviewLess">收起更多評價 ↑</span></summary><div class="hp-review-grid"><article class="hp-review-card">
+<div class="hp-review-card-top"><span class="hp-review-stars" aria-hidden="true"><b>★</b><b>★</b><b>★</b><b>★</b><i>★</i></span><span class="visually-hidden">4 / 5</span><small class="hp-review-pill" data-hpt="reviewCardBadge">版型示意</small></div>
+<p data-hpt="reviewBody">評價原文顯示於此</p><div class="hp-review-lines" aria-hidden="true"><span></span><span></span></div>
+<div class="hp-review-meta"><span data-hpt="reviewName">顧客顯示名稱</span><span data-hpt="reviewDate">留言日期</span></div>
+</article><article class="hp-review-card">
+<div class="hp-review-card-top"><span class="hp-review-stars" aria-hidden="true"><b>★</b><b>★</b><i>★</i><i>★</i><i>★</i></span><span class="visually-hidden">2 / 5</span><small class="hp-review-pill" data-hpt="reviewCardBadge">版型示意</small></div>
+<p data-hpt="reviewBody">評價原文顯示於此</p><div class="hp-review-lines" aria-hidden="true"><span></span><span></span></div>
+<div class="hp-review-meta"><span data-hpt="reviewName">顧客顯示名稱</span><span data-hpt="reviewDate">留言日期</span></div>
+</article><article class="hp-review-card">
+<div class="hp-review-card-top"><span class="hp-review-stars" aria-hidden="true"><b>★</b><b>★</b><b>★</b><b>★</b><b>★</b></span><span class="visually-hidden">5 / 5</span><small class="hp-review-pill" data-hpt="reviewCardBadge">版型示意</small></div>
+<p data-hpt="reviewBody">評價原文顯示於此</p><div class="hp-review-lines" aria-hidden="true"><span></span><span></span></div>
+<div class="hp-review-meta"><span data-hpt="reviewName">顧客顯示名稱</span><span data-hpt="reviewDate">留言日期</span></div>
+</article></div></details>
+<div class="hp-review-source"><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%B2%B3%E8%BC%AA%E5%B6%BC%E4%B8%AD%E5%8F%A4%E6%A9%9F%E8%BB%8A" target="_blank" rel="noopener noreferrer" data-hpt="reviewGo">Google Maps 原評 ↗</a><p data-hpt="reviewSource">正式評價區預計顯示顧客同意公開的回饋；Google 評論另外查看。</p></div>
 </div></section>
 </main>
 <footer id="contact"><div class="wrap footer-row">
@@ -242,7 +294,7 @@
       <h2 id="line-contact-title">有喜歡的車輛嗎？</h2>
       <p>透過阿人車庫找到心儀的車款後，歡迎透過貳輪嶼官方 LINE 聯繫，進行車輛諮詢、車況確認及賞車安排。</p>
       <a class="line-action" id="lineAddFriend" data-line-contact href="https://line.me/R/ti/p/%40motor1688" target="_blank" rel="noopener noreferrer">聯繫貳輪嶼官方 LINE</a>
-      <details id="about-renmotor" class="hp-about"><summary data-hpt="about">關於阿人車庫</summary><p data-hpt="aboutA">阿人車庫由貳輪嶼中古機車在職業務獨立建立，提供選車建議、車款展示與賞車諮詢，並非貳輪嶼官方網站。</p><p data-hpt="aboutB">本網站的 LINE 聯繫按鈕和 QR Code 都通往貳輪嶼全公司官方 LINE。實際銷售、簽約及交易依公司流程辦理。</p></details>
+      <details id="about-renmotor" class="hp-about"><summary data-hpt="about">關於阿人車庫</summary><p data-hpt="aboutA">阿人車庫由貳輪嶼中古機車在職業務獨立建立，提供選車建議、車款展示與賞車諮詢，並非貳輪嶼官方網站。</p><p data-hpt="aboutB">首頁「找阿人聊車」通往阿人車庫官方 LINE；其他車款詢問、聯繫按鈕和 QR Code 仍通往貳輪嶼官方 LINE。實際銷售、簽約及交易依公司流程辦理。</p></details>
     </div>
     <img class="line-qr" src="./line-qr.png?v=bb7c1af05fe2" width="120" height="120" loading="lazy" alt="掃描 QR Code 加入貳輪嶼車業官方 LINE @motor1688">
   </section>
@@ -434,8 +486,8 @@
   "use strict";
   const text={
     zh:{pause:"暫停",play:"播放",prev:"往左看一台",next:"往右看一台",empty:"目前沒有符合的車款。",snapshot:"目前顯示庫存快照，實際在庫請向門市確認。",noPhoto:"車照暫無法載入",priceNA:"價格請洽門市",searchHint:"搜尋車款、品牌或車輛編號"},
-    en:{banner:"HOME PREVIEW · LIVE SITE UNCHANGED",hello:"Hi, I’m Ren 👋",job:"2Motor · Tainan Store",lead:"Buying or selling a bike? Not sure where to start? Tell me how you ride and I’ll help you find a fit.",line:"Ask for Ren on official LINE ↗",search:"Search",searchHint:"Search model, brand or stock number",newTitle:"New arrivals",newDesc:"Sorted by original listing time",picksTitle:"Ren’s picks",picksDesc:"Commuting, two-up riding, sport and manual bikes",all:"See all bikes ↘",reviewTitle:"2Motor’s 11 stores | Google reviews",reviewIntro:"Read positive and negative reviews on Maps. These are reviews of 2Motor’s stores, not Ren personally.",reviewGo:"See original reviews on Maps ↗",about:"About RenMotor",aboutA:"RenMotor is independently built and is not 2Motor’s official site.",aboutB:"LINE links and the QR code lead to 2Motor’s official company-wide LINE account.",pause:"Pause",play:"Play",prev:"Previous bike",next:"Next bike",loading:"Loading public listings…",empty:"No matching listings.",snapshot:"Saved inventory preview; confirm availability with the store.",noPhoto:"Photo unavailable",priceNA:"Ask for price"},
-    vi:{banner:"BẢN XEM TRƯỚC · TRANG CHÍNH KHÔNG ĐỔI",hello:"Chào bạn, mình là Ren 👋",job:"2Motor · Cửa hàng Đài Nam",lead:"Bạn muốn mua, bán xe hoặc chưa biết chọn xe nào? Mình có thể tư vấn theo nhu cầu và ngân sách của bạn.",line:"Tìm Ren qua LINE chính thức ↗",search:"Tìm xe",searchHint:"Tìm theo mẫu xe, hãng hoặc mã xe",newTitle:"Xe mới đăng",newDesc:"Sắp theo thời điểm đăng",picksTitle:"Xe Ren chọn",picksDesc:"Xe đi làm, chở hai người, xe thể thao và xe côn tay",all:"Xem tất cả xe ↘",reviewTitle:"11 cửa hàng 2Motor | Đánh giá Google",reviewIntro:"Xem cả phản hồi tích cực và tiêu cực trên Google Maps. Đây là đánh giá của các cửa hàng 2Motor, không phải về cá nhân Ren.",reviewGo:"Xem đánh giá gốc trên Maps ↗",about:"Về RenMotor",aboutA:"RenMotor là trang giới thiệu xe độc lập, không phải trang chính thức của 2Motor.",aboutB:"Các nút LINE và mã QR dẫn tới tài khoản LINE chính thức của 2Motor.",pause:"Tạm dừng",play:"Tiếp tục",prev:"Xe trước",next:"Xe tiếp theo",loading:"Đang tải danh sách xe…",empty:"Không có xe phù hợp.",snapshot:"Đang hiển thị dữ liệu đã lưu; vui lòng xác nhận xe với cửa hàng.",noPhoto:"Không có ảnh",priceNA:"Hỏi giá"}
+    en:{banner:"HOME PREVIEW · LIVE SITE UNCHANGED",hello:"Hi, I’m Ren 👋",job:"2Motor · Tainan Store",lead:"Buying or selling a bike? Not sure where to start?",leadFollow:"Tell me how you ride and I’ll help you find a fit.",line:"Chat with Ren ↗ @499lpcrb",search:"Search",searchHint:"Search model, brand or stock number",newTitle:"New arrivals",newDesc:"Sorted by original listing time",picksTitle:"Ren’s picks",picksDesc:"Commuting, two-up riding, sport and manual bikes",all:"See all bikes ↘",reviewTitle:"Customer reviews from our stores",reviewIntro:"Read the latest feedback here. No star filter or store labels.",reviewGo:"Original Google Maps reviews ↗",reviewCardBadge:"Layout sample",reviewOrder:"Newest first",reviewNotice:"Layout preview. The ratings and text are placeholders, not customer reviews.",reviewBody:"The original review goes here",reviewName:"Customer display name",reviewDate:"Review date",reviewMore:"See more reviews ↓",reviewLess:"Show fewer reviews ↑",reviewSource:"Customer feedback will appear here with consent. Google reviews are separate.",about:"About RenMotor",aboutA:"RenMotor is independently built and is not 2Motor’s official site.",aboutB:"The homepage’s chat-with-Ren button opens RenMotor’s LINE. Other inquiry links and the QR code still open 2Motor’s official LINE.",pause:"Pause",play:"Play",prev:"Previous bike",next:"Next bike",loading:"Loading public listings…",empty:"No matching listings.",snapshot:"Saved inventory preview; confirm availability with the store.",noPhoto:"Photo unavailable",priceNA:"Ask for price"},
+    vi:{banner:"BẢN XEM TRƯỚC · TRANG CHÍNH KHÔNG ĐỔI",hello:"Chào bạn, mình là Ren 👋",job:"2Motor · Cửa hàng Đài Nam",lead:"Bạn muốn mua, bán xe hoặc chưa biết chọn xe nào?",leadFollow:"Mình có thể tư vấn theo nhu cầu và ngân sách của bạn.",line:"Trò chuyện với Ren ↗ @499lpcrb",search:"Tìm xe",searchHint:"Tìm theo mẫu xe, hãng hoặc mã xe",newTitle:"Xe mới đăng",newDesc:"Sắp theo thời điểm đăng",picksTitle:"Xe Ren chọn",picksDesc:"Xe đi làm, chở hai người, xe thể thao và xe côn tay",all:"Xem tất cả xe ↘",reviewTitle:"Đánh giá thật của khách hàng tại các cửa hàng",reviewIntro:"Xem nhận xét mới nhất ngay tại đây. Không lọc theo sao hay ghi tên chi nhánh.",reviewGo:"Đánh giá gốc trên Google Maps ↗",reviewCardBadge:"Mẫu bố cục",reviewOrder:"Mới nhất",reviewNotice:"Bản xem trước bố cục. Số sao và nội dung chỉ để minh họa, không phải đánh giá thật.",reviewBody:"Nội dung đánh giá sẽ hiển thị tại đây",reviewName:"Tên hiển thị của khách",reviewDate:"Ngày đánh giá",reviewMore:"Xem thêm đánh giá ↓",reviewLess:"Thu gọn đánh giá ↑",reviewSource:"Chỉ hiển thị phản hồi khi khách đồng ý công khai. Đánh giá Google được xem riêng.",about:"Về RenMotor",aboutA:"RenMotor là trang giới thiệu xe độc lập, không phải trang chính thức của 2Motor.",aboutB:"Nút trò chuyện với Ren trên trang chủ mở LINE của RenMotor. Các liên kết hỏi xe khác và mã QR vẫn mở LINE chính thức của 2Motor.",pause:"Tạm dừng",play:"Tiếp tục",prev:"Xe trước",next:"Xe tiếp theo",loading:"Đang tải danh sách xe…",empty:"Không có xe phù hợp.",snapshot:"Đang hiển thị dữ liệu đã lưu; vui lòng xác nhận xe với cửa hàng.",noPhoto:"Không có ảnh",priceNA:"Hỏi giá"}
   };
   document.querySelectorAll("[data-hpt]").forEach(el=>{text.zh[el.dataset.hpt] ||= el.textContent;});
   const tr=k=>text[document.documentElement.lang]?.[k]||text.zh[k]||"";
