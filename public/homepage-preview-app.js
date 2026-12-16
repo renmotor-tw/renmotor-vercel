@@ -320,13 +320,14 @@ function render(reset=false) {
   $('cards').innerHTML=pageBikes.map(b=>{
     const image=imageUrl(b.image_url);
     const img=image?`<img src="${escapeHTML(image)}" alt="${escapeHTML(b.model)} 車輛照片" loading="lazy">`:'<div class="no-image">暫無照片</div>';
-    return `<article class="bike-card" tabindex="0" role="button" data-id="${escapeHTML(b.id)}" aria-label="查看 ${escapeHTML(b.model)}">
-    <div class="bike-img">${img}${vehicleBadge(b)}</div>
+    return `<article class="bike-card" data-id="${escapeHTML(b.id)}">
+    <div class="bike-img">${img}${vehicleBadge(b)}${garageUI.actionHtml(b,"favorites","garage-heart")}</div>
     <div class="card-body"><div class="store-name">${escapeHTML(b.store||'門市待確認')}</div><div class="card-title">${escapeHTML(b.original_name||b.model)}</div>
     <div class="specs"><span>${b.year??'年份未提供'} 年</span><span>編號 ${escapeHTML(b.stock_number||'未提供')}</span></div>
-    ${knowledgeBadge(b)}${fitBadge(b)}<div class="price-row"><div class="price">${money(b.price)}</div><span class="details-link">查看車輛 ↗</span></div></div></article>`;
+    ${knowledgeBadge(b)}${fitBadge(b)}<div class="price-row"><div class="price">${money(b.price)}</div><button type="button" class="details-link garage-detail-link">查看車輛 ↗</button></div><div class="garage-card-actions">${garageUI.actionHtml(b,"compare","garage-action")}</div></div></article>`;
   }).join('');
-  $('cards').querySelectorAll('.bike-card').forEach(el=>{el.addEventListener('click',()=>openDetail(el.dataset.id));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetail(el.dataset.id)}})});
+  $('cards').querySelectorAll('.bike-card').forEach(el=>el.addEventListener('click',e=>{if(!e.target.closest('[data-garage-kind]'))openDetail(el.dataset.id)}));
+  garageUI.sync();
   renderPages(totalPages,result.length);
   previewUpdate(result.length);
   $('fitStatus').textContent=fitActive()?(fitBuckets.priority.length?'已依車系規格初篩；可切換分類查看其他車款。':'目前沒有優先試坐候選；可查看可考慮、需留意或待研究車款。'):' ';
@@ -548,6 +549,7 @@ function showVehicleDetail(b, opener = document.activeElement) {
     ${vehicleDateCell('官方上架時間', b.sourcePublishedAt)}
     ${b.sourceUpdatedAt === b.sourcePublishedAt ? '' : vehicleDateCell('官方更新時間', b.sourceUpdatedAt)}
   </div>
+  <div class="garage-card-actions garage-detail-actions">${garageUI.actionHtml(b,"favorites","garage-action")}${garageUI.actionHtml(b,"compare","garage-action")}</div>
   ${knowledgeDetail(b)}
   <section class="vehicle-contact" aria-labelledby="vehicleContactTitle">
     <h3 id="vehicleContactTitle">看中這台車了嗎？</h3>
@@ -916,6 +918,12 @@ $('previewLine').addEventListener('click',e=>{
 });
 $('previewMenu').onclick=()=>{const open=$('previewMenu').getAttribute('aria-expanded')!=='true';$('previewMenu').setAttribute('aria-expanded',String(open));document.querySelector('.navlinks').classList.toggle('preview-nav-open',open)};
 document.querySelector('.navlinks').addEventListener('click',()=>{$('previewMenu').setAttribute('aria-expanded','false');document.querySelector('.navlinks').classList.remove('preview-nav-open')});
+const garageUI=window.RenGarageUI({
+ bikes:()=>bikes,ready:()=>inventoryReady,escape:escapeHTML,image:imageUrl,money,
+ purpose:b=>Object.keys(purposeScores(b)).map(p=>previewPurposeNames[p]).filter(Boolean).join('、'),
+ detail:openDetail,url:b=>vehicleHash(b)?'https://renmotor-tw.github.io/'+vehicleHash(b):'',
+ line:(message,opener)=>lineInquiry.open({url:createLineChatUrl(message),message,profileUrl:LINE_URL,opener,title:'透過貳輪嶼官方 LINE 詢問選取車款'})
+});
 previewUpdate();
 previewLoadPopularity();
 loadVehicles();
