@@ -435,7 +435,7 @@ function scheduleVehiclePreviewClose(event) {
 function setupVehiclePreviewTriggers() {
   for (const trigger of $('modalContent').querySelectorAll('[data-vehicle-preview]')) {
     trigger.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse') showVehiclePreview(trigger);
+      if (event.pointerType === 'mouse' && trigger.dataset.vehiclePreview !== 'servicesPreview') showVehiclePreview(trigger);
     });
     trigger.addEventListener('pointerleave', scheduleVehiclePreviewClose);
     trigger.addEventListener('click', event => {
@@ -538,6 +538,7 @@ function showVehicleDetail(b, opener = document.activeElement) {
   <div class="modal-info"><div class="eyebrow">${escapeHTML(b.store||'門市待確認')}</div><h2 id="modalTitle">${escapeHTML(vehicleName)}</h2>
   <div class="vehicle-preview-actions">
     ${vehicleBadge(b, true)}
+    ${vehiclePreviewButton('contract-trigger services-preview-trigger', 'servicesPreview', '<svg class="services-trigger-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.4c1.35 1.05 2.82 1.6 4.5 1.72v3.05c0 2.17-1.55 4.15-4.5 5.74-2.95-1.59-4.5-3.57-4.5-5.74V4.12c1.68-.12 3.15-.67 4.5-1.72Z" fill="#5de99a" stroke="#17261d" stroke-width="1.15"/><path d="m11.95 7.65 1.35 1.35 2.65-2.85" fill="none" stroke="#17261d" stroke-width="1.2"/><path d="M5.2 15.35 7.5 14.2c.85-.42 1.67-.45 2.64-.12l4.3 1.4c.72.23 1.13.72 1.13 1.48l4.27-2.2a1.6 1.6 0 0 1 1.6 2.74l-5.36 3.14a3.65 3.65 0 0 1-2.67.48L5.2 19.5Z" fill="#eac69c" stroke="#332b23" stroke-width="1.18"/><path d="m10.55 17.44 3.37.71c.83.17 1.47-.29 1.64-1.19" fill="none" stroke="#332b23" stroke-width="1.05"/><path d="M2.1 14.45h3.1v6.7H2.1z" fill="#91c9fb" stroke="#253343" stroke-width="1.17"/></svg> 保障服務')}
     ${vehiclePreviewButton('contract-trigger', 'contractPreview', '<span aria-hidden="true">📜</span> 定型化契約預覽')}
   </div>
   <div class="price">${money(b.price)}</div><div class="garage-card-actions">${garageUI.actionHtml(b,'favorites','garage-action')}${garageUI.actionHtml(b,'compare','garage-action')}</div>
@@ -556,16 +557,7 @@ function showVehicleDetail(b, opener = document.activeElement) {
     <button class="line-btn line-action" id="openVehicleLineDialog" type="button" aria-haspopup="dialog" aria-controls="vehicleLineDialog">透過貳輪嶼官方 LINE 詢問</button>
     <p class="vehicle-contact-note">※ 點擊後將導向貳輪嶼全公司官方 LINE，建議提供車輛名稱或截圖，並告知客服『從阿人車庫 RenMotor_ 看到此車』。</p>
   </section>
-  <section class="vehicle-services" aria-labelledby="servicesTitle">
-    <h3 id="servicesTitle">保障服務</h3>
-    <ul>
-      <li>✅ 買賣履約保證，交易更安心</li>
-      <li>✅ 保證無重大事故、無泡水、非 AB 車</li>
-      <li>✅ 可無卡分期 &amp; 提供六期零利率</li>
-      <li>✅ 車換車補價差，提供線上估價</li>
-      <li>✅ 可協助托運，全台配送</li>
-    </ul>
-  </section></div>`;
+</div>`;
   modal.classList.add('open');
   setupGallery(photos, b.model);
   setupVehiclePreviewTriggers();

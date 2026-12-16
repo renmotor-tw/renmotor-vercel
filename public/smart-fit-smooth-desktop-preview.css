@@ -14,3 +14,12 @@
  .homepage-preview #contact .hp-footer-grid>.line-contact{grid-template-columns:minmax(0,1fr) 112px;align-items:center;gap:12px}
  .homepage-preview #contact .hp-footer-grid .line-contact .line-qr{width:112px;height:112px;max-width:none;justify-self:end}
 }
+
+/* Keep the contract paper and the service preview in the existing dark dialog theme. */
+#vehiclePreview[data-kind="contractPreview"] .contract-paper{background:#1b1b1b;color:#f5f5f5}
+#vehiclePreview[data-kind="contractPreview"] .contract-paper-heading{border-color:#444}
+#vehiclePreview[data-kind="contractPreview"] .contract-paper-heading a{color:#c8e991}
+.services-preview-trigger{display:inline-flex;align-items:center;gap:5px}
+.services-preview-trigger .services-trigger-icon{flex:none}
+.services-preview-list{margin:0;padding:0;list-style:none}
+.services-preview-list li+li{margin-top:5px}
