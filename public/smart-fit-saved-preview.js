@@ -459,6 +459,23 @@ function setupGallery(photos, model) {
   const stage = gallery.querySelector('.gallery-stage');
   const thumbs = [...gallery.querySelectorAll('[data-photo]')];
   let index = 0;
+  const toggle = gallery.querySelector('.gallery-thumbs-toggle');
+  function scrollSelectedThumb() {
+    const thumb = thumbs[index];
+    const strip = thumb.parentElement;
+    if (!strip.clientWidth) return;
+    if (thumb.offsetLeft < strip.scrollLeft) strip.scrollLeft = thumb.offsetLeft;
+    if (thumb.offsetLeft + thumb.offsetWidth > strip.scrollLeft + strip.clientWidth) {
+      strip.scrollLeft = thumb.offsetLeft + thumb.offsetWidth - strip.clientWidth;
+    }
+  }
+  toggle.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(expanded));
+    toggle.textContent = expanded ? '收起縮圖' : `查看全部 ${photos.length} 張`;
+    gallery.classList.toggle('show-gallery-thumbs', expanded);
+    if (expanded) scrollSelectedThumb();
+  });
   function show(next) {
     index = (next + photos.length) % photos.length;
     const photo = document.createElement('img');
@@ -467,12 +484,7 @@ function setupGallery(photos, model) {
     stage.querySelector('.gallery-image').replaceChildren(photo);
     gallery.querySelector('.gallery-count').textContent = `${index + 1} / ${photos.length}`;
     thumbs.forEach((thumb, i) => thumb.setAttribute('aria-pressed', i === index));
-    const thumb = thumbs[index];
-    const strip = thumb.parentElement;
-    if (thumb.offsetLeft < strip.scrollLeft) strip.scrollLeft = thumb.offsetLeft;
-    if (thumb.offsetLeft + thumb.offsetWidth > strip.scrollLeft + strip.clientWidth) {
-      strip.scrollLeft = thumb.offsetLeft + thumb.offsetWidth - strip.clientWidth;
-    }
+    scrollSelectedThumb();
   }
   thumbs.forEach((thumb, i) => thumb.addEventListener('click', () => show(i)));
   gallery.querySelector('.gallery-prev').addEventListener('click', () => show(index - 1));
@@ -528,8 +540,9 @@ function showVehicleDetail(b, opener = document.activeElement) {
   const controls = photos.length > 1 ? `
     <button type="button" class="gallery-prev" aria-label="上一張照片">‹</button>
     <button type="button" class="gallery-next" aria-label="下一張照片">›</button>
-    <span class="gallery-count" aria-live="polite">1 / ${photos.length}</span>` : '';
-  const thumbnails = photos.length > 1 ? `<div class="gallery-thumbs">${photos.map((url, i) =>
+    <span class="gallery-count" aria-live="polite">1 / ${photos.length}</span>
+    <button type="button" class="gallery-thumbs-toggle" aria-controls="vehiclePhotoThumbs" aria-expanded="false">查看全部 ${photos.length} 張</button>` : '';
+  const thumbnails = photos.length > 1 ? `<div class="gallery-thumbs" id="vehiclePhotoThumbs">${photos.map((url, i) =>
     `<button type="button" data-photo="${i}" aria-label="查看第 ${i + 1} 張照片" aria-pressed="${i === 0}"><img src="${escapeHTML(url)}" alt="" loading="lazy"></button>`).join('')}</div>` : '';
   $('modalContent').innerHTML=`<section class="vehicle-gallery" aria-label="車輛照片">
     <div class="gallery-stage"><div class="gallery-image">${photos.length ? `<img src="${escapeHTML(photos[0])}" alt="${escapeHTML(b.model)} 第 1 張照片">` : '<div class="no-image">暫無照片</div>'}</div>${controls}</div>

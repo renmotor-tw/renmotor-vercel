@@ -35,3 +35,15 @@
 @media (max-width:690px){
   #modalContent>.vehicle-contact{margin:2px 16px 16px;min-width:0}
 }
+
+/* Thumbnails remain visible in the phone gallery; desktop has a compact viewer. */
+#modalContent .gallery-thumbs-toggle{display:none}
+@media (min-width:691px){
+  #modalContent .vehicle-gallery:not(.show-gallery-thumbs)>.gallery-thumbs{display:none}
+  #modalContent .gallery-stage .gallery-thumbs-toggle{
+    display:block;top:auto;bottom:8px;left:8px;transform:none;
+    width:auto;height:auto;min-height:32px;padding:4px 10px;
+    font:inherit;font-size:.8125rem;font-weight:650;color:#fff;background:#080808ed;
+  }
+  #modalContent .gallery-thumbs-toggle:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+}
