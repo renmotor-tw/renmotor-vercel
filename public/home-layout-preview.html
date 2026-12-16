@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="theme-color" content="#090909">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vZ8yCL32pHidT0uAPjjKKcWY0wC6vhXxW0AxsTrKnfs='; style-src 'self' 'sha256-tBTdVN3jERXf3IWRlealS2AQU4dJwspewGHVpD5Jr6g='; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; img-src 'self' https://cdn.store-assets.com https://www.googletagmanager.com https://*.google-analytics.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vZ8yCL32pHidT0uAPjjKKcWY0wC6vhXxW0AxsTrKnfs='; style-src 'self' 'sha256-I6r+aCB6O24Spm06+plebTzB2UmuXjkNbv8rUxQJM7s='; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; img-src 'self' https://cdn.store-assets.com https://www.googletagmanager.com https://*.google-analytics.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <title>阿人車庫 RenMotor｜首頁預覽 V4.6.8</title>
 <meta name="description" content="阿人車庫 RenMotor_ 為貳輪嶼中古機車在職業務獨立建立的車輛展示平台。瀏覽中古機車並透過貳輪嶼官方 LINE 詢問車況、價格與賞車安排。">
 
@@ -78,7 +78,7 @@
 .hp-review-heading .hp-review-pill{padding:7px 12px;font-size:13px;color:var(--hp-fg)}
 .hp-review-notice{color:var(--hp-muted);font-size:13px;border-inline-start:2px solid var(--hp-mint);padding-inline-start:10px;margin:15px 0 18px}
 .hp-review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.hp-review-card{min-width:0;padding:16px 17px 12px;background:#1a2317;border:1px solid var(--hp-line);border-radius:13px}
+.hp-review-card{position:relative;min-width:0;padding:16px 17px 12px;background:#1a2317;border:1px solid var(--hp-line);border-radius:13px}
 .hp-review-card-top,.hp-review-meta{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .hp-review-stars{white-space:nowrap;display:inline-flex;gap:3px;color:var(--hp-mint);font-size:18px}
 .hp-review-stars i{font-style:normal;color:#53604c}.hp-review-card p{color:var(--hp-fg);margin:15px 0 8px}
@@ -95,7 +95,7 @@
 
 .hp-review-tools{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;gap:8px}
 .hp-review-tools>span{color:var(--hp-muted);font-size:13px}
-.hp-review-track{display:flex;gap:12px;overflow:auto;max-width:100%;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#4c5e36 #151d13;padding:3px 2px 10px;scroll-behavior:auto;touch-action:pan-x pan-y pinch-zoom}
+.hp-review-track{display:flex;position:relative;contain:inline-size;gap:12px;overflow:auto;max-width:100%;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#4c5e36 #151d13;padding:3px 2px 10px;scroll-behavior:auto;touch-action:pan-x pan-y pinch-zoom}
 .hp-review-track>.hp-review-card{flex:0 0 clamp(240px,28%,360px);width:clamp(240px,28%,360px)}
 .hp-review-track>.hp-review-card[data-latest]{border-color:#657d3b}
 .hp-review-card[data-latest] .hp-review-pill{color:var(--hp-mint)}
