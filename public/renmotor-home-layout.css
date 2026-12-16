@@ -326,3 +326,23 @@
     html:lang(zh) #purchaseCampaign .purchase-banner-copy>strong{white-space:nowrap}
   }
 }
+
+/* The gift widget writes wrapping and font size inline. Override only its
+   desktop Chinese banner, leaving both dialogs, other locales and cash alone. */
+@media(min-width:851px){
+  html:lang(zh) #purchaseCampaign-box>.purchase-banner .purchase-banner-amount{
+    flex-wrap:nowrap!important;white-space:nowrap!important
+  }
+  html:lang(zh) #purchaseCampaign-box>.purchase-banner .purchase-banner-amount>span{
+    flex:none;font-size:clamp(10px,2.3cqw,14px)
+  }
+  html:lang(zh) #purchaseCampaign-box>.purchase-banner .purchase-banner-amount>strong{
+    flex:none;overflow-wrap:normal;
+    font-size:clamp(15px,calc((100cqw - 480px) / 8.2),24px)!important
+  }
+  @container ren-gift (max-width:629px){
+    html:lang(zh) #purchaseCampaign-box>.purchase-banner .purchase-banner-amount>strong{
+      font-size:clamp(10px,calc((100cqw - 252px) / 8.2),23px)!important
+    }
+  }
+}
