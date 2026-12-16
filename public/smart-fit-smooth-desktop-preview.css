@@ -14,7 +14,3 @@
  .homepage-preview #contact .hp-footer-grid>.line-contact{grid-template-columns:minmax(0,1fr) 112px;align-items:center;gap:12px}
  .homepage-preview #contact .hp-footer-grid .line-contact .line-qr{width:112px;height:112px;max-width:none;justify-self:end}
 }
-
-.homepage-preview .fit-shared-rails .hp-body .hp-stock-title{display:flex;align-items:baseline;gap:.3em}
-.homepage-preview .fit-shared-rails .hp-stock-model{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.homepage-preview .fit-shared-rails .hp-stock-number{flex:0 0 auto;font-size:.84em}

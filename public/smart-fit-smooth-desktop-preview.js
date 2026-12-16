@@ -63,20 +63,7 @@
     img.addEventListener("error",()=>{const label=document.createElement("span");label.dataset.hpt="noPhoto";label.textContent=tr("noPhoto");frame.replaceChildren(label);},{once:true});frame.append(img);img.src=src;
     const body=document.createElement("span");body.className="hp-body";
     const meta=document.createElement("small");meta.textContent=[b.store,b.year].filter(Boolean).join(" · ");
-    const title=document.createElement("strong");
-    title.className="hp-stock-title";
-    const rawNumber=String(b.stock_number??"").trim().replace(/^[#＃]\s*/,"");
-    const stockNumber=/^\d+$/.test(rawNumber)?rawNumber:"";
-    const model=String(b.model);
-    const suffix=model.match(/\s*[#＃]\s*(\d+)\s*$/);
-    const name=document.createElement("span");name.className="hp-stock-model";
-    name.textContent=stockNumber&&suffix?.[1]===stockNumber&&suffix.index>0?model.slice(0,suffix.index).trimEnd():model;
-    title.append(name);
-    if(stockNumber){
-      const number=document.createElement("span");number.className="hp-stock-number";number.textContent="#"+stockNumber;
-      title.append(" ",number);
-    }
-    title.title=title.textContent;
+    const title=document.createElement("strong");title.textContent=b.model;title.title=b.model;
     const price=document.createElement("b");if(b.price>0)price.textContent="NT$ "+b.price.toLocaleString("zh-TW");else{price.dataset.hpt="priceNA";price.textContent=tr("priceNA");}
     body.append(meta,title,price);a.append(frame,body);return a;
   }
