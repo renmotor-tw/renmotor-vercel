@@ -2,8 +2,15 @@
  .homepage-preview .fit-shared-rails .hp-track{scroll-snap-type:none}
 }
 @media (min-width:971px){
- .homepage-preview #contact .hp-footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) minmax(0,1fr);align-items:center}
- .homepage-preview #contact .hp-footer-grid>.hp-footer-about{justify-self:center;width:100%;max-width:52ch;text-align:center}
+ /* Equal flexible space between the three content blocks, not centered text. */
+ .homepage-preview #contact .hp-footer-grid{
+   grid-template-columns:fit-content(23%) minmax(0,1fr) minmax(0,32%) minmax(0,1fr) minmax(0,33%);
+   column-gap:clamp(12px,1.5vw,24px);
+   align-items:start;
+ }
+ .homepage-preview #contact .hp-footer-grid>:first-child{grid-column:1;justify-self:start}
+ .homepage-preview #contact .hp-footer-grid>.hp-footer-about{grid-column:3;text-align:left}
+ .homepage-preview #contact .hp-footer-grid>.line-contact{grid-column:5;justify-self:stretch}
  .homepage-preview #contact .hp-footer-grid>.line-contact{grid-template-columns:minmax(0,1fr) 112px;align-items:center;gap:12px}
  .homepage-preview #contact .hp-footer-grid .line-contact .line-qr{width:112px;height:112px;max-width:none;justify-self:end}
 }
