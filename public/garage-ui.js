@@ -24,7 +24,7 @@ window.RenGarageUI=function(d){
  head.append(hr);table.append(head);
  const fields=[['售價',r=>r.bike?d.money(r.bike.price):'—'],['年份',r=>r.bike?.year??r.saved.year??'未提供'],['里程',r=>r.bike?.mileage||'未提供'],['保固類型',r=>warranty(r.bike)],['所在門市',r=>r.bike?.store||r.saved.store||'待確認'],['車輛編號',r=>r.bike?.stock_number||r.saved.stock||'未提供'],['適合用途（暫定車系參考）',r=>r.bike?d.purpose(r.bike)||'待研究':'待確認'],['身形資料',()=> '待研究驗收']];
  const body=el('tbody');for(const [title,get] of fields){const tr=el('tr'),th=el('th','',title);th.scope='row';tr.append(th);for(const r of rows)tr.append(el('td','',get(r)));body.append(tr)}table.append(body);outer.append(table);return outer}
- function render(){const rows=liveRows(tab),root=$('garageContent');for(const b of dialog.querySelectorAll('[data-garage-tab]'))b.setAttribute('aria-pressed',String(b.dataset.garageTab===tab));$('garageNotice').textContent=!list.persisted?'此瀏覽器無法儲存清單，關閉頁面後可能遺失。':tab==='compare'?'最多比較 3 台車；未在最新庫存的車款不會列入 LINE 詢問。':'收藏可保留車款，未在最新庫存的車會保留紀錄。';root.replaceChildren();
+ function render(){const rows=liveRows(tab),root=$('garageContent');for(const b of dialog.querySelectorAll('[data-garage-tab]'))b.setAttribute('aria-pressed',String(b.dataset.garageTab===tab));$('garageNotice').textContent=!list.persisted?'此瀏覽器無法儲存清單，關閉頁面後可能遺失。':tab==='compare'?'最多比較 3 台車；未在最新庫存的車款不會列入 LINE 詢問。':'收藏可保留車款，未在最新庫存的車會保留紀錄。';const clear=$('garageClearAll');clear.textContent=tab==='favorites'?'一鍵清除收藏':'一鍵清除比較';clear.disabled=!rows.length;root.replaceChildren();
  if(!rows.length){const empty=el('div','garage-empty');empty.append(el('strong','',tab==='favorites'?'還沒有收藏車款':'還沒有比較車款'),el('p','','回到車庫，點選車卡上的收藏或加入比較。'));root.append(empty)}else if(tab==='compare'){root.append(compare(rows),el('p','garage-note','手機可左右滑動比較。缺少的規格不猜測；用途及身形知識仍待驗收。'))}else{const grid=el('div','garage-saved-grid');for(const r of rows)grid.append(card(r));root.append(grid)}
  $('garageLine').hidden=tab!=='compare'||!rows.some(r=>r.status==='available');syncButtons()}
  function open(kind){tab=kind;count();render();if(!dialog.open)dialog.showModal()}
@@ -34,6 +34,7 @@ window.RenGarageUI=function(d){
  $('garageNav').onclick=$('garageFavorites').onclick=()=>open('favorites');$('garageCompare').onclick=$('garageQuickCompare').onclick=()=>open('compare');$('garageClose').onclick=$('garageBack').onclick=()=>dialog.close();
  for(const b of dialog.querySelectorAll('[data-garage-tab]'))b.onclick=()=>{tab=b.dataset.garageTab;render()};
  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
+ $('garageClearAll').onclick=()=>{const kind=tab;if(!list.state[kind].length)return;const msg=kind==='favorites'?'確定清除全部收藏？比較清單將保留。':'確定清除全部比較？收藏清單將保留。';const t=window.RenMotorI18n?.translate;if(!window.confirm(t?t(msg):msg))return;list.clear(kind);sync();toast(kind==='favorites'?'已清除全部收藏':'已清除全部比較')};
  $('garageLine').onclick=()=>{const rows=liveRows('compare').filter(r=>r.status==='available');if(!rows.length)return;const message=inquiry(rows);dialog.close();d.line(message,$('garageCompare'))};
  window.addEventListener('storage',e=>{if(e.key===A.KEY||e.key===null){list.reload();sync()}});
  count();

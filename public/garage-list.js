@@ -7,7 +7,8 @@ function parse(raw){try{const s=JSON.parse(raw||'{}');return {favorites:clean(s?
 function create(storage){let state={favorites:[],compare:[]},persisted=true;function reload(){try{if(!storage)throw Error('storage');state=parse(storage.getItem(KEY));persisted=true}catch{persisted=false}return state}reload();function save(){try{if(!storage)throw Error('storage');storage.setItem(KEY,JSON.stringify(state));persisted=true}catch{persisted=false}}
 function toggle(kind,b){if(!['favorites','compare'].includes(kind))return 'invalid';const k=key(b);if(!k)return 'invalid';const i=state[kind].findIndex(x=>x.key===k);if(i>=0){state[kind].splice(i,1);save();return 'removed'}if(state[kind].length>=(kind==='compare'?LIMIT:MAX))return 'limit';state[kind].push(snapshot(b));save();return 'added'}
 function remove(kind,k){if(!['favorites','compare'].includes(kind))return;state[kind]=state[kind].filter(x=>x.key!==k);save()}
+function clear(kind){if(!['favorites','compare'].includes(kind))return 0;const n=state[kind].length;if(n){state[kind]=[];save()}return n}
 function has(kind,k){return state[kind]?.some(x=>x.key===k)||false}
 function rows(kind,inventory,ready){const live=new Map(inventory.map(b=>[key(b),b]).filter(([k])=>k));return state[kind].map(saved=>({saved,bike:live.get(saved.key)||null,status:live.has(saved.key)?'available':ready?'missing':'pending'}))}
-return {toggle,remove,has,rows,reload,get state(){return state},get persisted(){return persisted}}}
+return {toggle,remove,clear,has,rows,reload,get state(){return state},get persisted(){return persisted}}}
 return {create,key,snapshot,parse,LIMIT,KEY};});
