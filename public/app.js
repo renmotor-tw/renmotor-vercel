@@ -687,6 +687,7 @@ filterToggle.addEventListener('click',()=>{
   filterForm.setAttribute('aria-labelledby','filterTitle');
   $('finderAdvanced').open=true;
   $('finderSmart').open=false;
+  paintFinderChoices();
   filterDrawer.showModal();filterToggle.setAttribute('aria-expanded','true');
   $('search').focus({preventScroll:true});
 });
@@ -715,6 +716,7 @@ function paintAdvancedLabel(){
   const lang=document.documentElement.lang.split('-')[0];
   $('finderAdvancedLabel').textContent={en:'Advanced filters',vi:'Bộ lọc nâng cao'}[lang]||'進階篩選';
   $('finderSmartLabel').textContent={en:'Smart finder (advanced options)',vi:'Chọn xe thông minh (tùy chọn nâng cao)'}[lang]||'智慧選車（進階條件）';
+  $('drawerHeightLabel').textContent={en:'Height (optional)',vi:'Chiều cao (không bắt buộc)'}[lang]||'身高（選填）';
 }
 new MutationObserver(paintAdvancedLabel).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 paintAdvancedLabel();
@@ -868,6 +870,9 @@ function paintFinderChoices(){
   for(const [attr,key] of [['purpose',finderPurpose],['budget',finderBudget],['height-band',riderFit.band]]){
     for(const button of filterForm.querySelectorAll('[data-'+attr+']'))button.setAttribute('aria-pressed',String(button.getAttribute('data-'+attr)===key));
   }
+  $('drawerPurposeSelect').value=finderPurpose;
+  $('drawerBudgetSelect').value=finderBudget;
+  $('drawerHeightSelect').value=riderFit.band;
 }
 function onFinderChoice(){
   if(filterDrawer.open||!inventoryReady)paintFinderChoices();else render(true);
@@ -892,19 +897,24 @@ async function chooseFinderPurpose(key){
     const index=await loadHomeAdviceCatalog();
     if(request!==finderRequest)return;
     finderCatalog=index;
-    if(!index){finderCatalogStatus='unavailable';paintFinderStatus();return;}
+    if(!index){finderCatalogStatus='unavailable';paintFinderStatus();paintFinderChoices();return;}
   }
   finderCatalogStatus='';paintFinderStatus();finderPurpose=key;fitGroup='all';
   trackFinder('finder_purpose_select',{purpose:key||'all'});
   onFinderChoice();
 }
+function chooseFinderBudget(key){
+  finderBudget=key;fitGroup='all';trackFinder('finder_budget_select',{budget:key||'all'});onFinderChoice();
+}
+function chooseFinderHeight(key){
+  riderFit.band=key;fitGroup='all';onFinderChoice();
+}
 for(const button of $('quickFind').querySelectorAll('[data-purpose]'))button.addEventListener('click',()=>chooseFinderPurpose(button.dataset.purpose));
-for(const button of $('quickFind').querySelectorAll('[data-budget]'))button.addEventListener('click',()=>{
-  finderBudget=button.dataset.budget;fitGroup='all';trackFinder('finder_budget_select',{budget:finderBudget||'all'});onFinderChoice();
-});
-for(const button of $('quickFind').querySelectorAll('[data-height-band]'))button.addEventListener('click',()=>{
-  riderFit.band=button.dataset.heightBand;fitGroup='all';onFinderChoice();
-});
+for(const button of $('quickFind').querySelectorAll('[data-budget]'))button.addEventListener('click',()=>chooseFinderBudget(button.dataset.budget));
+for(const button of $('quickFind').querySelectorAll('[data-height-band]'))button.addEventListener('click',()=>chooseFinderHeight(button.dataset.heightBand));
+$('drawerPurposeSelect').addEventListener('change',e=>chooseFinderPurpose(e.currentTarget.value));
+$('drawerBudgetSelect').addEventListener('change',e=>chooseFinderBudget(e.currentTarget.value));
+$('drawerHeightSelect').addEventListener('change',e=>chooseFinderHeight(e.currentTarget.value));
 for(const button of $('quickFind').querySelectorAll('[data-fit-group]'))button.addEventListener('click',()=>{
   fitGroup=button.dataset.fitGroup;if(inventoryReady)render(true);$('inventory').scrollIntoView();
 });

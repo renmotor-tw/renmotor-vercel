@@ -290,3 +290,9 @@
 #filterDrawer .fit-groups{display:none!important}
 #filterDrawer .filter-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 #filterDrawer .field select{width:100%}
+
+/* Compact side-panel controls; inline finder keeps its original choice buttons. */
+.finder-drawer-selects{display:none}
+#filterDrawer .finder-drawer-selects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;padding:3px 0 2px}
+#filterDrawer .finder-drawer-selects .field-wide{grid-column:1/-1}
+#filterDrawer #finderSmart :is(.preview-steps,.preview-fit,#fitFoldIntro){display:none}
