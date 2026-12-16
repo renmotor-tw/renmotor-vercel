@@ -1,0 +1,18 @@
+/* Use the approved finder card design only inside the home preview vehicle detail. */
+#modalContent .vehicle-knowledge{border:1px solid #3f5133;background:#161e13;border-radius:12px;padding:14px;margin:16px 0;overflow-wrap:anywhere}
+#modalContent .vehicle-knowledge h3{color:var(--lime);margin:0 0 8px}
+#modalContent .vehicle-knowledge .knowledge-family{font-weight:750;margin:5px 0;color:#e4ebde}
+#modalContent .vehicle-knowledge p,#modalContent .vehicle-knowledge li,#modalContent .vehicle-knowledge small{font-size:12px;color:#b9c6b2;line-height:1.65}
+#modalContent .knowledge-chips{display:flex;gap:5px;flex-wrap:wrap}
+#modalContent .knowledge-chip{padding:4px 7px;border:1px solid #4d633a;border-radius:5px;color:#d6ff3f;font-size:11px}
+#modalContent .vehicle-knowledge details{border-top:1px solid #384b30;margin-top:12px;padding-top:10px}
+#modalContent .vehicle-knowledge summary{color:#d6ff3f;cursor:pointer;font-size:13px;font-weight:750}
+#modalContent .vehicle-knowledge .knowledge-warning{color:#ffcf8a}
+#modalContent .vehicle-knowledge h4{font-size:13px;margin:10px 0}
+#modalContent .compact-advice{padding:13px}
+#modalContent .compact-advice h3{font-size:16px}
+#modalContent .advice-label{color:#dce8d3;font-weight:700;font-size:12px;margin:8px 0 6px}
+#modalContent .compact-advice .knowledge-chip{font-size:12px;padding:4px 8px}
+#modalContent .advice-fit{border-top:1px solid #384b30;margin-top:12px;padding-top:3px}
+#modalContent .advice-fit p{margin:4px 0}
+#modalContent .compact-advice .knowledge-disclaimer{font-size:11px}

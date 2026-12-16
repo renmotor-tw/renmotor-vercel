@@ -468,6 +468,38 @@ function vehicleDateCell(label, timestamp) {
   return `<div class="detail-cell"><small>${label}</small><strong><time datetime="${date.toISOString()}">${vehicleDateFormat.format(date)}</time></strong></div>`;
 }
 
+// The homepage has no rider profile. Use the same catalog for model-family
+// purposes, and give general tryout advice rather than a personalized fit claim.
+const homeAdvicePurposes = Object.freeze({
+  commute:'日常通勤', sport:'運動操控', tour:'舒適跑旅', two:'雙載實用', manual:'街車／仿賽'
+});
+let homeAdviceCatalog;
+function loadHomeAdviceCatalog() {
+  if (!homeAdviceCatalog) {
+    homeAdviceCatalog = fetch('./assets/vehicle-knowledge/catalog.txt', {cache:'no-cache'})
+      .then(r => { if (!r.ok) throw new Error('Catalog unavailable'); return r.json(); })
+      .then(catalog => window.RenMotorKnowledge.build(catalog))
+      .catch(() => { homeAdviceCatalog = null; return null; });
+  }
+  return homeAdviceCatalog;
+}
+function updateHomeAdvice(b) {
+  const card = $('modalContent').querySelector('[data-home-advice]');
+  loadHomeAdviceCatalog().then(index => {
+    if (!card?.isConnected || activeVehicle !== b) return;
+    const purposes = index?.research(b)?.family
+      ? Object.entries(homeAdvicePurposes).map(([key,label]) => [label,index.recommendation(b,key).level])
+        .filter(([,level]) => level > 0).sort((a,b) => b[1] - a[1])
+      : [];
+    if (purposes.length) {
+      card.querySelector('[data-home-advice-use]').innerHTML =
+        '<div class="advice-label">適合用途（車系參考）</div><div class="knowledge-chips">' +
+        purposes.map(([label]) => '<span class="knowledge-chip">'+escapeHTML(label)+'</span>').join('') + '</div>';
+    }
+    card.dataset.adviceState = index ? 'ready' : 'unavailable';
+  });
+}
+
 function showVehicleDetail(b, opener = document.activeElement) {
   closeVehiclePreview();
   lineInquiry.close();
@@ -508,6 +540,14 @@ function showVehicleDetail(b, opener = document.activeElement) {
     ${vehicleDateCell('官方上架時間', b.sourcePublishedAt)}
     ${b.sourceUpdatedAt === b.sourcePublishedAt ? '' : vehicleDateCell('官方更新時間', b.sourceUpdatedAt)}
   </div>
+  <section class="vehicle-knowledge compact-advice" data-home-advice>
+    <h3>💡 阿人選車建議</h3>
+    <div data-home-advice-use><p>目前沒有可確認的試坐資料，建議到店試坐。</p></div>
+    <div class="advice-fit"><div class="advice-label">📏 身形適配</div>
+      <p>建議到店試坐確認落腳及操控感受。</p><p>男女皆可，依個人身形評估。</p>
+    </div>
+    <p class="knowledge-disclaimer">車系建議與參考規格不代表實車配備；落腳及操控因人而異，請現場試坐確認。</p>
+  </section>
   </div>
   <section class="vehicle-contact" aria-labelledby="vehicleContactTitle">
     <h3 id="vehicleContactTitle">看中這台車了嗎？</h3>
@@ -517,6 +557,7 @@ function showVehicleDetail(b, opener = document.activeElement) {
   </section>`;
   modal.classList.add('open');
   garageUI.sync();
+  updateHomeAdvice(b);
   setupGallery(photos, b.model);
   setupVehiclePreviewTriggers();
   $('openVehicleLineDialog').addEventListener('click', event => {
