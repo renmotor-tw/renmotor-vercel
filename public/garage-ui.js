@@ -34,7 +34,7 @@ window.RenGarageUI=function(d){
  $('garageNav').onclick=$('garageFavorites').onclick=()=>open('favorites');$('garageCompare').onclick=$('garageQuickCompare').onclick=()=>open('compare');$('garageClose').onclick=$('garageBack').onclick=()=>dialog.close();
  for(const b of dialog.querySelectorAll('[data-garage-tab]'))b.onclick=()=>{tab=b.dataset.garageTab;render()};
  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
- $('garageClearAll').onclick=()=>{const kind=tab;if(!list.state[kind].length)return;const msg=kind==='favorites'?'確定清除全部收藏？比較清單將保留。':'確定清除全部比較？收藏清單將保留。';const t=window.RenMotorI18n?.translate;if(!window.confirm(t?t(msg):msg))return;list.clear(kind);sync();toast(kind==='favorites'?'已清除全部收藏':'已清除全部比較')};
+ $('garageClearAll').onclick=()=>{const kind=tab;if(!list.state[kind].length)return;list.clear(kind);sync();toast(kind==='favorites'?'已清除全部收藏':'已清除全部比較')};
  $('garageLine').onclick=()=>{const rows=liveRows('compare').filter(r=>r.status==='available');if(!rows.length)return;const message=inquiry(rows);dialog.close();d.line(message,$('garageCompare'))};
  window.addEventListener('storage',e=>{if(e.key===A.KEY||e.key===null){list.reload();sync()}});
  count();
