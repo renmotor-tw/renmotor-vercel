@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="renmotor-release" content="V4.6.3-preview">
+<meta name="renmotor-release" content="V4.6.4-preview">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="theme-color" content="#090909">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-q2pEVEiiHL8+OueApm313d+DO88c76jjtsY5+ciXUJc='; style-src 'self' 'sha256-g5fK9EVZseb4FvaRw1yUfDphHnUjT/m+p2gzE5Jaf6I='; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; img-src 'self' https://cdn.store-assets.com https://www.googletagmanager.com https://*.google-analytics.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
-<title>阿人車庫 RenMotor｜首頁預覽 V4.6.3</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-q2pEVEiiHL8+OueApm313d+DO88c76jjtsY5+ciXUJc='; style-src 'self' 'sha256-hjJPC25HfGi/n3TBvtMBtshoYut4bcj5gVH7XeSwdmY='; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; img-src 'self' https://cdn.store-assets.com https://www.googletagmanager.com https://*.google-analytics.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>阿人車庫 RenMotor｜首頁預覽 V4.6.4</title>
 <meta name="description" content="阿人車庫 RenMotor_ 為貳輪嶼中古機車在職業務獨立建立的車輛展示平台。瀏覽中古機車並透過貳輪嶼官方 LINE 詢問車況、價格與賞車安排。">
 
 <link rel="icon" href="./favicon.png" type="image/png" sizes="96x96">
@@ -60,6 +60,15 @@
 @media(prefers-reduced-motion:reduce){.hp-track{scroll-behavior:auto}}
 
 .hp-card[hidden]{display:none}.hp-photo{position:relative}.hp-photo img{position:absolute;inset:0}.hp-hero{padding-top:clamp(24px,3.2vw,53px);padding-bottom:clamp(20px,2.5vw,36px)}.hp-hero .hero-actions{margin-top:15px}.hp-hero .hero-visual{position:relative}.hp-hero .hero-stamp{left:16px;bottom:15px}.hp-hero .hero-visual>img{position:absolute;inset:0;margin:auto}.hp-hero .purchase-banner{height:auto}.hp-hero .purchase-banner-copy{min-width:0}
+
+/* Isolated homepage preview: profile and offers share the right-hand column. */
+.hp-hero .hero-grid{grid-template-areas:"main profile" "main offers";grid-template-rows:auto 1fr;row-gap:14px;align-items:start}
+.hp-main{grid-area:main}
+.hp-profile{grid-area:profile;border:1px solid var(--hp-line);border-radius:15px;background:radial-gradient(ellipse at 100% 0,#25321b 0,#171e13 48%,#141911);padding:clamp(16px,2vw,24px);position:relative}
+.hp-hero .hp-profile .hp-intro{margin:0 0 10px}.hp-profile .hp-intro strong{font-size:clamp(21px,2.1vw,27px)}
+.hp-hero .hp-profile .hp-lede{margin:0 0 13px;max-width:54ch}.hp-profile .btn{margin:0}
+.hp-offers{grid-area:offers;min-width:0}
+@media(max-width:790px){.hp-hero .hero-grid{grid-template-areas:"profile" "main" "offers";grid-template-rows:auto auto auto;row-gap:20px}.hp-main h1{margin-bottom:12px}.hp-hero .hp-profile .hp-lede{margin-bottom:12px}}
 </style>
 </head>
 <body>
@@ -86,18 +95,19 @@
 <main>
 <div class="hp-preview" data-hpt="banner">首頁版型預覽 · 正式站未變更</div>
 <section class="hero hp-hero"><div class="wrap hero-grid">
-  <div>
-   <div class="hp-intro"><img src="./ren-logo.png" alt="" width="52" height="52"><div><strong data-hpt="hello">嗨，我是阿人 👋</strong><small data-hpt="job">貳輪嶼中古機車 · 台南店</small></div></div>
-   <p class="hp-lede" data-hpt="lead">想買車、賣車，或還不知道哪台適合你，都可以找我聊。跟我說你平常怎麼騎，我陪你一起挑。</p><div class="eyebrow">PRE-OWNED MOTORCYCLE GARAGE</div><h1>找到你的<br><span>下一台。</span></h1><p>每一台車，都值得被好好介紹。用清楚的車況資訊、透明的價格與實在的服務，陪你找到適合自己的騎乘夥伴。</p>
-  <div class="hero-actions"><a class="btn primary" href="https://line.me/R/oaMessage/%40motor1688/?%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E5%BE%9E%E9%98%BF%E4%BA%BA%E8%BB%8A%E5%BA%AB%E4%BE%86%EF%BC%8C%E6%83%B3%E6%89%BE%E5%8F%B0%E5%8D%97%E5%BA%97%E7%9A%84%E9%98%BF%E4%BA%BA%E8%81%8A%E8%81%8A%E8%BB%8A%E3%80%82" target="_blank" rel="noopener noreferrer" data-hpt="line">透過官方 LINE 找阿人 ↗</a><a class="btn ghost" href="#inventory">瀏覽現有車款 ↘</a><a class="btn ghost" href="#faq">購車常見問題</a></div>
+<section class="hp-profile" aria-labelledby="hp-profile-title">
+   <div class="hp-intro"><img src="./ren-logo.png" alt="" width="52" height="52"><div><strong id="hp-profile-title" data-hpt="hello">嗨，我是阿人 👋</strong><small data-hpt="job">貳輪嶼中古機車 · 台南店</small></div></div>
+   <p class="hp-lede" data-hpt="lead">想買車、賣車，或還不知道哪台適合你，都可以找我聊。跟我說你平常怎麼騎，我陪你一起挑。</p>
+<a class="btn primary" href="https://line.me/R/oaMessage/%40motor1688/?%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E5%BE%9E%E9%98%BF%E4%BA%BA%E8%BB%8A%E5%BA%AB%E4%BE%86%EF%BC%8C%E6%83%B3%E6%89%BE%E5%8F%B0%E5%8D%97%E5%BA%97%E7%9A%84%E9%98%BF%E4%BA%BA%E8%81%8A%E8%81%8A%E8%BB%8A%E3%80%82" target="_blank" rel="noopener noreferrer" data-hpt="line">透過官方 LINE 找阿人 ↗</a>
+</section>
+<div class="hp-main">
+<div class="eyebrow">PRE-OWNED MOTORCYCLE GARAGE</div><h1>找到你的<br><span>下一台。</span></h1><p>每一台車，都值得被好好介紹。用清楚的車況資訊、透明的價格與實在的服務，陪你找到適合自己的騎乘夥伴。</p>
+  <div class="hero-actions"><a class="btn ghost" href="#inventory">瀏覽現有車款 ↘</a><a class="btn ghost" href="#faq">購車常見問題</a></div>
   <form id="hp-search" class="hp-form" role="search"><input id="hp-query" type="search" maxlength="80" aria-label="搜尋車款、品牌或車輛編號" placeholder="搜尋車款、品牌或車輛編號"><button class="btn ghost" type="submit" data-hpt="search">搜尋</button></form><div class="stats"><div class="stat"><strong>REAL</strong><span>真實車況資訊</span></div><div class="stat"><strong>CARE</strong><span>用心整理每台車</span></div><div class="stat"><strong>RIDE</strong><span>找到適合你的車</span></div></div></div>
 
 
 
-<aside class="hp-media" aria-label="阿人車庫與限時活動"><div class="hero-visual">
-  <img src="./ren-logo.png" alt="阿人車庫 RenMotor 品牌 Logo">
-  <div class="hero-stamp">RENMOTOR_ / FIND YOUR RIDE</div>
-</div><div class="wrap purchase-campaign" id="purchaseCampaign" hidden>
+<section class="hp-offers" aria-label="限時購車活動"><div class="wrap purchase-campaign" id="purchaseCampaign" hidden>
   <button class="purchase-banner" type="button" aria-haspopup="dialog" aria-controls="purchaseCampaignDialog">
     <span class="purchase-ticket-icon" aria-hidden="true">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -114,7 +124,7 @@
       <span class="purchase-banner-arrow" aria-hidden="true">↗</span>
     </span>
   </button>
-</div></aside>
+</div></section>
 </div></section>
 
 
