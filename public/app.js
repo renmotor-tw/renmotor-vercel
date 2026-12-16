@@ -264,10 +264,8 @@ function render(reset=false) {
   const note = $('inventoryCategoryNote');
   note.textContent = categoryCopy?.note ?? '';
   note.hidden = !categoryCopy?.note;
-  $('resultCount').textContent = result.length;
   $('fitStatus').textContent=fitActive()?(fitBuckets.priority.length?'全部結果仍保留資料待確認的車款，可以用分類縮小範圍。':'目前沒有優先試坐候選，仍可瀏覽全部結果。'):'';
   updateFinder(result.length);
-  $('pageInfo').textContent = `第 ${result.length ? currentPage : 0} / ${result.length ? totalPages : 0} 頁`;
   $('empty').hidden = result.length > 0;
   $('empty').textContent = categoryCopy
     ? `目前沒有符合條件的${categoryCopy.title}。`
@@ -277,7 +275,7 @@ function render(reset=false) {
     const img=image?`<img src="${escapeHTML(image)}" alt="${escapeHTML(b.model)} 車輛照片" loading="lazy">`:'<div class="no-image">暫無照片</div>';
     return `<article class="bike-card" data-id="${escapeHTML(b.id)}">
     <div class="bike-img">${img}${vehicleBadge(b)}</div>
-    <div class="card-body"><div class="store-name">${escapeHTML(b.store||'門市待確認')}</div><div class="card-title">${escapeHTML(b.original_name||b.model)}</div>
+    <div class="card-body"><div class="store-name">${escapeHTML(b.store||'門市待確認')}</div><div class="card-title"><span class="grid-full-title">${escapeHTML(b.original_name||b.model)}</span><span class="grid-short-title">${escapeHTML([b.year,b.model].filter(Boolean).join(' '))}</span></div>
     <div class="specs"><span>${b.year??'年份未提供'} 年</span><span>編號 ${escapeHTML(b.stock_number||'未提供')}</span></div>
     ${fitBadge(b)}<div class="price-row"><div class="price">${money(b.price)}</div><button type="button" class="details-link">查看車輛 ↗</button></div><div class="garage-card-actions">${garageUI.actionHtml(b,'favorites','garage-action')}${garageUI.actionHtml(b,'compare','garage-action')}</div></div></article>`;
   }).join('');
@@ -790,20 +788,9 @@ async function loadVehicles() {
         modelSearchText: normalizeSearchText(`${name} | ${model}`)
       };
     });
-    const updated = $('inventoryUpdated');
-    const modified = updated.dateTime || response.headers.get('Last-Modified');
-    const timestamp = modified ? Date.parse(modified) : NaN;
-    if (Number.isFinite(timestamp)) {
-      const date = new Date(timestamp);
-      updated.dateTime = date.toISOString();
-      updated.textContent = new Intl.DateTimeFormat('zh-TW', {
-        timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric',
-        hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-      }).format(date);
-    }
     inventoryReady = true;
     updateFilters();render(true);
-    $('syncStatus').textContent=`已載入 ${bikes.length} 筆公開商品資料。資料為定期更新，非即時庫存。`;
+    $('syncStatus').textContent='庫存請以門市確認為準。';
     inventoryReady = true;
     garageUI.sync();
     for (const button of inventoryCategoryButtons.values()) button.disabled = false;
@@ -936,5 +923,4 @@ $('previewLine').addEventListener('click',event=>{
   lineInquiry.open({url:createLineChatUrl(message),message,profileUrl:LINE_URL,opener:event.currentTarget});
 });
 
-$('pageSize').textContent = PAGE_SIZE;
 loadVehicles();
