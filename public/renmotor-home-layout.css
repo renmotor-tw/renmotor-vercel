@@ -299,3 +299,29 @@
 
 /* The Find button stays white; keep the shared keyboard focus outline. */
 .ren-home-header .nav-actions #openFilters{color:var(--text,#f4f4f4)}
+
+/* Desktop Chinese gift card: reserve room for the full title. Cash and other locales keep their layouts. */
+@media(min-width:851px){
+  html:lang(zh) #purchaseCampaign-box{container:ren-gift / inline-size}
+  html:lang(zh) #purchaseCampaign-box>.purchase-banner{
+    grid-template-columns:auto minmax(max-content,1fr) auto auto;
+    column-gap:clamp(10px,2.2cqw,18px);
+    padding-inline:clamp(13px,3cqw,24px)
+  }
+  html:lang(zh) #purchaseCampaign-box .purchase-banner-copy>strong{white-space:nowrap}
+  html:lang(zh) #purchaseCampaign-box .purchase-banner-action{padding-inline-start:clamp(10px,2cqw,18px)}
+  @container ren-gift (max-width:629px){
+    html:lang(zh) #purchaseCampaign-box>.purchase-banner{
+      grid-template-columns:auto minmax(0,1fr) auto;
+      grid-template-areas:"icon copy action" "icon benefit action";
+      row-gap:5px
+    }
+    html:lang(zh) #purchaseCampaign-box .purchase-ticket-icon{grid-area:icon;width:42px;height:42px}
+    html:lang(zh) #purchaseCampaign-box .purchase-banner-copy{grid-area:copy}
+    html:lang(zh) #purchaseCampaign-box .purchase-banner-copy>strong{font-size:clamp(15px,4cqw,22px)}
+    html:lang(zh) #purchaseCampaign-box .purchase-banner-amount{grid-area:benefit;min-width:0;white-space:normal}
+    html:lang(zh) #purchaseCampaign-box .purchase-banner-amount>strong{font-size:clamp(15px,4.25cqw,23px);line-height:1.15}
+    html:lang(zh) #purchaseCampaign-box .purchase-banner-action{grid-area:action;gap:7px}
+    html:lang(zh) #purchaseCampaign-box .purchase-banner-arrow{width:27px;height:27px}
+  }
+}
