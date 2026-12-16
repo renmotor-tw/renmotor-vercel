@@ -11,5 +11,21 @@ function assess(b,{height=0,inseam=0,preference=''}={}){
  if(scoped){if(preference==='flat')rank=near.p.outcome==='flat'?3:near.p.outcome==='difficult'?-1:1;else if(preference==='slight')rank=['flat','slight'].includes(near.p.outcome)?3:near.p.outcome==='difficult'?-1:1;else rank=near.p.outcome==='difficult'?-1:1}
  return {available,near:usable?near:null,scoped,rank};
 }
-return {records,names,refs,assess};
+const bands={le150:[0,150],'151-155':[151,155],'156-160':[156,160],'161-165':[161,165],'166-170':[166,170],'171-175':[171,175],'176-180':[176,180],ge181:[181,Infinity]};
+function assessBand(b,{band='',preference=''}={}){
+ const available=refs(b),bounds=bands[band],year=Number(b.year);
+ const same=available.filter(r=>r.testYear===year);
+ const points=bounds?same.flatMap(r=>r.points.filter(p=>Number.isFinite(p.heightCm)&&p.heightCm>=bounds[0]&&p.heightCm<=bounds[1]).map(p=>({r,p}))):[];
+ const outcomes=[...new Set(points.map(x=>x.p.outcome))];
+ const outcome=outcomes.length===1?outcomes[0]:null;
+ let rank=0;
+ if(outcome&&(!preference||['flat','slight'].includes(preference))){
+  if(outcome==='difficult')rank=-1;
+  else if(preference==='flat')rank=outcome==='flat'?3:outcome==='tip'?-1:0;
+  else if(preference==='slight')rank=['flat','slight'].includes(outcome)?3:0;
+  else rank=['flat','slight'].includes(outcome)?2:0;
+ }
+ return {available,points,outcome,rank,scoped:points.length>0};
+}
+return {records,names,refs,assess,assessBand,bands};
 });
