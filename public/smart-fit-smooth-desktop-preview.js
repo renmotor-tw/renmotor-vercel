@@ -22,7 +22,7 @@
   // Visually checked 1108×1477 source photos. Unreviewed photos stay uncropped.
   const squareCropByPhoto=Object.freeze({"/s/1336053/i/115038053.jpeg":50,"/s/1336053/i/115038024.jpeg":50,"/s/1336053/i/114164117.jpeg":50,"/s/1336053/i/113570373.jpeg":61,"/s/1336053/i/114971444.jpeg":50,"/s/1336053/i/114811089.jpeg":62,"/s/1336053/i/112551491.jpeg":35,"/s/1336053/i/115036089.jpeg":81,"/s/1336053/i/114893225.jpeg":74,"/s/1336053/i/114783139.jpeg":63});
   // Taller subject reaches both ends in the original two covers: square the outside without cropping it.
-  const squareEdgeOnly=new Set(["/s/1336053/i/114188542.jpeg","/s/1336053/i/114937918.jpeg"]);
+  const squareEdgeOnly=new Set(["/s/1336053/i/114188542.jpeg"]);
   function squareWithOriginalEdges(frame,img,w,h){
     const side=Math.floor((h-w)/2);
     const canvas=document.createElement("canvas");
@@ -63,7 +63,20 @@
     img.addEventListener("error",()=>{const label=document.createElement("span");label.dataset.hpt="noPhoto";label.textContent=tr("noPhoto");frame.replaceChildren(label);},{once:true});frame.append(img);img.src=src;
     const body=document.createElement("span");body.className="hp-body";
     const meta=document.createElement("small");meta.textContent=[b.store,b.year].filter(Boolean).join(" · ");
-    const title=document.createElement("strong");title.textContent=b.model;title.title=b.model;
+    const title=document.createElement("strong");
+    title.className="hp-stock-title";
+    const rawNumber=String(b.stock_number??"").trim().replace(/^[#＃]\s*/,"");
+    const stockNumber=/^\d+$/.test(rawNumber)?rawNumber:"";
+    const model=String(b.model);
+    const suffix=model.match(/\s*[#＃]\s*(\d+)\s*$/);
+    const name=document.createElement("span");name.className="hp-stock-model";
+    name.textContent=stockNumber&&suffix?.[1]===stockNumber&&suffix.index>0?model.slice(0,suffix.index).trimEnd():model;
+    title.append(name);
+    if(stockNumber){
+      const number=document.createElement("span");number.className="hp-stock-number";number.textContent="#"+stockNumber;
+      title.append(" ",number);
+    }
+    title.title=title.textContent;
     const price=document.createElement("b");if(b.price>0)price.textContent="NT$ "+b.price.toLocaleString("zh-TW");else{price.dataset.hpt="priceNA";price.textContent=tr("priceNA");}
     body.append(meta,title,price);a.append(frame,body);return a;
   }
