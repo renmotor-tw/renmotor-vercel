@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="renmotor-release" content="V4.6.14-preview">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#090909">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fy31pN2L0x25Fw7f6kVz1B7Xs/6Lv/ZfNIoZ4rKXwh0=' 'sha256-5Befqzoh2+V/JW24pv8/X5Or6HUv8kozhCp8eelpk/M=' 'sha256-ffHRYryv02B6WcsEZ2RI3p+mqT8eoyxlZEY8VmcYUys=' 'sha256-gTDqI1YSCkYn93tRYIoCdJJPoNsRp0AZPAhW8lxyTWo=' 'sha256-puglyohP2TXtf423tFsU3p0Kw1wPXfVRad8uokVEl8k='; style-src 'self' 'sha256-cWf+tFbvXAnMSoBvzaQVLDif3mkRD9V6LTK1WN84AD0='; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; img-src 'self' https://cdn.store-assets.com https://www.googletagmanager.com https://*.google-analytics.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>阿人車庫 RenMotor｜首頁預覽 V4.6.14</title>
+<meta name="description" content="阿人車庫 RenMotor_ 為貳輪嶼中古機車在職業務獨立建立的車輛展示平台。瀏覽中古機車並透過貳輪嶼官方 LINE 詢問車況、價格與賞車安排。">
+
+<link rel="icon" href="./favicon.png" type="image/png" sizes="96x96">
+<link rel="stylesheet" href="./styles.css?v=457">
+<link rel="stylesheet" href="./purchase-campaign.css?v=5c25b548237c">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "阿人車庫 RenMotor",
+  "url": "https://renmotor-tw.github.io/"
+}
+</script>
+<link rel="stylesheet" href="./i18n.css?v=1">
+<script defer src="./i18n-site.js?v=4ca8f32e6eef"></script>
+<script defer src="./i18n-finance.js?v=9079f96e14dc"></script>
+
+<style id="hp-style">
+:root{--hp-ink:#10130e;--hp-mint:#dbff43;--hp-fg:#f1f5ea;--hp-muted:#b3bead;--hp-line:#3c4834}
+.hp-preview{padding:8px 12px;background:#242c19;text-align:center;letter-spacing:.08em;color:#deeecc;font-size:12px}
+.hp-hero .hero-grid{gap:clamp(22px,4vw,76px);align-items:center;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr)}
+.hp-hero .hero-grid>*{min-width:0}
+.hp-hero .hp-intro{display:flex;align-items:center;gap:12px;margin:0 0 13px}
+.hp-intro img{flex:none;width:52px;height:52px;object-fit:contain;background:#080a06;border:1px solid var(--hp-line);border-radius:11px}
+.hp-intro strong{display:block;font-size:21px;color:var(--hp-fg);letter-spacing:.025em}.hp-intro small{color:var(--hp-muted)}
+.hp-hero .hp-lede{margin:0 0 20px;color:var(--hp-muted);line-height:1.8}
+.hp-hero h1{margin-top:8px}
+.hp-hero .hp-media{display:grid;gap:12px;min-width:0}
+.hp-hero .hero-visual{width:100%;min-height:160px;max-height:235px;aspect-ratio:auto;background:radial-gradient(ellipse at 48% 50%,#262f18 0,#131810 67%,#10120e);border:1px solid var(--hp-line);overflow:hidden}
+.hp-hero .hero-visual>img{max-height:146px;width:auto;height:68%;max-width:64%;object-fit:contain}
+.hp-hero .purchase-campaign{width:100%;margin:0;padding:0}
+.hp-hero .purchase-banner{margin:0}
+.hp-form{display:flex;gap:8px;max-width:540px;margin:18px 0 0}.hp-form input{min-width:0;flex:1;background:#151b12;color:var(--hp-fg);border:1px solid var(--hp-line);padding:9px 12px;border-radius:8px;font-size:16px}.hp-form button{flex:none}
+.hp-features{max-width:100%;margin:6px 0 34px}
+.hp-section{padding:17px 18px 10px;margin-bottom:17px;border-radius:18px;border:1px solid var(--hp-line);background:linear-gradient(155deg,#192017,#121710 52%,#121611);min-width:0}
+.hp-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 13px}.hp-head h2{margin:0;font-size:clamp(19px,2vw,26px);color:var(--hp-mint)}.hp-head small{display:block;color:var(--hp-muted);font-size:12px;margin-top:2px}
+.hp-controls{display:flex;gap:6px;flex:none}.hp-controls button{border:1px solid var(--hp-line);border-radius:8px;background:#202819;color:var(--hp-fg);min-width:38px;min-height:40px;padding:0 9px;font-weight:700;cursor:pointer}
+.hp-controls button:hover{border-color:var(--hp-mint)}.hp-controls button:focus-visible,.hp-track:focus-visible,.hp-card:focus-visible,.hp-about summary:focus-visible{outline:2px solid var(--hp-mint);outline-offset:2px}.hp-controls button:disabled{opacity:.48;cursor:default}
+.hp-track{display:flex;gap:12px;overflow:auto;max-width:100%;scrollbar-width:thin;scrollbar-color:#4c5e36 #141910;overscroll-behavior-inline:contain;padding:2px 2px 9px;touch-action:pan-x pan-y pinch-zoom;scroll-behavior:auto}
+.hp-card{flex:0 0 clamp(171px,17vw,230px);display:block;overflow:hidden;border-radius:11px;border:1px solid var(--hp-line);background:#151b12;text-decoration:none;color:var(--hp-fg);min-width:0}
+.hp-card:hover{border-color:var(--hp-mint)}.hp-photo{aspect-ratio:4/3;background:#20291a;display:grid;place-items:center;overflow:hidden}.hp-photo img{display:block;width:100%;height:100%;object-fit:contain}.hp-photo span{color:var(--hp-muted);font-size:12px}
+.hp-body{display:block;padding:8px 10px 10px}.hp-body small{color:var(--hp-muted);display:block;font-size:11px}.hp-body strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;margin:3px 0}.hp-body b{color:var(--hp-mint);font-size:15px}
+.hp-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--hp-muted);font-size:12px;min-height:25px;margin:3px 0 0}.hp-foot a{color:var(--hp-mint)}.hp-empty{padding:10px;color:var(--hp-muted)}
+.hp-about{margin:12px 0 0;max-width:50ch;border-top:1px solid var(--hp-line);padding:10px 0 0}.hp-about summary{display:list-item;cursor:pointer;color:var(--hp-mint);font-weight:700}.hp-about p{line-height:1.6}
+.hp-reviews{margin:0 auto 36px}.hp-review-box{padding:clamp(20px,4vw,42px);border:1px solid var(--hp-line);border-radius:18px;background:linear-gradient(120deg,#1c2516,#111610);display:flex;justify-content:space-between;align-items:center;gap:18px}
+.hp-review-box h2{margin:7px 0;color:var(--hp-fg);font-size:clamp(22px,3vw,32px)}.hp-review-box p{color:var(--hp-muted);margin:8px 0 0}.hp-review-box .btn{flex:none}.hp-review-box .eyebrow{color:var(--hp-mint)}
+@media(max-width:790px){.hp-hero .hero-grid{grid-template-columns:minmax(0,1fr);gap:20px}.hp-hero .hero-visual{display:none}.hp-hero .hp-media{margin-bottom:0}.hp-hero .hero-actions{gap:7px}.hp-hero .hero-actions .btn{padding:10px 12px}.hp-review-box{align-items:flex-start;flex-direction:column}}
+@media(max-width:480px){.hp-section{padding:13px 10px 8px}.hp-head{gap:6px}.hp-controls{gap:4px}.hp-controls button{min-width:34px;padding:0 6px;font-size:13px}.hp-card{flex-basis:clamp(143px,43vw,185px)}.hp-foot{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.hp-track{scroll-behavior:auto}}
+
+.hp-card[hidden]{display:none}.hp-photo{position:relative}.hp-photo img{position:absolute;inset:0}.hp-hero{padding-top:clamp(24px,3.2vw,53px);padding-bottom:clamp(20px,2.5vw,36px)}.hp-hero .hero-actions{margin-top:15px}.hp-hero .hero-visual{position:relative}.hp-hero .hero-stamp{left:16px;bottom:15px}.hp-hero .hero-visual>img{position:absolute;inset:0;margin:auto}.hp-hero .purchase-banner{height:auto}.hp-hero .purchase-banner-copy{min-width:0}
+
+/* Isolated homepage preview: profile and offers share the right-hand column. */
+.hp-hero .hero-grid{grid-template-areas:"main profile" "main offers";grid-template-rows:auto 1fr;row-gap:14px;align-items:start}
+.hp-main{grid-area:main}
+.hp-profile{grid-area:profile;border:1px solid var(--hp-line);border-radius:15px;background:radial-gradient(ellipse at 100% 0,#25321b 0,#171e13 48%,#141911);padding:clamp(16px,2vw,24px);position:relative}
+.hp-hero .hp-profile .hp-intro{margin:0 0 10px}.hp-profile .hp-intro strong{font-size:clamp(21px,2.1vw,27px)}
+.hp-hero .hp-profile .hp-lede{margin:0 0 13px;max-width:54ch}.hp-profile .btn{margin:0}
+.hp-offers{grid-area:offers;min-width:0}
+@media(max-width:790px){.hp-hero .hero-grid{grid-template-areas:"profile" "main" "offers";grid-template-rows:auto auto auto;row-gap:20px}.hp-main h1{margin-bottom:12px}.hp-hero .hp-profile .hp-lede{margin-bottom:12px}}
+
+.hp-review-board{padding:clamp(16px,3vw,34px);border:1px solid var(--hp-line);border-radius:18px;background:linear-gradient(118deg,#1b2417,#121810)}
+.hp-review-heading{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.hp-review-heading h2{margin:7px 0 5px;font-size:clamp(23px,3vw,37px);line-height:1.3;color:var(--hp-fg)}
+.hp-review-heading p,.hp-review-source p{color:var(--hp-muted);line-height:1.65;margin:6px 0}
+.hp-review-pill{border:1px solid var(--hp-line);border-radius:7px;background:#242e20;padding:3px 8px;color:var(--hp-muted);font-size:11px;white-space:nowrap}
+.hp-review-heading .hp-review-pill{padding:7px 12px;font-size:13px;color:var(--hp-fg)}
+.hp-review-notice{color:var(--hp-muted);font-size:13px;border-inline-start:2px solid var(--hp-mint);padding-inline-start:10px;margin:15px 0 18px}
+.hp-review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hp-review-card{position:relative;min-width:0;padding:16px 17px 12px;background:#1a2317;border:1px solid var(--hp-line);border-radius:13px}
+.hp-review-card-top,.hp-review-meta{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.hp-review-stars{white-space:nowrap;display:inline-flex;gap:3px;color:var(--hp-mint);font-size:18px}
+.hp-review-stars i{font-style:normal;color:#53604c}.hp-review-card p{color:var(--hp-fg);margin:15px 0 8px}
+.hp-review-lines span{display:block;height:6px;border-radius:8px;background:#35412f;margin:8px 0}
+.hp-review-lines span:last-child{width:57%}
+.hp-review-meta{border-top:1px solid var(--hp-line);padding-top:9px;margin-top:20px;color:var(--hp-muted);font-size:12px}
+.hp-review-more{margin-top:15px}.hp-review-more summary{list-style:none;width:fit-content;cursor:pointer}
+.hp-review-more summary::-webkit-details-marker{display:none}.hp-review-more .hp-review-grid{margin-top:12px}
+.hp-review-more:not([open]) .hp-review-more-close,.hp-review-more[open] .hp-review-more-open{display:none}
+.hp-review-source{display:flex;align-items:center;gap:13px;margin-top:14px;flex-wrap:wrap}
+.hp-review-source p{margin:0;font-size:13px}
+@media(max-width:800px){.hp-review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.hp-review-heading{align-items:flex-start;flex-direction:column}.hp-review-grid{grid-template-columns:minmax(0,1fr)}.hp-review-more summary{width:100%}.hp-review-source{gap:8px}}
+
+.hp-review-tools{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;gap:8px}
+.hp-review-tools>span{color:var(--hp-muted);font-size:13px}
+.hp-review-track{display:flex;position:relative;contain:inline-size;gap:12px;overflow:auto;max-width:100%;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#4c5e36 #151d13;padding:3px 2px 10px;scroll-behavior:auto;touch-action:pan-x pan-y pinch-zoom}
+.hp-review-track>.hp-review-card{flex:0 0 clamp(240px,28%,360px);width:clamp(240px,28%,360px)}
+.hp-review-track>.hp-review-card[data-latest]{border-color:#657d3b}
+.hp-review-card[data-latest] .hp-review-pill{color:var(--hp-mint)}
+.hp-review-track:focus-visible,.hp-review-stores summary:focus-visible{outline:2px solid var(--hp-mint);outline-offset:3px}
+.hp-review-stores{margin-top:12px}.hp-review-stores summary{width:fit-content;list-style:none;cursor:pointer}.hp-review-stores summary::-webkit-details-marker{display:none}
+.hp-review-store-panel{margin-top:10px;border:1px solid var(--hp-line);background:#111910;border-radius:11px;padding:14px}
+.hp-review-store-panel p{color:var(--hp-muted);margin:0 0 11px}
+.hp-review-store-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.hp-review-store-list a{padding:8px 10px;border:1px solid var(--hp-line);border-radius:7px;color:var(--hp-fg);text-align:center}
+.hp-review-store-list a:hover,.hp-review-office{color:var(--hp-mint);text-decoration:underline}
+.hp-review-office{display:inline-block;margin-top:10px}
+.hp-review-board>.hp-review-source{color:var(--hp-muted);font-size:13px;margin:12px 0 0}
+@media(max-width:700px){.hp-review-store-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.hp-review-track>.hp-review-card{flex-basis: min(83%,300px);width:min(83%,300px)}.hp-review-stores summary{width:100%}}
+
+.hp-feature-label{color:var(--hp-mint);font-size:clamp(16px,2vw,21px);margin-right:8px}
+.hp-review-tools #hp-review-count{display:inline-block;color:var(--hp-muted);font-size:12px}
+.hp-latest-board{margin:24px 0 14px;border-top:1px solid var(--hp-line);padding-top:17px}
+.hp-latest-head h3{color:var(--hp-fg);margin:0 0 4px;font-size:clamp(19px,2vw,25px)}
+.hp-latest-head p{margin:0 0 12px;font-size:13px;color:var(--hp-muted);line-height:1.55}
+.hp-latest-board .hp-review-card{min-height:145px}
+
+#contact .hp-footer-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr) minmax(0,1.48fr);gap:clamp(12px,2.2vw,32px);align-items:center}
+#contact .hp-footer-grid>*{min-width:0}
+#contact .hp-footer-about{border:1px solid #627338;background:#121510;padding:clamp(14px,1.5vw,22px);border-radius:4px}
+#contact .hp-footer-about h2{margin:0 0 8px;color:var(--hp-mint);font-size:18px;line-height:1.4}
+#contact .hp-footer-about p{color:var(--hp-fg);margin:0;line-height:1.65;font-size:14px}
+#contact .hp-footer-about p+p{margin-top:8px;padding-top:8px;border-top:1px solid var(--hp-line);color:var(--hp-muted)}
+#contact .hp-footer-grid .line-contact{width:auto;max-width:none}
+#contact .hp-footer-grid .line-contact .line-qr{max-width:25%;height:auto;object-fit:contain;flex:none}
+@media(max-width:970px){#contact .hp-footer-grid{grid-template-columns:minmax(0,1fr);align-items:start;gap:16px}}
+
+.hp-compare{min-width:0;margin-top:12px;margin-bottom:35px}
+.hp-layout-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px dashed var(--hp-line);background:#151b12;padding:10px 14px;border-radius:10px;margin-bottom:14px}
+.hp-layout-hint strong{font-size:14px;color:var(--hp-fg)}.hp-layout-hint small{display:none;color:var(--hp-muted);font-size:11px;line-height:1.5}
+.hp-layout-buttons{display:flex;gap:7px;flex-wrap:wrap}.hp-layout-buttons button{padding:8px 12px;min-height:36px;border-radius:7px;font-size:13px}
+.hp-layout-buttons [aria-pressed="true"]{background:var(--hp-mint);border-color:var(--hp-mint);color:#131a0d}
+.hp-layout-body{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:16px}
+.hp-layout-body>.hp-reviews{min-width:0;width:100%;margin:0}
+.hp-layout-body>.faq-section{min-width:0;padding:20px clamp(15px,2vw,30px);background:#141914;border:1px solid var(--hp-line);border-radius:16px;scroll-margin-top:90px}
+.hp-layout-body>.faq-section>.faq-wrap{width:100%;max-width:none;margin:0}
+.hp-layout-body #hp-review-title{scroll-margin-top:95px}
+@media(min-width:1060px){
+ .hp-compare[data-layout="b"] .hp-layout-body{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)}
+ .hp-compare[data-layout="b"] .hp-review-track>.hp-review-card{width:clamp(190px,44%,285px);flex-basis:clamp(190px,44%,285px)}
+ .hp-compare[data-layout="b"] .hp-review-store-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .hp-compare[data-layout="b"] .faq-section details{overflow-wrap:anywhere}
+}
+@media(max-width:1059px){.hp-layout-hint small{display:block}}
+@media(max-width:580px){.hp-layout-controls{align-items:stretch;flex-direction:column;gap:7px}.hp-layout-buttons button{flex:1}}
+
+/* A remains the default. Footer columns share the base footer surface. */
+#contact .hp-footer-grid{align-items:start}
+#contact .hp-footer-grid .hp-footer-about,
+#contact .hp-footer-grid .line-contact{
+  background:none;border:0;box-shadow:none;border-radius:0;padding:0;
+}
+#contact .hp-footer-about p+p{border:0;padding-top:0;margin-top:9px}
+#contact .hp-footer-grid .line-contact{align-items:start}
+#contact .hp-footer-grid .line-contact h2,
+#contact .hp-footer-grid .hp-footer-about h2{margin-top:0}
+
+#garageCompareCount,#garageTabCompare,#garageQuickCount,#garageFavCount,#garageTabFav {
+ font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+#garageDialog .garage-table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+#garageDialog .garage-table th:first-child{position:sticky;left:0}
+</style>
+</head>
+<body>
+<header><div id="ren-language-root" class="ren-language-root"></div><div class="wrap nav">
+  <a class="brand" href="#" aria-label="RenMotor 首頁">
+    <img class="logo" src="./ren-logo.png" alt="阿人車庫 Logo">
+    <div>RenMotor_<small>阿人車庫<span lang="en"> · RIDE YOUR WAY</span></small></div>
+  </a>
+  <nav class="navlinks" aria-label="網站導覽">
+    <a href="#inventory"><span aria-hidden="true">🏍️</span> 車庫現有車款</a>
+    <a href="./referral.html"><span aria-hidden="true">🎁</span> 雙人有禮推薦計畫</a>
+    <a href="./installment.html"><span aria-hidden="true">💰</span> 分期購車先前須知</a>
+    <a href="#faq"><span aria-hidden="true">❓</span> 購車常見問題</a>
+    <a href="#contact"><span aria-hidden="true">📢</span> 聯絡我們</a>
+  </nav>
+  <div class="nav-actions"><button id="garageNav" type="button" class="nav-icon garage-nav" aria-label="我的收藏" aria-haspopup="dialog"><span aria-hidden="true">♡</span><small id="garageNavCount">0</small></button>
+    <button class="nav-icon nav-filter" id="openFilters" type="button" aria-label="篩選車款" aria-haspopup="dialog" aria-controls="filterDrawer" aria-expanded="false">
+      <span class="search-icon" aria-hidden="true"></span>
+    </button>
+    <a class="nav-icon" href="https://www.instagram.com/renmotor_/" target="_blank" rel="noopener noreferrer" aria-label="查看阿人車庫 Instagram 動態"><span class="ig-icon" aria-hidden="true"></span></a>
+    <a class="nav-icon" href="https://www.threads.com/@renmotor_" target="_blank" rel="noopener noreferrer" aria-label="查看阿人車庫 Threads 動態"><svg class="threads-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6.321 6.016c-.27-.18-1.166-.802-1.166-.802.756-1.081 1.753-1.502 3.132-1.502.975 0 1.803.327 2.394.948s.928 1.509 1.005 2.644q.492.207.905.484c1.109.745 1.719 1.86 1.719 3.137 0 2.716-2.226 5.075-6.256 5.075C4.594 16 1 13.987 1 7.994 1 2.034 4.482 0 8.044 0 9.69 0 13.55.243 15 5.036l-1.36.353C12.516 1.974 10.163 1.43 8.006 1.43c-3.565 0-5.582 2.171-5.582 6.79 0 4.143 2.254 6.343 5.63 6.343 2.777 0 4.847-1.443 4.847-3.556 0-1.438-1.208-2.127-1.27-2.127-.236 1.234-.868 3.31-3.644 3.31-1.618 0-3.013-1.118-3.013-2.582 0-2.09 1.984-2.847 3.55-2.847.586 0 1.294.04 1.663.114 0-.637-.54-1.728-1.9-1.728-1.25 0-1.566.405-1.967.868ZM8.716 8.19c-2.04 0-2.304.87-2.304 1.416 0 .878 1.043 1.168 1.6 1.168 1.02 0 2.067-.282 2.232-2.423a6.2 6.2 0 0 0-1.528-.161"/></svg></a>
+  </div>
+</div></header>
+<main>
+<div class="hp-preview" data-hpt="banner">首頁版型預覽 · 正式站未變更</div>
+<section class="hero hp-hero"><div class="wrap hero-grid">
+<section class="hp-profile" aria-labelledby="hp-profile-title">
+   <div class="hp-intro"><img src="./ren-logo.png" alt="" width="52" height="52"><div><strong id="hp-profile-title" data-hpt="hello">嗨，我是阿人 👋</strong><small data-hpt="job">中古二手機車業務</small></div></div>
+   <p class="hp-lede"><span data-hpt="lead">想買車、賣車，或還不知道哪台適合你，都可以找我聊。</span><br><span data-hpt="leadFollow">跟我說你平常怎麼騎，我陪你一起挑。</span></p>
+<a class="btn primary" href="https://line.me/R/ti/p/%40499lpcrb" target="_blank" rel="noopener noreferrer" data-hpt="line">找阿人聊車↗</a>
+</section>
+<div class="hp-main">
+<div class="eyebrow">PRE-OWNED MOTORCYCLE GARAGE</div><h1>找到你的<br><span>下一台。</span></h1><p>每一台車，都值得被好好介紹。用清楚的車況資訊、透明的價格與實在的服務，陪你找到適合自己的騎乘夥伴。</p>
+  <div class="hero-actions"><a class="btn ghost" href="#inventory">瀏覽現有車款 ↘</a><a class="btn ghost" href="#faq">購車常見問題</a></div>
+  <form id="hp-search" class="hp-form" role="search"><input id="hp-query" type="search" maxlength="80" aria-label="搜尋車款、品牌或車輛編號" placeholder="搜尋車款、品牌或車輛編號"><button class="btn ghost" type="submit" data-hpt="search">搜尋</button></form><div class="stats"><div class="stat"><strong>REAL</strong><span>真實車況資訊</span></div><div class="stat"><strong>CARE</strong><span>用心整理每台車</span></div><div class="stat"><strong>RIDE</strong><span>找到適合你的車</span></div></div></div>
+
+
+
+<section class="hp-offers" aria-label="限時購車活動"><div class="wrap purchase-campaign" id="purchaseCampaign" hidden>
+  <button class="purchase-banner" type="button" aria-haspopup="dialog" aria-controls="purchaseCampaignDialog">
+    <span class="purchase-ticket-icon" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 5a2 2 0 0 0-2 2v3a2 2 0 0 1 0 4v3a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3a2 2 0 0 1 0-4V7a2 2 0 0 0-2-2Z"/><path d="M14 5v14" stroke-dasharray="1 3"/>
+      </svg>
+    </span>
+    <span class="purchase-banner-copy">
+      <strong data-campaign-title></strong>
+      <span>活動至 <time data-campaign-date></time></span>
+    </span>
+    <span class="purchase-amount purchase-banner-amount"><span>NT$</span><strong data-campaign-discount></strong></span>
+    <span class="purchase-banner-action">
+      <span class="purchase-banner-action-label">查看活動</span>
+      <span class="purchase-banner-arrow" aria-hidden="true">↗</span>
+    </span>
+  </button>
+</div></section>
+</div></section>
+
+
+<div class="wrap hp-features" id="hp-featured" aria-label="精選車款">
+<section class="hp-section" data-hp-rail="new" aria-labelledby="hp-new-title">
+  <div class="hp-head"><div><h2 id="hp-new-title"><span aria-hidden="true">🔥</span> <span data-hpt="newTitle">最新上架</span></h2><small lang="en">NEW ARRIVALS</small></div>
+  <div class="hp-controls" role="group" aria-labelledby="hp-new-title">
+    <button type="button" data-hp-prev aria-label="往左看一台" aria-controls="hp-new-track" disabled>‹</button>
+    <button type="button" data-hp-next aria-label="往右看一台" aria-controls="hp-new-track" disabled>›</button>
+    <button type="button" data-hp-toggle aria-pressed="false" aria-controls="hp-new-track" disabled>暫停</button>
+  </div></div>
+  <div class="hp-track" id="hp-new-track" role="region" tabindex="0" aria-labelledby="hp-new-title"><p class="hp-empty" data-hpt="loading">正在載入公開庫存…</p></div>
+  <div class="hp-foot"><span data-hpt="newDesc">依商城標示的上架時間排序</span><a href="#inventory" data-hpt="all">看全部車款 ↘</a></div>
+</section>
+<section class="hp-section" data-hp-rail="picks" aria-labelledby="hp-picks-title">
+  <div class="hp-head"><div><h2 id="hp-picks-title"><span aria-hidden="true">✦</span> <span data-hpt="picksTitle">阿人精選</span></h2><small lang="en">RENMOTOR PICKS</small></div>
+  <div class="hp-controls" role="group" aria-labelledby="hp-picks-title">
+    <button type="button" data-hp-prev aria-label="往左看一台" aria-controls="hp-picks-track" disabled>‹</button>
+    <button type="button" data-hp-next aria-label="往右看一台" aria-controls="hp-picks-track" disabled>›</button>
+    <button type="button" data-hp-toggle aria-pressed="false" aria-controls="hp-picks-track" disabled>暫停</button>
+  </div></div>
+  <div class="hp-track" id="hp-picks-track" role="region" tabindex="0" aria-labelledby="hp-picks-title"><p class="hp-empty" data-hpt="loading">正在載入公開庫存…</p></div>
+  <div class="hp-foot"><span data-hpt="picksDesc">通勤、雙載、運動與檔車，先看幾台不同路線</span><a href="#inventory" data-hpt="all">看全部車款 ↘</a></div>
+</section><p class="hp-empty" id="hp-unavailable" hidden data-hpt="unavailable">暫時無法取得車單。請稍後重試或聯絡官方 LINE 確認庫存。</p></div>
+<section class="section" id="inventory" aria-labelledby="inventory-title"><div class="wrap">
+  <h2 class="visually-hidden" id="inventory-title">車庫現有車款</h2>
+  <div class="inventory-summary" role="group" aria-label="車輛統計與分頁" aria-live="polite">
+    <div class="inventory-stat inventory-stat--total">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="17" r="4"/><circle cx="19" cy="17" r="4"/><path d="m5 17 5-9 4 9H5m9 0 4-9m-2-3h3m-11 3H6"/></svg>
+      <strong><span id="resultCount">—</span> 台</strong>
+      <span class="inventory-stat-label">符合條件的在售車輛</span>
+    </div>
+    <button class="inventory-stat inventory-stat--category" data-inventory-category="warranty" type="button" aria-pressed="false" aria-controls="cards" disabled>
+      <span class="inventory-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-3 7-10V5l-7-3-7 3v7c0 7 7 10 7 10Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+      <span class="inventory-stat-label">保固車</span>
+      <strong><span id="warrantyCount" class="inventory-stat-count">—</span> 台</strong>
+      <span class="inventory-stat-action" aria-hidden="true">查看車款</span>
+    </button>
+    <button class="inventory-stat inventory-stat--category" data-inventory-category="as-is" type="button" aria-pressed="false" aria-controls="cards" disabled>
+      <span class="inventory-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-3 7-10V5l-7-3-7 3v7c0 7 7 10 7 10Z"/><path d="M12 8v4m0 4h.01"/></svg></span>
+      <span class="inventory-stat-label">現況車</span>
+      <strong><span id="asIsCount" class="inventory-stat-count">—</span> 台</strong>
+      <span class="inventory-stat-action" aria-hidden="true">查看車款</span>
+    </button>
+    <button class="inventory-stat inventory-stat--category" data-inventory-category="offers" id="offersToggle" type="button" aria-pressed="false" aria-controls="cards" disabled>
+      <span class="inventory-stat-icon" aria-hidden="true">🎁</span>
+      <span class="inventory-stat-label">優惠車特區</span>
+      <strong><span id="offerCount" class="inventory-stat-count">—</span> 台</strong>
+      <span class="inventory-stat-action" aria-hidden="true">查看車款</span>
+    </button>
+    <div class="inventory-stat">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7a9 9 0 0 0-15 2M20 3v4h-4M4 17a9 9 0 0 0 15-2M4 21v-4h4"/></svg>
+      <strong><time id="inventoryUpdated">—</time></strong>
+      <span class="inventory-stat-label">資料更新（台灣時間）</span>
+    </div>
+    <div class="inventory-stat inventory-stat--page">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6m-6 4h6m-6 4h4"/></svg>
+      <strong><span id="pageInfo">第 — / — 頁</span></strong>
+      <span class="inventory-stat-label">每頁最多 <span id="pageSize">50</span> 台</span>
+    </div>
+  </div>
+  <div class="sync-status" id="syncStatus" role="status">正在載入公開商城車輛資料…</div>
+  <div class="inventory-category-view" id="inventoryCategoryView" hidden>
+    <div>
+      <h3 id="inventoryCategoryTitle"></h3>
+      <p id="inventoryCategoryNote" hidden></p>
+    </div>
+    <button class="btn ghost" id="clearInventoryCategory" type="button">清除分類</button>
+  </div>
+  <div class="garage-toolbar"><div><strong>我的選車清單</strong><p>先收藏喜歡的車，再挑選最多 5 台比較。</p></div><div class="garage-toolbar-actions"><button type="button" class="btn ghost" id="garageFavorites">♡ <span>我的收藏</span> <b id="garageFavCount">0</b></button><button type="button" class="btn primary" id="garageCompare">⚖ <span>車輛比較</span> <b id="garageCompareCount">0/5</b></button></div></div>
+<div class="cards" id="cards"></div><div class="empty" id="empty" hidden>沒有符合條件的車款，試試調整搜尋條件。</div><div class="pagination" id="pagination" aria-label="車輛分頁"></div>
+  <p class="notice">※ 資料來源：貳輪嶼公開商城。車輛可能已售出、調價或下架，歡迎透過 LINE 詢問確認。本網站非即時庫存保證。</p>
+</div></section>
+<section id="hp-compare" class="wrap hp-compare" data-layout="a" aria-label="評價與常見問題排版">
+  <div class="hp-layout-controls" role="group" aria-labelledby="hp-layout-label">
+    <div class="hp-layout-hint"><strong id="hp-layout-label" data-hpt="layoutTitle">首頁下半部版型預覽</strong><small id="hp-layout-mobile" data-hpt="layoutMobile">手機固定上下排列；左右版請用較寬的視窗看。</small></div>
+    <div class="hp-layout-buttons">
+      <button class="btn ghost" type="button" data-layout-choice="a" aria-pressed="true" aria-controls="hp-layout-body" data-hpt="layoutA">A｜上下排列</button>
+      <button class="btn ghost" type="button" data-layout-choice="b" aria-pressed="false" aria-controls="hp-layout-body" data-hpt="layoutB">B｜左右並排</button>
+    </div>
+  </div>
+  <div id="hp-layout-body" class="hp-layout-body">
+<section class="hp-reviews" aria-labelledby="hp-review-title"><div class="hp-review-board">
+<div class="hp-review-heading"><div><span class="eyebrow">CUSTOMER REVIEWS / 2MOTOR</span>
+<h2 id="hp-review-title" data-hpt="reviewTitle">各間門市的真實顧客評價</h2>
+<p data-hpt="reviewIntro">上方精選輪播以最新兩則開頭，其餘優先選 4～5 星；下方最新九則不挑星。</p></div>
+<button type="button" class="btn ghost" id="hp-review-day" aria-controls="hp-review-track">模擬隔天</button></div>
+<p class="hp-review-notice" data-hpt="reviewNotice">版型預覽：星等和日期都是測試資料，不是真實評論，也沒有自動抓 Google 評論。</p>
+<div class="hp-review-tools"><div><strong class="hp-feature-label" data-hpt="reviewFeatured">精選顧客回饋</strong> <span id="hp-review-count" role="status" aria-atomic="true"></span></div><div class="hp-controls" role="group" aria-labelledby="hp-review-title">
+<button type="button" id="hp-review-prev" aria-controls="hp-review-track">‹</button><button type="button" id="hp-review-next" aria-controls="hp-review-track">›</button><button type="button" id="hp-review-toggle" aria-controls="hp-review-track" aria-pressed="false">暫停</button></div></div>
+<div class="hp-review-track" id="hp-review-track" role="region" tabindex="0" aria-labelledby="hp-review-title"></div>
+<section class="hp-latest-board" aria-labelledby="hp-latest-title"><div class="hp-latest-head"><h3 id="hp-latest-title" data-hpt="reviewLatestTitle">最新 9 則</h3><p data-hpt="reviewLatestNote">按留言時間由新到舊，不挑星。下方不隨精選輪換而改變。</p></div><div class="hp-review-grid" id="hp-review-more-cards"></div></section>
+<details class="hp-review-stores" id="hp-review-stores"><summary class="btn primary" data-hpt="reviewGo">選門市看 Google 原評</summary>
+<div class="hp-review-store-panel"><p data-hpt="reviewStoreHint">每個入口只開指定門市。若裝置顯示的是商家首頁，再點「評論」即可。</p>
+<div class="hp-review-store-list"><a href="https://www.google.com/maps/place//data=!4m4!3m3!1s0x34680274588d41d5:0xf5577b595d7fa241!9m1!1b1" target="_blank" rel="noopener noreferrer" data-hpt="store0">新北中和店 <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/place//data=!4m4!3m3!1s0x3442a9545795de5f:0x7ba1c520b4e53de4!9m1!1b1" target="_blank" rel="noopener noreferrer" data-hpt="store1">新莊三重店 <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/place//data=!4m4!3m3!1s0x34681dc7ca74185f:0xd410d4f8f402beb!9m1!1b1" target="_blank" rel="noopener noreferrer" data-hpt="store2">新北樹林店 <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/place//data=!4m4!3m3!1s0x3468235020850117:0xbde9051dc3cdfad9!9m1!1b1" target="_blank" rel="noopener noreferrer" data-hpt="store3">桃園中壢店 <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/place//data=!4m4!3m3!1s0x3468359304266fcf:0xe330ef3377ad4f88!9m1!1b1" target="_blank" rel="noopener noreferrer" data-hpt="store4">新竹店 <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/place//data=!4m4!3m3!1s0x3469170f34889a11:0x8d3709e8058f1f20!9m1!1b1" target="_blank" rel="noopener noreferrer" data-hpt="store5">台中旗艦店 <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/place//data=!4m4!3m3!1s0x3469176028748939:0x5f6074b85b65888e!9m1!1b1" target="_blank" rel="noopener noreferrer" data-hpt="store6">南台中店 <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/place//data=!4m4!3m3!1s0x346923d3a2b8cadd:0xa5570739ee4de3d8!9m1!1b1" target="_blank" rel="noopener noreferrer" data-hpt="store7">台中太平店 <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/place//data=!4m4!3m3!1s0x346e7704a72221cf:0x60e6dc7ae9c751a!9m1!1b1" target="_blank" rel="noopener noreferrer" data-hpt="store8">台南店 <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/place//data=!4m4!3m3!1s0x346e0563c5a16da5:0x460164a4ba508da7!9m1!1b1" target="_blank" rel="noopener noreferrer" data-hpt="store9">高雄店 <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/place//data=!4m4!3m3!1s0x34689fe6b8f2b733:0xb326434532e94b5f!9m1!1b1" target="_blank" rel="noopener noreferrer" data-hpt="store10">花蓮店 <span aria-hidden="true">↗</span></a></div><a class="hp-review-office" href="https://shop.2motor.tw/pages/allstoreinfo" target="_blank" rel="noopener noreferrer" data-hpt="reviewOfficial">核對貳輪嶼官方分店資訊 ↗</a></div>
+</details>
+<p class="hp-review-source" data-hpt="reviewSource">上方輪播未接正式資料；Google 原評和本站顧客回饋是不同來源。</p>
+</div></section>
+<section class="section faq-section" id="faq" aria-labelledby="faq-title"><div class="wrap faq-wrap">
+  <h2 id="faq-title">購車常見問題</h2>
+  <details class="faq-item" name="purchase-faq" open>
+    <summary>保固車和現況車有什麼差別？</summary>
+    <p>保固車為<strong>引擎保固一年或行駛10000公里</strong>(以先到為主)、消耗品為<strong>保固一個月或行駛1000公里</strong>(以先到為主)；現況車為優惠價售出，故無任何的售後保固</p>
+  </details>
+  <details class="faq-item" name="purchase-faq">
+    <summary>可以現場看車或試騎嗎？</summary>
+    <p>出發前可先提供車款或車輛編號，請門市確認庫存並預約。若要試騎，請先詢問門市的安排並備妥有效駕照。</p>
+  </details>
+  <details class="faq-item" name="purchase-faq">
+    <summary>過戶需要準備什麼？</summary>
+    <p>身分證正本、第二證件正本(健保卡或駕照擇一)、印章<br>※外籍人士需改提供A.R.C</p>
+  </details>
+  <details class="faq-item" name="purchase-faq">
+    <summary>外縣市可以買車或安排託運嗎？</summary>
+    <p>請告知取車地點或送達縣市，讓門市確認能否安排託運，以及費用、交付時間與驗收方式。</p>
+  </details>
+  <details class="faq-item" name="purchase-faq">
+    <summary>怎麼確認里程、車況和事故紀錄？</summary>
+    <p>可以先看原商品頁的照片和車況說明，並在看車時請門市說明里程、已知事故或泡水紀錄，以及可提供的檢查或維修資料。</p>
+  </details>
+  <div class="faq-contact">
+    <a class="line-action" data-line-contact href="https://line.me/R/ti/p/%40motor1688" target="_blank" rel="noopener noreferrer">聯繫貳輪嶼官方 LINE</a>
+  </div>
+</div></section>
+  </div>
+</section>
+</main>
+<footer id="contact"><div class="wrap footer-row hp-footer-grid">
+  <div>
+    <div class="footer-brand">Ren<span>Motor_</span> 阿人車庫</div>
+    <div class="footer-note">中古機車精選 · FIND YOUR RIDE</div>
+    <div class="footer-disclaimer">車況、價格與保固以實際確認及書面約定為準。</div>
+    <div class="footer-copyright">© 2026 阿人車庫製作.</div>
+  </div>
+  <section id="about-renmotor" class="hp-footer-about" aria-labelledby="hp-footer-about-title"><h2 id="hp-footer-about-title" data-hpt="about">關於阿人車庫</h2><p data-hpt="aboutA">阿人車庫由貳輪嶼中古機車在職業務獨立建立，提供選車建議、車款展示與賞車諮詢，並非貳輪嶼官方網站。</p><p data-hpt="aboutB">首頁「找阿人聊車」通往阿人車庫官方 LINE；其他車款詢問、聯繫按鈕和 QR Code 仍通往貳輪嶼官方 LINE。實際銷售、簽約及交易依公司流程辦理。</p></section>
+  <section class="line-contact" aria-labelledby="line-contact-title">
+    <div>
+      <h2 id="line-contact-title">有喜歡的車輛嗎？</h2>
+      <p>透過阿人車庫找到心儀的車款後，歡迎透過貳輪嶼官方 LINE 聯繫，進行車輛諮詢、車況確認及賞車安排。</p>
+      <a class="line-action" id="lineAddFriend" data-line-contact href="https://line.me/R/ti/p/%40motor1688" target="_blank" rel="noopener noreferrer">聯繫貳輪嶼官方 LINE</a>
+
+    </div>
+    <img class="line-qr" src="./line-qr.png?v=bb7c1af05fe2" width="120" height="120" loading="lazy" alt="掃描 QR Code 加入貳輪嶼車業官方 LINE @motor1688">
+  </section>
+</div></footer>
+<a class="line-float" data-line-contact href="https://line.me/R/ti/p/%40motor1688" target="_blank" rel="noopener noreferrer" aria-label="貳輪嶼官方 LINE 洽詢 @motor1688">
+  <span class="line-bubble" aria-hidden="true"></span> 貳輪嶼 LINE 洽詢
+</a>
+<dialog class="purchase-dialog" id="purchaseCampaignDialog" aria-labelledby="purchaseCampaignTitle" aria-describedby="purchaseCampaignSubtitle purchaseCampaignRules">
+  <div class="purchase-dialog-inner">
+    <div class="purchase-dialog-heading">
+      <span class="purchase-ticket-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 5a2 2 0 0 0-2 2v3a2 2 0 0 1 0 4v3a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3a2 2 0 0 1 0-4V7a2 2 0 0 0-2-2Z"/><path d="M14 5v14" stroke-dasharray="1 3"/>
+        </svg>
+      </span>
+      <h2 id="purchaseCampaignTitle" data-campaign-title></h2>
+      <button class="purchase-dialog-close" id="closePurchaseCampaign" type="button" aria-label="關閉活動" autofocus>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <p class="purchase-dialog-subtitle" id="purchaseCampaignSubtitle">一句通關密語，購車現折 <strong id="purchaseSubtitleDiscount"></strong></p>
+    <div class="purchase-discount-ticket">
+      <div class="purchase-amount"><span>NT$</span><strong data-campaign-discount></strong></div>
+      <div class="purchase-ticket-date">活動期限 <time data-campaign-date></time></div>
+    </div>
+    <div class="purchase-code">
+      <div>
+        <label id="purchaseCopyFieldLabel" for="purchasePassphrase">LINE 通關密語</label>
+        <input id="purchasePassphrase" type="text" readonly spellcheck="false">
+        <textarea id="purchaseLineDraft" rows="2" readonly spellcheck="false" hidden></textarea>
+      </div>
+      <button class="purchase-copy" id="copyPurchasePassphrase" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+        <span>複製密語</span>
+      </button>
+    </div>
+    <p class="purchase-copy-status visually-hidden" id="purchaseCopyStatus" role="status"></p>
+    <div class="purchase-rules">
+      <h3>活動辦法</h3>
+      <p id="purchaseCampaignRules">加入指定官方 LINE，輸入指定通關密語，購車時出示 LINE 對話紀錄即可核對優惠。</p>
+    </div>
+    <div class="purchase-dialog-actions">
+      <a class="purchase-join" id="joinPurchaseCampaign" target="_blank" rel="noopener noreferrer"><span>立即參與活動</span> <span aria-hidden="true">↗</span></a>
+      <a class="purchase-browse" href="#inventory">先逛逛車輛</a>
+    </div>
+    <p class="purchase-dialog-note">本活動由貳輪嶼提供，依活動規範辦理。</p>
+  </div>
+</dialog>
+<dialog class="filter-drawer" id="filterDrawer" aria-labelledby="filterTitle">
+  <div class="filter-heading">
+    <h2 id="filterTitle">篩選車款</h2>
+    <button class="filter-close" id="closeFilters" type="button" aria-label="關閉篩選" autofocus>×</button>
+  </div>
+  <form id="filterForm" method="dialog">
+    <div class="filter-fields">
+      <div class="field field-wide">
+        <label for="search">關鍵字搜尋</label>
+        <input id="search" type="search" autocomplete="off" placeholder="例如：新北 VIVA MIX、車輛編號">
+      </div>
+      <div class="field">
+        <label for="storeFilter">門市</label>
+        <select id="storeFilter"><option value="">全部門市</option></select>
+      </div>
+      <div class="field">
+        <label for="brandFilter">品牌</label>
+        <select id="brandFilter">
+          <option value="">全部品牌</option>
+          <option value="YAMAHA">YAMAHA 山葉</option>
+          <option value="SYM">SYM 三陽</option>
+          <option value="KYMCO">KYMCO 光陽</option>
+          <option value="HONDA">HONDA 本田</option>
+          <option value="SUZUKI">SUZUKI 台鈴／鈴木</option>
+          <option value="KAWASAKI">KAWASAKI 川崎</option>
+          <option value="GOGORO">GOGORO 睿能</option>
+          <option value="AEON">AEON 宏佳騰</option>
+          <option value="BMW">BMW 寶馬</option>
+          <option value="HARTFORD">HARTFORD 哈特佛</option>
+          <option value="PGO">PGO 摩特動力</option>
+          <option value="VESPA">VESPA 偉士牌</option>
+          <option value="LAMBRETTA">Lambretta 蘭美達</option>
+          <option value="CFMOTO">CFMOTO 春風</option>
+          <option value="APRILIA">Aprilia 艾普利亞</option>
+          <option value="KTM">KTM</option>
+          <option value="BRIXTON">BRIXTON 布里克斯頓</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="categoryFilter">排氣量與車種</label>
+        <select id="categoryFilter">
+          <option value="">全部車種</option>
+          <option value="electric">電動車款</option>
+          <option value="green-50">50cc 綠牌車款</option>
+          <option value="up-to-125">125cc 以下車款</option>
+          <option value="126-150">126–150cc 車款</option>
+          <option value="151-249">151–249cc 車款</option>
+          <option value="heavy">紅黃牌重機</option>
+          <option value="white-manual">白牌檔車</option>
+          <option value="vespa">偉士牌</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="warrantyFilter">保固篩選</label>
+        <select id="warrantyFilter">
+          <option value="">全部車輛</option>
+          <option value="warranty">保固車</option>
+          <option value="as-is">現況車</option>
+        </select>
+      </div>
+      <div class="field field-wide">
+        <label for="sortFilter">排序方式</label>
+        <select id="sortFilter">
+          <option value="newest">最新上架</option>
+          <option value="low">價格由低至高</option>
+          <option value="high">價格由高至低</option>
+        </select>
+      </div>
+    </div>
+    <div class="filter-actions">
+      <button class="btn ghost" id="resetBtn" type="button">重設全部</button>
+      <button class="btn primary" type="submit">套用篩選</button>
+    </div>
+  </form>
+</dialog>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box"><button class="modal-close" id="closeModal" aria-label="關閉">✕</button><div class="modal-content" id="modalContent"></div></div>
+  <div class="vehicle-preview-backdrop" id="vehiclePreviewBackdrop" aria-hidden="true" hidden></div>
+  <section class="vehicle-preview" id="vehiclePreview" aria-labelledby="vehiclePreviewTitle" hidden>
+    <div class="vehicle-preview-header">
+      <h3 id="vehiclePreviewTitle"></h3>
+      <button type="button" id="closeVehiclePreview" aria-label="關閉預覽">×</button>
+    </div>
+    <div class="vehicle-preview-body" id="vehiclePreviewBody" tabindex="0"></div>
+  </section>
+</div>
+<template id="warrantyPreview" data-heading="保固項目與期限">
+  <section class="warranty-section">
+    <h4>引擎系統</h4>
+    <p class="warranty-period"><strong>365 天或行駛 10,000 公里</strong>（以先到者為主）</p>
+    <p>非人為損壞之引擎核心部件（如汽缸本體、缸頭、活塞、曲軸、氣門、搖臂等）。</p>
+  </section>
+  <section class="warranty-section">
+    <h4>消耗品</h4>
+    <p class="warranty-period"><strong>30 天或行駛 1,000 公里</strong>（以先到者為主）</p>
+    <ul>
+      <li><strong>車輛騎乘耗材</strong>：機件墊片、煞車皮、輪胎、燈泡、電瓶、保險絲、火星塞、火星塞蓋、離合線器</li>
+      <li><strong>傳動系統</strong>：變速箱、離合器、皮帶、傳動前組、齒輪箱、碗公、開閉盤等</li>
+      <li><strong>電系系統</strong>：啟動馬達、整流器、主線組、ABS 感應線、輪速感應線等</li>
+      <li><strong>冷卻系統</strong>：散熱風扇、水泵、冷卻裝置等</li>
+      <li><strong>剎車系統</strong>：主缸、卡鉗、煞車皮、碟盤、油管等</li>
+    </ul>
+  </section>
+  <p class="warranty-note">對於其他未列入之項目，將依實際損耗情形及專業技術判定，酌情從優處理，惟不列為固定保固義務。</p>
+</template>
+<template id="asIsPreview" data-heading="現況車款">
+  <p class="as-is-notice"><span aria-hidden="true">❌</span>此現況車不適用保固事項權益</p>
+</template>
+<template id="contractPreview" data-heading="定型化契約預覽">
+  <article class="contract-paper">
+    <div class="contract-paper-heading">
+      <h4>注意事項說明，請詳閱：</h4>
+      <a href="./contract-notice.png?v=cb372cf6031f" target="_blank" rel="noopener">查看清晰圖片</a>
+    </div>
+    <ol class="contract-clauses">
+      <li>本合約為定型化契約，適用《消費者保護法》之規定，本公司於簽約前，已提供客戶合理期間以審閱合約全部條款。客戶已收訖本合約範本，並已充分審閱、理解所有條款內容，且無任何異議。客戶簽署本合約，即視為已行使其契約審閱權利。</li>
+      <li>交易若非買方本人親辦，代理人須保證有買賣權限，並應提供車主與代理人的證件予賣方影印存查，並請填妥以下車主與代理人詳細資料，以保障雙方權益。</li>
+      <li>買方委託賣方辦理手續之身分證件，交易完成前不得聲明作廢或辦理申請補發，違者依據刑法第二一四條究辦，得處三年以下有期徒刑。</li>
+      <li>車輛買賣前經核對確認無誤，並完成過戶交車手續後，如有發生變造或交通責任及民、刑事等糾紛之發生，均為買方責任與賣方無關。</li>
+      <li>經檢測車輛證實定義為車台骨架有嚴重變形、泡水車、AB 車，若該情形為車輛售出前即已存在，且未於雙方簽訂買賣契約前明確記載於合約內容中，經維修技師於交車日起三十日內判定屬實者，將提供無條件全額退車及退款之處理。</li>
+      <li>車輛訂購後，非因賣方違約因素，買方因任意原因欲於交車日前退貨，退貨時產生之相關手續費用須由買方承擔（如過戶手續費等）。</li>
+      <li>承上，若買方以貸款方式購車，於退貨及貸款解約時所產生之相關手續費用、貸款利息等衍生費用，須由買方承擔。</li>
+      <li>因二手機車之里程數受多種因素影響（如更換儀表、碼錶線斷等），賣方無法保證車輛里程之絕對準確性，僅盡合理檢查義務。買方已充分理解並同意，除本公司「七日安心退車政策」另有約定外，非重大瑕疵不得作為退換車輛或索賠之理由。非重大瑕疵包括但不限於以下情況：正常使用痕跡、可預期的零件耗損、日常保養維修項目、外觀瑕疵等。</li>
+      <li>賣方車輛過戶手續已辦理完成後，若買方因故需先取走交付於賣方辦理過戶使用之證件，買方需先結清車輛尾款方可取回個人證件，如付款方式為貸款則需等貸款公司完成貸款設定。</li>
+      <li>如購買車輛為 gogoro 車款，自資費轉移日起，買方需負擔當月剩餘天數比例的資費，與系統開通設定費一併由 gogoro 於次月通知買方付費，資費與系統開通費依 gogoro 官方公告為準。</li>
+      <li>承上款，為確保 gogoro 電池資費轉移流程順利完成，買方應於交車前預先註冊 gogoro 帳號，並於車輛完成過戶後，依 gogoro 規定線上辦理電池資費轉移手續。若需由賣方協助代辦資費轉移，買賣雙方需另行簽署授權書，賣方始得以買方名義操作 gogoro 帳號進行相關作業。</li>
+      <li>保固政策與終身售後服務之適用對象與詳細內容，請參閱交車手冊，或掃描本契約所附之 QR Code。</li>
+    </ol>
+  </article>
+</template>
+<dialog id="garageDialog" class="garage-dialog" aria-labelledby="garageTitle"><div class="garage-heading"><div><div class="eyebrow">YOUR GARAGE</div><h2 id="garageTitle">我的選車清單</h2></div><button id="garageClose" type="button" class="garage-close" aria-label="關閉選車清單">×</button></div><div class="garage-tabs" role="group" aria-label="選車清單分類"><button type="button" data-garage-tab="favorites" aria-pressed="true"><span>♡ 我的收藏</span><b id="garageTabFav">0</b></button><button type="button" data-garage-tab="compare" aria-pressed="false"><span>⚖ 車輛比較</span><b id="garageTabCompare">0/5</b></button></div><div class="garage-list-tools"><p class="garage-note" id="garageNotice" role="status"></p><button id="garageClearAll" class="garage-clear-all" type="button" disabled>一鍵清除收藏</button></div><div id="garageContent"></div><div class="garage-dialog-footer"><button class="btn ghost" type="button" id="garageBack">繼續找車</button><button class="btn primary" type="button" id="garageLine" hidden>透過官方 LINE 詢問選取車款</button></div><p class="garage-note">清單儲存在此瀏覽器，無須登入；庫存及價格以門市確認為準。</p></dialog><button id="garageQuickCompare" class="garage-quick" type="button" hidden aria-haspopup="dialog"><span>⚖ 車輛比較</span><b id="garageQuickCount">0/5</b></button><div id="garageToast" class="garage-toast" role="status" aria-live="polite" hidden></div>
+<div class="toast" id="toast"></div>
+<script src="./qrcode.js?v=510f3b947ecf"></script>
+<script src="./line-inquiry.js?v=ce624268be6f"></script>
+<script src="./ops-core.js?v=457"></script>
+<script src="./ops-tracking.js?v=457"></script>
+<script id="hp-compare-list">(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.RenGarageList=api})(typeof globalThis==='object'?globalThis:this,function(){'use strict';
+const LIMIT=5,MAX=200,KEY='renmotor:garage-list:v1';
+function key(b){if(!b)return '';const pid=String(b.productId||b.source_product_id||'');if(/^\d+$/.test(pid))return 'product:'+pid;const m=String(b.id||b.source_url||'').match(/^https?:\/\/shop\.2motor\.tw(?:\/[^?#]*)?(\/products\/[^/?#]+)\/?(?:[?#].*)?$/i);return m?'url:'+m[1]:''}
+function snapshot(b){return {key:key(b),name:String(b.original_name||b.model||'').slice(0,300),store:String(b.store||'').slice(0,100),stock:String(b.stock_number||'').slice(0,80),year:Number.isInteger(b.year)?b.year:null,price:Number.isFinite(b.price)?b.price:null,image:String(b.image_url||'').slice(0,2000),savedAt:Date.now()}}
+function clean(items,max){const seen=new Set();return (Array.isArray(items)?items:[]).filter(x=>x&&typeof x.key==='string'&&/^(product:\d+|url:\/products\/[^/]+)$/.test(x.key)&&x.key.length<2000&&!seen.has(x.key)&&seen.add(x.key)).slice(0,max).map(x=>({key:x.key,name:String(x.name||'').slice(0,300),store:String(x.store||'').slice(0,100),stock:String(x.stock||'').slice(0,80),year:Number.isInteger(x.year)?x.year:null,price:Number.isFinite(x.price)?x.price:null,image:String(x.image||'').slice(0,2000),savedAt:Number.isFinite(x.savedAt)?x.savedAt:0}))}
+function parse(raw){try{const s=JSON.parse(raw||'{}');return {favorites:clean(s?.favorites,MAX),compare:clean(s?.compare,LIMIT)}}catch{return {favorites:[],compare:[]}}}
+function create(storage){let state={favorites:[],compare:[]},persisted=true;function reload(){try{if(!storage)throw Error('storage');state=parse(storage.getItem(KEY));persisted=true}catch{persisted=false}return state}reload();function save(){try{if(!storage)throw Error('storage');storage.setItem(KEY,JSON.stringify(state));persisted=true}catch{persisted=false}}
+function toggle(kind,b){if(!['favorites','compare'].includes(kind))return 'invalid';const k=key(b);if(!k)return 'invalid';const i=state[kind].findIndex(x=>x.key===k);if(i>=0){state[kind].splice(i,1);save();return 'removed'}if(state[kind].length>=(kind==='compare'?LIMIT:MAX))return 'limit';state[kind].push(snapshot(b));save();return 'added'}
+function remove(kind,k){if(!['favorites','compare'].includes(kind))return;state[kind]=state[kind].filter(x=>x.key!==k);save()}
+function clear(kind){if(!['favorites','compare'].includes(kind))return 0;const n=state[kind].length;if(n){state[kind]=[];save()}return n}
+function has(kind,k){return state[kind]?.some(x=>x.key===k)||false}
+function rows(kind,inventory,ready){const live=new Map(inventory.map(b=>[key(b),b]).filter(([k])=>k));return state[kind].map(saved=>({saved,bike:live.get(saved.key)||null,status:live.has(saved.key)?'available':ready?'missing':'pending'}))}
+return {toggle,remove,clear,has,rows,reload,get state(){return state},get persisted(){return persisted}}}
+return {create,key,snapshot,parse,LIMIT,KEY};});
+</script>
+<script id="hp-compare-ui">(function(){'use strict';
+window.RenGarageUI=function(d){
+ const $=id=>document.getElementById(id),A=RenGarageList,E=d.escape;
+ let storage=null;try{storage=window.localStorage}catch{}
+ const list=A.create(storage),dialog=$('garageDialog');let tab='favorites',timer;
+ function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
+ function button(label,cls,fn){const b=el('button',cls,label);b.type='button';b.addEventListener('click',fn);return b}
+ function liveRows(kind){return list.rows(kind,d.bikes(),d.ready()&&d.bikes().length>0)}
+ function actionHtml(b,kind,cls){const k=A.key(b);if(!k)return '';const yes=list.has(kind,k),name=kind==='favorites'?(yes?'已收藏':'收藏'):(yes?'已加入比較':'加入比較');return '<button type="button" class="'+cls+'" data-garage-kind="'+kind+'" data-garage-key="'+E(k)+'" aria-label="'+name+'" aria-pressed="'+yes+'"><span aria-hidden="true">'+(kind==='favorites'?(yes?'♥':'♡'):'⚖')+'</span><span class="garage-action-text">'+name+'</span></button>'}
+ function toast(s){const n=$('garageToast');n.textContent=s;n.hidden=false;clearTimeout(timer);timer=setTimeout(()=>{n.hidden=true},3000);if(dialog.open)$('garageNotice').textContent=s}
+ function count(){const f=list.state.favorites.length,c=list.state.compare.length;for(const id of ['garageNavCount','garageFavCount','garageTabFav'])$(id).textContent=f;for(const id of ['garageCompareCount','garageTabCompare','garageQuickCount'])$(id).textContent=c+'/'+A.LIMIT;$('garageQuickCompare').hidden=c===0}
+ function syncButtons(){for(const b of document.querySelectorAll('[data-garage-kind]')){const k=b.dataset.garageKind,yes=list.has(k,b.dataset.garageKey),name=k==='favorites'?(yes?'已收藏':'收藏'):(yes?'已加入比較':'加入比較');b.setAttribute('aria-pressed',String(yes));b.setAttribute('aria-label',name);const label=b.querySelector('.garage-action-text');if(label&&label.dataset.garageLabel!==name){label.dataset.garageLabel=name;label.textContent=name}if(k==='favorites')b.firstElementChild.textContent=yes?'♥':'♡'}}
+ function sync(){count();syncButtons();if(dialog.open)render()}
+ function toggle(kind,b){const result=list.toggle(kind,b);if(result==='added')window.RenMotorOpsTracking?.vehicle(kind==='favorites'?'ren_favorite_add':'ren_compare_add',b);sync();if(result==='limit')toast(kind==='compare'?'最多比較 '+A.LIMIT+' 台，請先移除一台。':'收藏清單已達上限。');else if(result==='added')toast(kind==='compare'?'已加入比較':'已收藏');else if(result==='removed')toast(kind==='compare'?'已移除比較':'已取消收藏')}
+ function rowName(r){return r.bike?.original_name||r.bike?.model||r.saved.name||'車款待確認'}
+ function status(r){return r.status==='available'?'庫存清單中':r.status==='missing'?'目前未在庫存（可能已下架）':'庫存待確認'}
+ function picture(r){const wrap=el('div','garage-picture'),url=d.image(r.bike?.image_url||r.saved.image);if(url){const img=el('img');img.src=url;img.alt=rowName(r);img.loading='lazy';img.addEventListener('error',()=>img.replaceWith(el('div','garage-no-image','暫無照片')));wrap.append(img)}else wrap.append(el('div','garage-no-image','暫無照片'));return wrap}
+ function remove(kind,r){const b=button('×','garage-remove',()=>{list.remove(kind,r.saved.key);sync()});b.setAttribute('aria-label','移除車款');return b}
+ function view(r){return button('查看車輛 ↗','garage-view',()=>{dialog.close();d.detail(r.bike.id)})}
+ function card(r){const a=el('article','garage-saved'),pic=picture(r),body=el('div','garage-saved-body');pic.append(remove('favorites',r));body.append(el('small','garage-status '+r.status,status(r)),el('h3','',rowName(r)),el('p','garage-note',(r.bike?.store||r.saved.store||'門市待確認')+' · #'+(r.bike?.stock_number||r.saved.stock||'—')),el('strong','garage-price',r.bike?d.money(r.bike.price):'價格待確認'));if(r.bike){body.append(view(r));const actions=el('div','garage-card-actions');actions.innerHTML=actionHtml(r.bike,'compare','garage-action');body.append(actions)}a.append(pic,body);return a}
+ function warranty(b){return b?.warrantyStatus==='warranty'?'保固車':b?.warrantyStatus==='as-is'?'現況車':'待確認'}
+ function compare(rows){const outer=el('div','garage-table-scroll');outer.tabIndex=0;outer.setAttribute('aria-label','車輛比較表');const table=el('table','garage-table'),head=el('thead'),hr=el('tr'),label=el('th','','比較項目');label.scope='col';hr.append(label);
+ for(const r of rows){const th=el('th');th.scope='col';const pic=picture(r);pic.append(remove('compare',r));th.append(pic,el('strong','garage-table-name',rowName(r)),el('small','garage-status '+r.status,status(r)));if(r.bike)th.append(view(r));hr.append(th)}
+ head.append(hr);table.append(head);
+ const fields=[['售價',r=>r.bike?d.money(r.bike.price):'—'],['年份',r=>r.bike?.year??r.saved.year??'未提供'],['里程',r=>r.bike?.mileage||'未提供'],['保固類型',r=>warranty(r.bike)],['所在門市',r=>r.bike?.store||r.saved.store||'待確認'],['車輛編號',r=>r.bike?.stock_number||r.saved.stock||'未提供']];
+ const body=el('tbody');for(const [title,get] of fields){const tr=el('tr'),th=el('th','',title);th.scope='row';tr.append(th);for(const r of rows)tr.append(el('td','',get(r)));body.append(tr)}table.append(body);outer.append(table);return outer}
+ function render(){const rows=liveRows(tab),root=$('garageContent');for(const b of dialog.querySelectorAll('[data-garage-tab]'))b.setAttribute('aria-pressed',String(b.dataset.garageTab===tab));$('garageNotice').textContent=!list.persisted?'此瀏覽器無法儲存清單，關閉頁面後可能遺失。':tab==='compare'?'最多比較 '+A.LIMIT+' 台車；未在最新庫存的車款不會列入 LINE 詢問。':'收藏可保留車款，未在最新庫存的車會保留紀錄。';const clear=$('garageClearAll');clear.textContent=tab==='favorites'?'一鍵清除收藏':'一鍵清除比較';clear.disabled=!rows.length;root.replaceChildren();
+ if(!rows.length){const empty=el('div','garage-empty');empty.append(el('strong','',tab==='favorites'?'還沒有收藏車款':'還沒有比較車款'),el('p','','回到車庫，點選車卡上的收藏或加入比較。'));root.append(empty)}else if(tab==='compare'){root.append(compare(rows),el('p','garage-note','手機可左右滑動比較。未提供的規格請向門市確認。'))}else{const grid=el('div','garage-saved-grid');for(const r of rows)grid.append(card(r));root.append(grid)}
+ $('garageLine').hidden=tab!=='compare'||!rows.some(r=>r.status==='available');syncButtons()}
+ function open(kind){tab=kind;count();render();if(!dialog.open)dialog.showModal()}
+ function inquiry(rows){const message=['您好，我是從阿人車庫看到以下車款，想比較並詢問車況及庫存。',...rows.map((r,i)=>{const b=r.bike,url=d.url(b);return ['第 '+(i+1)+' 台','車款：'+(b.original_name||b.model),'門市：'+b.store,'車輛編號：#'+(b.stock_number||'未提供'),'售價：'+d.money(b.price),...(url?['車輛連結：'+url]:[])].join('\n')}),'來源：阿人車庫-業務阿人介紹'].join('\n\n');return window.RenMotorOpsTracking?.appendSource(message)??message}
+ function capture(e){const b=e.target.closest('[data-garage-kind]');if(!b)return;e.preventDefault();e.stopPropagation();const bike=d.bikes().find(v=>A.key(v)===b.dataset.garageKey);if(bike)toggle(b.dataset.garageKind,bike)}
+ for(const id of ['cards','modalContent','garageContent'])$(id).addEventListener('click',capture,true);
+ $('garageNav').onclick=$('garageFavorites').onclick=()=>open('favorites');$('garageCompare').onclick=$('garageQuickCompare').onclick=()=>open('compare');$('garageClose').onclick=$('garageBack').onclick=()=>dialog.close();
+ for(const b of dialog.querySelectorAll('[data-garage-tab]'))b.onclick=()=>{tab=b.dataset.garageTab;render()};
+ dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
+ $('garageClearAll').onclick=()=>{const kind=tab;if(!list.state[kind].length)return;list.clear(kind);sync();toast(kind==='favorites'?'已清除全部收藏':'已清除全部比較')};
+ $('garageLine').onclick=()=>{const rows=liveRows('compare').filter(r=>r.status==='available');if(!rows.length)return;const message=inquiry(rows);dialog.close();d.line(message,$('garageCompare'))};
+ window.addEventListener('storage',e=>{if(e.key===A.KEY||e.key===null){list.reload();sync()}});
+ count();
+ return {sync,actionHtml};
+};
+})();</script>
+<script id="hp-brand-app">const analyticsId = 'G-HZRLCDXY6P';
+const analyticsEnabled = window.location.origin === 'https://renmotor-tw.github.io';
+if (analyticsEnabled) {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function gtag() { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', analyticsId, {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = `https://www.googletagmanager.com/gtag/js?id=${analyticsId}`;
+  document.head.appendChild(tag);
+}
+
+function trackVehicleEvent(event, bike) {
+  if (!analyticsEnabled) return;
+  window.gtag('event', event, {
+    send_to: analyticsId,
+    vehicle_stock_number: bike.stock_number,
+    vehicle_model: bike.model.slice(0, 100),
+    vehicle_store: bike.store
+  });
+}
+
+const PAGE_SIZE = 50;
+const VEHICLE_HASH_PREFIX = '#vehicle/';
+let bikes = [];
+let currentPage = 1;
+let inventoryReady = false;
+let offersOnly = false;
+const $ = id => document.getElementById(id);
+const LINE_URL = $('lineAddFriend').href;
+const LINE_ID = new URL(LINE_URL).pathname.split('/').at(-1);
+const LINE_INQUIRY = '您好，我是從阿人車庫看到這台車，想詢問車輛資訊。';
+const LINE_CONTACT_MESSAGE = RenMotorOpsTracking.appendSource([
+  '您好，我是從外部網站-阿人車庫搜尋看見您們的線上車庫！',
+  '在麻煩您們介紹及建議我車輛的部分😊'
+].join('\n'));
+
+function createVehicleInquiryMessage(b, vehicleUrl) {
+  const store = String(b.store || '門市待確認').trim() || '門市待確認';
+  const prefix = `【${store}】`;
+  const originalName = String(b.original_name || b.model || '車款待確認').trim();
+  let name = originalName.startsWith(prefix) ? originalName.slice(prefix.length).trim() : originalName;
+  const stockNumber = String(b.stock_number || '').trim().replace(/^[#＃]\s*/, '');
+  const hasStockNumber = [...name.matchAll(/[#＃]\s*([A-Za-z0-9_-]+)/g)]
+    .some(match => match[1] === stockNumber);
+  if (stockNumber && !hasStockNumber) name += ` #${stockNumber}`;
+
+  return RenMotorOpsTracking.appendSource([
+    LINE_INQUIRY,
+    ...(vehicleUrl ? [vehicleUrl] : []),
+    '',
+    `車款：${name}`,
+    `門市：${store}`,
+    '來源：阿人車庫-業務阿人介紹'
+  ].join('\n'));
+}
+
+function createLineChatUrl(message) {
+  const encodedMessage = encodeURIComponent(message).replace(/[!'()*]/g, char =>
+    '%' + char.charCodeAt(0).toString(16).toUpperCase()
+  );
+  return `https://line.me/R/oaMessage/${LINE_ID}/?${encodedMessage}`;
+}
+
+const money = n => Number.isFinite(Number(n)) && n !== null ? "NT$ " + Number(n).toLocaleString("zh-TW") : "價格請洽詢";
+const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function marketplaceUrl(value, origin) {
+  try {
+    const url = new URL(value);
+    if (url.protocol === 'http:') url.protocol = 'https:';
+    return url.origin === origin && !url.username && !url.password ? url.href : '';
+  } catch {
+    return '';
+  }
+}
+const imageUrl = value => marketplaceUrl(value, 'https://cdn.store-assets.com');
+function vehicleProductUrl(value) {
+  const source = marketplaceUrl(value, 'https://shop.2motor.tw');
+  if (!source) return '';
+  const url = new URL(source);
+  const product = url.pathname.match(/\/products\/[^/]+\/?$/);
+  return product ? new URL(product[0], url.origin).href : '';
+}
+function decodeVehicleSlug(value) {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return '';
+  }
+}
+function vehicleHash(bike) {
+  return bike.slug ? VEHICLE_HASH_PREFIX + encodeURIComponent(bike.slug) : '';
+}
+// Warranty verified against the original listings. Explicit as-is notices still take priority.
+const confirmedWarrantyProducts = new Set([
+  'https://shop.2motor.tw/products/-%E9%AB%98%E9%9B%84%E5%BA%97-2023-%E4%B8%89%E9%99%BDsym-%E6%9B%BC%E5%B7%B4mmbcu-158-%E7%A2%9F%E7%85%9E-abs-tcs-2356',
+  'https://shop.2motor.tw/products/-%E9%AB%98%E9%9B%84%E5%BA%97-2024-%E5%B1%B1%E8%91%89yamaha-mt-15-%E7%A2%9F%E7%85%9E-abs-6008',
+  'https://shop.2motor.tw/products/-%E9%AB%98%E9%9B%84%E5%BA%97-2023-%E4%B8%89%E9%99%BDsym-%E9%87%8E%E7%8B%BC125-%E7%A2%9F%E7%85%9E-2176',
+  'https://shop.2motor.tw/products/-%E9%AB%98%E9%9B%84%E5%BA%97-2023-%E4%B8%89%E9%99%BDsym-fiddle-125-%E7%A2%9F%E7%85%9E-1355',
+  'https://shop.2motor.tw/products/-%E9%AB%98%E9%9B%84%E5%BA%97-2025-%E5%85%89%E9%99%BDkymco-%E5%A4%A7%E5%9C%B0%E5%90%8D%E6%B5%81125-%E9%BC%93%E7%85%9E-7319',
+  'https://shop.2motor.tw/products/-%E9%AB%98%E9%9B%84%E5%BA%97-2025-%E4%B8%89%E9%99%BDstm-jet-sl-158-%E7%A2%9F%E7%85%9E-abs-tcs-5388',
+  'https://shop.2motor.tw/products/-%E9%AB%98%E9%9B%84%E5%BA%97-2023-%E5%B1%B1%E8%91%89yamaha-mt-15-%E7%A2%9F%E7%85%9E-abs-8019',
+  'https://shop.2motor.tw/products/-%E9%AB%98%E9%9B%84%E5%BA%97-2025-%E9%88%B4%E6%9C%A8suzuki-new-nex-125-%E7%A2%9F%E7%85%9E-3666',
+  'https://shop.2motor.tw/products/2025-%E4%B8%89%E9%99%BDsym-mmbcu-158-%E5%B0%8F%E6%94%B9%E6%AC%BE-%E9%9D%9E%E9%9B%BB%E9%A9%85%E7%89%88%E6%9C%AC-9903',
+]);
+const brandLabels = new Map([...$('brandFilter').options].map(option => [option.value, option.text]));
+const filterIds = ['search', 'storeFilter', 'brandFilter', 'categoryFilter', 'warrantyFilter', 'sortFilter'];
+const filterForm = $('filterForm');
+const filterDrawer = $('filterDrawer');
+const filterToggle = $('openFilters');
+const inventoryCategoryButtons = new Map(
+  [...document.querySelectorAll('button[data-inventory-category]')]
+    .map(button => [button.dataset.inventoryCategory, button])
+);
+const inventoryCategoryView = $('inventoryCategoryView');
+const inventoryCategoryCopy = {
+  warranty: { title: '保固車款', note: '含引擎與消耗品保固，期限依購車條款。' },
+  'as-is': { title: '現況車款', note: '依現況售出，無售後保固。' },
+  offers: { title: '優惠車款' }
+};
+const warrantyIcon = inventoryCategoryButtons.get('warranty').querySelector('svg').outerHTML;
+const asIsIcon = inventoryCategoryButtons.get('as-is').querySelector('svg').outerHTML;
+const readFilters = () => Object.fromEntries(filterIds.map(id => [id, $(id).value.trim()]));
+const defaultFilters = readFilters();
+let activeFilters = { ...defaultFilters };
+function vehicleCategories(bike, brand, model) {
+  if (Array.isArray(bike.categories) && bike.categories.length) return bike.categories;
+  const groups = [];
+  const cc = bike.cc;
+  if (brand === 'GOGORO' || /\b(?:EC-?0[25]|EMOVING|IONEX|UR1|AI-?[134])\b|電動車/i.test(model)) {
+    groups.push('electric');
+  } else if (Number.isFinite(cc) && cc > 0) {
+    groups.push(cc <= 50 ? 'green-50' : cc <= 125 ? 'up-to-125' : cc <= 150 ? '126-150' : cc < 250 ? '151-249' : 'heavy');
+  }
+  if (brand === 'VESPA') groups.push('vespa');
+  return groups;
+}
+function setOptions(id, values, defaultLabel) {
+  const el = $(id), old = el.value;
+  el.replaceChildren(new Option(defaultLabel, ''));
+  values.filter(Boolean).sort((a,b)=>a.localeCompare(b,'zh-Hant')).forEach(v => el.add(new Option(v,v)));
+  if ([...el.options].some(o=>o.value===old)) el.value=old;
+}
+function updateFilters() {
+  const stores = [...new Set(bikes.map(b => b.store))];
+  setOptions('storeFilter', stores, '全部門市');
+  updateStoreKeywords(stores);
+}
+function normalizeSearchText(text) {
+  return text.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
+}
+const storeCities = ['新北', '台南', '新竹', '桃園', '花蓮', '台中', '高雄'];
+let storeKeywords = new Map();
+
+function normalizeStoreText(text) {
+  return normalizeSearchText(text).replace(/臺/g, '台');
+}
+
+function updateStoreKeywords(stores) {
+  const keywords = new Map();
+  for (const store of stores) {
+    const name = normalizeStoreText(store);
+    const city = storeCities.find(city => name.includes(city));
+    const shortName = name.replace(/店$/, '');
+    const branch = city && shortName.startsWith(city) ? shortName.slice(city.length) : '';
+    for (const keyword of [name, shortName, city, branch, branch && branch + '店']) {
+      if (!keyword || keyword === '門市待確認') continue;
+      if (!keywords.has(keyword)) keywords.set(keyword, new Set());
+      keywords.get(keyword).add(store);
+    }
+  }
+  storeKeywords = new Map([...keywords].sort(([a], [b]) => b.length - a.length));
+}
+
+function createVehicleSearch(query) {
+  const search = normalizeSearchText(query);
+  const storeSearch = normalizeStoreText(query);
+  for (const [keyword, stores] of storeKeywords) {
+    if (!storeSearch.startsWith(keyword)) continue;
+    const modelSearch = createModelSearch(search.slice(keyword.length).trim());
+    return bike => stores.has(bike.store) && modelSearch(bike);
+  }
+  return createModelSearch(normalizeSearchText(query));
+}
+
+function createModelSearch(search) {
+  const modelAndStock = search.match(/^([^#]+?)\s*#\s*([a-z0-9_-]+)$/);
+  if (modelAndStock) {
+    const matchesModel = createModelSearch(modelAndStock[1]);
+    const stockNumber = modelAndStock[2];
+    return bike => bike.stock_number.toLowerCase() === stockNumber && matchesModel(bike);
+  }
+
+  const modelCode = search.replace(/[\s\p{Pd}\u2212]/gu, '');
+  if (!/^[a-z]+\d[a-z0-9]*$/.test(modelCode)) {
+    return bike => bike.searchText.includes(search);
+  }
+
+  const separator = '[\\s\\p{Pd}\\u2212]*';
+  let modelPattern = modelCode.match(/[a-z]|\d+/g).join(separator);
+  if (/^r15(?:v4m?|mv4)$/.test(modelCode)) {
+    // The inventory uses both R15M V4 and R15 V4M for the M trim.
+    const version = `v${separator}4(?!\\d)`;
+    const trims = [`m${separator}${version}`, `${version}${separator}m`];
+    if (modelCode === 'r15v4') trims.push(version);
+    modelPattern = `r${separator}15${separator}(?:${trims.join('|')})`;
+  }
+
+  // A model code starts at a word boundary, and its number cannot be a prefix of another number.
+  const pattern = new RegExp(`(?:^|[^a-z0-9])${modelPattern}(?!\\d)`, 'u');
+  return bike => pattern.test(bike.modelSearchText);
+}
+function filtered() {
+  const matchesSearch = createVehicleSearch(activeFilters.search);
+  const {storeFilter: store, brandFilter: brand, categoryFilter: category, sortFilter: sort} = activeFilters;
+  const result = bikes.filter(b =>
+    matchesSearch(b) &&
+    (!store || b.store === store) &&
+    (!brand || b.brand === brand) &&
+    (!category || b.categories.includes(category))
+  );
+  if(sort==='low')result.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));
+  if(sort==='high')result.sort((a,b)=>(b.price??-1)-(a.price??-1));
+  return result;
+}
+function selectedInventoryCategory() {
+  return offersOnly ? 'offers' : activeFilters.warrantyFilter;
+}
+function render(reset=false) {
+  if(reset) currentPage=1;
+  const matches = filtered();
+  const warranty = activeFilters.warrantyFilter;
+  const categoryResults = {
+    warranty: matches.filter(bike => bike.warrantyStatus === 'warranty'),
+    'as-is': matches.filter(bike => bike.warrantyStatus === 'as-is'),
+    offers: matches.filter(bike => bike.isOffer && (!offersOnly || !warranty || bike.warrantyStatus === warranty))
+  };
+  const selected = selectedInventoryCategory();
+  const result = categoryResults[selected] ?? matches;
+  const totalPages = Math.max(1, Math.ceil(result.length / PAGE_SIZE));
+  currentPage=Math.min(currentPage,totalPages);
+  const pageBikes=result.slice((currentPage-1)*PAGE_SIZE,currentPage*PAGE_SIZE);
+  for (const [category, button] of inventoryCategoryButtons) {
+    const pressed = category === selected;
+    button.setAttribute('aria-pressed', String(pressed));
+    button.querySelector('.inventory-stat-count').textContent = categoryResults[category].length;
+    button.querySelector('.inventory-stat-action').textContent = pressed ? '已選取' : '查看車款';
+  }
+  const categoryCopy = inventoryCategoryCopy[selected];
+  inventoryCategoryView.hidden = !categoryCopy;
+  inventoryCategoryView.dataset.inventoryCategory = selected;
+  $('inventoryCategoryTitle').textContent = categoryCopy?.title ?? '';
+  const note = $('inventoryCategoryNote');
+  note.textContent = categoryCopy?.note ?? '';
+  note.hidden = !categoryCopy?.note;
+  $('resultCount').textContent = result.length;
+  $('pageInfo').textContent = `第 ${result.length ? currentPage : 0} / ${result.length ? totalPages : 0} 頁`;
+  $('empty').hidden = result.length > 0;
+  $('empty').textContent = categoryCopy
+    ? `目前沒有符合條件的${categoryCopy.title}。`
+    : '沒有符合條件的車款，試試調整搜尋條件。';
+  $('cards').innerHTML=pageBikes.map(b=>{
+    const image=imageUrl(b.image_url);
+    const img=image?`<img src="${escapeHTML(image)}" alt="${escapeHTML(b.model)} 車輛照片" loading="lazy">`:'<div class="no-image">暫無照片</div>';
+    return `<article class="bike-card" data-id="${escapeHTML(b.id)}">
+    <div class="bike-img">${img}${vehicleBadge(b)}</div>
+    <div class="card-body"><div class="store-name">${escapeHTML(b.store||'門市待確認')}</div><div class="card-title">${escapeHTML(b.original_name||b.model)}</div>
+    <div class="specs"><span>${b.year??'年份未提供'} 年</span><span>編號 ${escapeHTML(b.stock_number||'未提供')}</span></div>
+    <div class="price-row"><div class="price">${money(b.price)}</div><button type="button" class="details-link">查看車輛 ↗</button></div><div class="garage-card-actions">${garageUI.actionHtml(b,'favorites','garage-action')}${garageUI.actionHtml(b,'compare','garage-action')}</div></div></article>`;
+  }).join('');
+  $('cards').querySelectorAll('.bike-card').forEach(el=>el.addEventListener('click',()=>openDetail(el.dataset.id)));
+  garageUI.sync();
+  renderPages(totalPages,result.length);
+}
+function renderPages(total,count) {
+  const holder=$('pagination');holder.replaceChildren();if(count<=PAGE_SIZE)return;
+  function btn(label,page,disabled=false,active=false) {
+    const el=document.createElement('button');el.textContent=label;el.disabled=disabled;el.className=active?'active':'';
+    el.addEventListener('click',()=>{currentPage=page;render();$('inventory').scrollIntoView();});holder.appendChild(el);
+  }
+  btn('上一頁',currentPage-1,currentPage===1);
+  const candidates=new Set([1,total,currentPage-2,currentPage-1,currentPage,currentPage+1,currentPage+2]);
+  let prev=0;
+  [...candidates].filter(n=>n>=1&&n<=total).sort((a,b)=>a-b).forEach(n=>{if(n-prev>1){const s=document.createElement('span');s.textContent='…';holder.appendChild(s)}btn(String(n),n,false,n===currentPage);prev=n});
+  btn('下一頁',currentPage+1,currentPage===total);
+}
+function vehiclePreviewButton(className, preview, label) {
+  return `<button type="button" class="vehicle-preview-trigger ${className}" data-vehicle-preview="${preview}" aria-expanded="false" aria-controls="vehiclePreview">${label}</button>`;
+}
+function vehicleBadge(bike, interactive = false) {
+  if (!bike.warrantyStatus) return '';
+  const asIs = bike.warrantyStatus === 'as-is';
+  const className = asIs ? 'vehicle-badge as-is' : 'vehicle-badge';
+  const label = `${asIs ? asIsIcon : warrantyIcon} ${asIs ? '現況車款' : '保固車款'}`;
+  if (interactive) return vehiclePreviewButton(className, asIs ? 'asIsPreview' : 'warrantyPreview', label);
+  return `<span class="${className}">${label}</span>`;
+}
+
+const modal = $('modal');
+const modalBox = modal.querySelector('.modal-box');
+const vehiclePreview = $('vehiclePreview');
+const previewBackdrop = $('vehiclePreviewBackdrop');
+const previewBody = $('vehiclePreviewBody');
+const previewClose = $('closeVehiclePreview');
+let modalOpener;
+let activeVehicle;
+let activePreview = null;
+let previewCloseTimer;
+
+function closeVehiclePreview(restoreFocus = false) {
+  window.clearTimeout(previewCloseTimer);
+  if (!activePreview) return false;
+  const { trigger } = activePreview;
+  activePreview = null;
+  trigger.setAttribute('aria-expanded', 'false');
+  vehiclePreview.hidden = true;
+  previewBackdrop.hidden = true;
+  if (restoreFocus) trigger.focus({ preventScroll: true });
+  return true;
+}
+function positionVehiclePreview() {
+  if (!activePreview || activePreview.centered) return;
+  const { left, top, bottom } = activePreview.trigger.getBoundingClientRect();
+  const box = modalBox.getBoundingClientRect();
+  if (bottom <= box.top || top >= box.bottom) {
+    closeVehiclePreview();
+    return;
+  }
+  const edge = 12;
+  const { clientWidth, clientHeight } = document.documentElement;
+  const below = clientHeight - bottom - edge;
+  const above = top - edge;
+  vehiclePreview.style.removeProperty('--preview-room');
+  const showBelow = below >= vehiclePreview.offsetHeight || below >= above;
+  vehiclePreview.style.setProperty('--preview-left', `${Math.max(edge, Math.min(left, clientWidth - vehiclePreview.offsetWidth - edge))}px`);
+  vehiclePreview.style.setProperty('--preview-top', showBelow ? `${bottom}px` : 'auto');
+  vehiclePreview.style.setProperty('--preview-bottom', showBelow ? 'auto' : `${clientHeight - top}px`);
+  vehiclePreview.style.setProperty('--preview-room', `${showBelow ? below : above}px`);
+}
+function showVehiclePreview(trigger, pinned = false, centered = false) {
+  window.clearTimeout(previewCloseTimer);
+  if (!pinned && activePreview?.pinned) return;
+  const sameTrigger = activePreview?.trigger === trigger;
+  if (sameTrigger) {
+    if (!pinned) return;
+    if (activePreview.pinned) {
+      closeVehiclePreview(true);
+      return;
+    }
+  } else {
+    closeVehiclePreview();
+    const template = $(trigger.dataset.vehiclePreview);
+    $('vehiclePreviewTitle').textContent = template.dataset.heading;
+    previewBody.replaceChildren(template.content.cloneNode(true));
+    vehiclePreview.dataset.kind = template.id;
+  }
+  activePreview = { trigger, pinned, centered };
+  trigger.setAttribute('aria-expanded', 'true');
+  vehiclePreview.classList.toggle('is-anchored', !centered);
+  previewBackdrop.hidden = !centered;
+  vehiclePreview.hidden = false;
+  if (centered) vehiclePreview.style.removeProperty('--preview-room');
+  if (!sameTrigger) previewBody.scrollTop = 0;
+  positionVehiclePreview();
+  if (pinned) previewClose.focus({ preventScroll: true });
+}
+function scheduleVehiclePreviewClose(event) {
+  if (event.pointerType !== 'mouse' || !activePreview || activePreview.pinned) return;
+  window.clearTimeout(previewCloseTimer);
+  previewCloseTimer = window.setTimeout(() => {
+    if (!activePreview?.trigger.matches(':hover') && !vehiclePreview.matches(':hover') &&
+        !vehiclePreview.contains(document.activeElement)) closeVehiclePreview();
+  }, 180);
+}
+function setupVehiclePreviewTriggers() {
+  for (const trigger of $('modalContent').querySelectorAll('[data-vehicle-preview]')) {
+    trigger.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') showVehiclePreview(trigger);
+    });
+    trigger.addEventListener('pointerleave', scheduleVehiclePreviewClose);
+    trigger.addEventListener('click', event => {
+      const centered = event.pointerType === 'touch' || event.pointerType === 'pen' ||
+        (event.pointerType !== 'mouse' && window.matchMedia('(pointer: coarse)').matches);
+      showVehiclePreview(trigger, true, centered);
+    });
+  }
+}
+
+previewClose.addEventListener('click', () => closeVehiclePreview(true));
+previewBackdrop.addEventListener('click', () => closeVehiclePreview(true));
+vehiclePreview.addEventListener('pointerenter', () => window.clearTimeout(previewCloseTimer));
+vehiclePreview.addEventListener('pointerleave', scheduleVehiclePreviewClose);
+modalBox.addEventListener('scroll', positionVehiclePreview);
+window.addEventListener('resize', positionVehiclePreview);
+
+function setupGallery(photos, model) {
+  if (photos.length < 2) return;
+  const gallery = $('modalContent').querySelector('.vehicle-gallery');
+  const stage = gallery.querySelector('.gallery-stage');
+  const thumbs = [...gallery.querySelectorAll('[data-photo]')];
+  let index = 0;
+  function show(next) {
+    index = (next + photos.length) % photos.length;
+    const photo = document.createElement('img');
+    photo.src = photos[index];
+    photo.alt = `${model} 第 ${index + 1} 張照片`;
+    stage.querySelector('.gallery-image').replaceChildren(photo);
+    gallery.querySelector('.gallery-count').textContent = `${index + 1} / ${photos.length}`;
+    thumbs.forEach((thumb, i) => thumb.setAttribute('aria-pressed', i === index));
+    const thumb = thumbs[index];
+    const strip = thumb.parentElement;
+    if (thumb.offsetLeft < strip.scrollLeft) strip.scrollLeft = thumb.offsetLeft;
+    if (thumb.offsetLeft + thumb.offsetWidth > strip.scrollLeft + strip.clientWidth) {
+      strip.scrollLeft = thumb.offsetLeft + thumb.offsetWidth - strip.clientWidth;
+    }
+  }
+  thumbs.forEach((thumb, i) => thumb.addEventListener('click', () => show(i)));
+  gallery.querySelector('.gallery-prev').addEventListener('click', () => show(index - 1));
+  gallery.querySelector('.gallery-next').addEventListener('click', () => show(index + 1));
+  gallery.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    show(index + (event.key === 'ArrowLeft' ? -1 : 1));
+  });
+}
+const contactLineUrl = createLineChatUrl(LINE_CONTACT_MESSAGE);
+for (const link of document.querySelectorAll('[data-line-contact]')) {
+  lineInquiry.bind(link, { url: contactLineUrl, message: LINE_CONTACT_MESSAGE });
+}
+
+function openDetail(id) {
+  const bike = bikes.find(vehicle => vehicle.id === id);
+  if (!bike || activeVehicle === bike) return;
+  const hash = vehicleHash(bike);
+  if (hash) {
+    if (window.location.hash.startsWith(VEHICLE_HASH_PREFIX)) {
+      history.replaceState(history.state, '', hash);
+    } else {
+      history.pushState({ renmotorVehicle: true }, '', hash);
+    }
+  }
+  showVehicleDetail(bike);
+}
+
+const vehicleDateFormat = new Intl.DateTimeFormat('zh-TW', {
+  timeZone: 'Asia/Taipei', dateStyle: 'medium', timeStyle: 'short', hourCycle: 'h23'
+});
+
+function vehicleDateCell(label, timestamp) {
+  if (!Number.isFinite(timestamp)) return '';
+  const date = new Date(timestamp);
+  return `<div class="detail-cell"><small>${label}</small><strong><time datetime="${date.toISOString()}">${vehicleDateFormat.format(date)}</time></strong></div>`;
+}
+
+function showVehicleDetail(b, opener = document.activeElement) {
+  closeVehiclePreview();
+  lineInquiry.close();
+  if (!activeVehicle) modalOpener = opener;
+  activeVehicle = b;
+  const vehicleName = b.original_name || b.model;
+  const hash = vehicleHash(b);
+  const vehicleUrl = hash ? new URL(hash, window.location.origin).href : '';
+  const lineMessage = createVehicleInquiryMessage(b, vehicleUrl);
+  const lineChatUrl = createLineChatUrl(lineMessage);
+  const photos = [...new Set(b.image_urls.map(imageUrl).filter(Boolean))];
+  const cover = imageUrl(b.image_url);
+  if (!photos.length && cover) photos.push(cover);
+  const controls = photos.length > 1 ? `
+    <button type="button" class="gallery-prev" aria-label="上一張照片">‹</button>
+    <button type="button" class="gallery-next" aria-label="下一張照片">›</button>
+    <span class="gallery-count" aria-live="polite">1 / ${photos.length}</span>` : '';
+  const thumbnails = photos.length > 1 ? `<div class="gallery-thumbs">${photos.map((url, i) =>
+    `<button type="button" data-photo="${i}" aria-label="查看第 ${i + 1} 張照片" aria-pressed="${i === 0}"><img src="${escapeHTML(url)}" alt="" loading="lazy"></button>`).join('')}</div>` : '';
+  $('modalContent').innerHTML=`<section class="vehicle-gallery" aria-label="車輛照片">
+    <div class="gallery-stage"><div class="gallery-image">${photos.length ? `<img src="${escapeHTML(photos[0])}" alt="${escapeHTML(b.model)} 第 1 張照片">` : '<div class="no-image">暫無照片</div>'}</div>${controls}</div>
+    ${thumbnails}
+  </section>
+  <div class="modal-info"><div class="eyebrow">${escapeHTML(b.store||'門市待確認')}</div><h2 id="modalTitle">${escapeHTML(vehicleName)}</h2>
+  <div class="vehicle-preview-actions">
+    ${vehicleBadge(b, true)}
+    ${vehiclePreviewButton('contract-trigger', 'contractPreview', '<span aria-hidden="true">📜</span> 定型化契約預覽')}
+  </div>
+  <div class="price">${money(b.price)}</div>
+  <div class="garage-card-actions">${garageUI.actionHtml(b,'favorites','garage-action')}${garageUI.actionHtml(b,'compare','garage-action')}</div>
+  <div class="detail-grid">
+    <div class="detail-cell"><small>年份</small><strong>${b.year??'未提供'}</strong></div>
+    <div class="detail-cell"><small>車輛編號</small><strong>${escapeHTML(b.stock_number||'未提供')}</strong></div>
+    <div class="detail-cell"><small>門市</small><strong>${escapeHTML(b.store||'待確認')}</strong></div>
+    <div class="detail-cell"><small>里程</small><strong>${escapeHTML(b.mileage || '未提供')}</strong></div>
+    ${vehicleDateCell('官方上架時間', b.sourcePublishedAt)}
+    ${b.sourceUpdatedAt === b.sourcePublishedAt ? '' : vehicleDateCell('官方更新時間', b.sourceUpdatedAt)}
+  </div>
+  <section class="vehicle-contact" aria-labelledby="vehicleContactTitle">
+    <h3 id="vehicleContactTitle">看中這台車了嗎？</h3>
+    <p>透過阿人車庫找到喜歡的車款後，歡迎使用貳輪嶼官方 LINE 進行諮詢，我們將協助您確認車輛資訊、安排賞車及後續購車事宜。</p>
+    <button class="line-btn line-action" id="openVehicleLineDialog" type="button" aria-haspopup="dialog" aria-controls="vehicleLineDialog">透過貳輪嶼官方 LINE 詢問</button>
+    <p class="vehicle-contact-note">※ 點擊後將導向貳輪嶼全公司官方 LINE，建議提供車輛名稱或截圖，並告知客服『從阿人車庫 RenMotor_ 看到此車』。</p>
+  </section>
+  <section class="vehicle-services" aria-labelledby="servicesTitle">
+    <h3 id="servicesTitle">保障服務</h3>
+    <ul>
+      <li>✅ 買賣履約保證，交易更安心</li>
+      <li>✅ 保證無重大事故、無泡水、非 AB 車</li>
+      <li>✅ 可無卡分期 &amp; 提供六期零利率</li>
+      <li>✅ 車換車補價差，提供線上估價</li>
+      <li>✅ 可協助托運，全台配送</li>
+    </ul>
+  </section></div>`;
+  modal.classList.add('open');
+  garageUI.sync();
+  setupGallery(photos, b.model);
+  setupVehiclePreviewTriggers();
+  $('openVehicleLineDialog').addEventListener('click', event => {
+    closeVehiclePreview();
+    lineInquiry.open({
+      url: lineChatUrl,
+      message: lineMessage,
+      profileUrl: LINE_URL,
+      opener: event.currentTarget,
+      title: '透過貳輪嶼官方 LINE 詢問這台車'
+    });
+    trackVehicleEvent('line_inquiry_click', b);
+  });
+  document.body.classList.add('modal-lock');
+  modalBox.scrollTop = 0;
+  $('closeModal').focus({ preventScroll: true });
+  trackVehicleEvent('vehicle_detail_view', b);
+}
+function dismissVehicleDetail() {
+  if (!activeVehicle) return;
+  closeVehiclePreview();
+  lineInquiry.close();
+  modal.classList.remove('open');
+  document.body.classList.remove('modal-lock');
+  modalOpener?.focus({ preventScroll: true });
+  modalOpener = null;
+  activeVehicle = null;
+}
+
+function closeModal() {
+  if (!activeVehicle) return;
+  dismissVehicleDetail();
+  if (!window.location.hash.startsWith(VEHICLE_HASH_PREFIX)) return;
+  if (history.state?.renmotorVehicle && history.length > 1) {
+    history.back();
+  } else {
+    history.replaceState(null, '', '#inventory');
+    $('inventory').scrollIntoView();
+  }
+}
+
+function syncVehicleDetail() {
+  if (!inventoryReady) return;
+  const hash = window.location.hash;
+  if (!hash.startsWith(VEHICLE_HASH_PREFIX)) {
+    dismissVehicleDetail();
+    return;
+  }
+  const slug = decodeVehicleSlug(hash.slice(VEHICLE_HASH_PREFIX.length));
+  const bike = slug && bikes.find(vehicle => vehicle.slug === slug);
+  if (!bike) {
+    dismissVehicleDetail();
+    history.replaceState(null, '', '#inventory');
+    $('syncStatus').textContent = '這台車目前不在車庫，可能已售出或下架。';
+    $('inventory').scrollIntoView();
+    return;
+  }
+  if (activeVehicle === bike) return;
+  const openedFromList = history.state?.renmotorVehicle;
+  if (!openedFromList && !activeVehicle) $('inventory').scrollIntoView();
+  showVehicleDetail(bike, openedFromList ? document.activeElement : filterToggle);
+}
+function showMissingImage(event) {
+  if (!(event.target instanceof HTMLImageElement)) return;
+  const empty = document.createElement('div');
+  empty.className = 'no-image';
+  empty.textContent = '暫無照片';
+  event.target.replaceWith(empty);
+}
+$('cards').addEventListener('error', showMissingImage, true);
+$('modalContent').addEventListener('error', showMissingImage, true);
+$('closeModal').addEventListener('click',closeModal);
+modal.addEventListener('click', event => {
+  if (event.target.closest('#vehiclePreview, [data-vehicle-preview]')) return;
+  if (!closeVehiclePreview() && event.target === modal) closeModal();
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || !modal.classList.contains('open') || lineInquiry.isOpen()) return;
+  if (closeVehiclePreview(true)) event.preventDefault();
+  else closeModal();
+});
+window.addEventListener('hashchange', syncVehicleDetail);
+
+function refreshInventory() {
+  const hasFilters = filterIds.some(id => activeFilters[id] !== defaultFilters[id]);
+  filterToggle.classList.toggle('has-filters', hasFilters);
+  filterToggle.setAttribute('aria-label', hasFilters ? '篩選車款，已套用條件' : '篩選車款');
+  render(true);
+  $('inventory').scrollIntoView();
+}
+function setInventoryCategory(category) {
+  offersOnly = category === 'offers';
+  activeFilters.warrantyFilter = offersOnly ? '' : category;
+  refreshInventory();
+}
+for (const [category, button] of inventoryCategoryButtons) {
+  button.addEventListener('click', () => {
+    if (category === selectedInventoryCategory()) {
+      setInventoryCategory(category === 'offers' ? activeFilters.warrantyFilter : '');
+    } else {
+      setInventoryCategory(category);
+    }
+  });
+}
+$('clearInventoryCategory').addEventListener('click', () => {
+  const button = inventoryCategoryButtons.get(selectedInventoryCategory());
+  setInventoryCategory('');
+  button?.focus({ preventScroll: true });
+});
+filterToggle.addEventListener('click', () => {
+  for (const id of filterIds) $(id).value = activeFilters[id];
+  filterDrawer.showModal();
+  filterToggle.setAttribute('aria-expanded', 'true');
+});
+$('closeFilters').addEventListener('click', () => filterDrawer.close());
+$('search').addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  event.preventDefault();
+  filterDrawer.close();
+});
+filterDrawer.addEventListener('click', event => {
+  if (event.target === filterDrawer && event.clientX < filterDrawer.getBoundingClientRect().left) filterDrawer.close();
+});
+filterDrawer.addEventListener('close', () => {
+  filterToggle.setAttribute('aria-expanded', 'false');
+  filterToggle.focus({ preventScroll: true });
+});
+filterForm.addEventListener('submit', event => {
+  event.preventDefault();
+  filterDrawer.close();
+  activeFilters = readFilters();
+  for(const [kind,id] of [['brand','brandFilter'],['category','categoryFilter'],['warranty','warrantyFilter']]) RenMotorOpsTracking.choice(kind,activeFilters[id]);
+  if(activeFilters.search.trim())RenMotorOpsTracking.choice('search','used');
+  refreshInventory();
+});
+$('resetBtn').addEventListener('click', () => {
+  filterForm.reset();
+  offersOnly = false;
+  activeFilters = readFilters();
+  refreshInventory();
+});
+function inventoryBrand(value, name, model) {
+  const raw = String(value || '').normalize('NFKC').trim().toUpperCase();
+  const listing = (name + ' ' + model).normalize('NFKC');
+  if (/GOGORO|睿能/i.test(listing)) return 'GOGORO';
+  const brandAliases = [
+    ['KTM', /^KTM$/u, /(?:^|[^A-Z0-9])KTM(?=$|[^A-Z])/i],
+    ['BRIXTON', /^(?:BRIXTON(?:\s*布里克斯頓)?|布里克斯頓)$/u, /布里克斯頓|(?:^|[^A-Z0-9])BRIXTON(?=$|[^A-Z])/i],
+    ['APRILIA', /^(?:APRILIA(?:\s*(?:艾普利亞|阿普利亞))?|艾普利亞|阿普利亞)$/u, /艾普利亞|阿普利亞|(?:^|[^A-Z0-9])APRILIA(?=$|[^A-Z0-9])/i],
+    ['LAMBRETTA', /^(?:LAMBRETTA(?:\s*蘭美達)?|蘭美達)$/u, /蘭美達|(?:^|[^A-Z0-9])LAMBRETTA(?=$|[^A-Z])/i],
+    ['CFMOTO', /^(?:CF[\s-]*MOTO(?:\s*春風)?|春風)$/u, /春風|(?:^|[^A-Z0-9])CF[\s-]*MOTO(?=$|[^A-Z])/i],
+  ];
+  for (const [key, alias, listingAlias] of brandAliases) {
+    if (alias.test(raw) || (!raw || raw === '其他') && listingAlias.test(listing)) return key;
+  }
+  return raw || '其他';
+}
+async function loadVehicles() {
+  try {
+    const response=await fetch('./vehicles.json?ts='+Date.now(),{cache:'no-store'});
+    if(!response.ok)throw new Error(`HTTP ${response.status}`);
+    const data=await response.json();
+    if(!Array.isArray(data))throw new Error('資料格式錯誤');
+    bikes = data.map((b, i) => {
+      const model = String(b.model || '');
+      const name = String(b.original_name || model);
+      const store = String(b.store || '門市待確認');
+      const stockNumber = String(b.stock_number || '');
+      const brand = inventoryBrand(b.brand, name, model);
+      const asIs = b.as_is === true || `${name} ${model} ${b.description || ''}`.includes('現況');
+      const price = Number.isFinite(b.price) ? b.price : null;
+      const reducedPrice = price > 0 && [b.compare_at_price, b.previous_price]
+        .some(reference => Number.isFinite(reference) && reference > price);
+      const productUrl = vehicleProductUrl(b.source_url);
+      const slug = productUrl ? decodeVehicleSlug(new URL(productUrl).pathname.replace(/\/$/, '').split('/').at(-1)) : '';
+      const hasWarranty = b.warranty === true || confirmedWarrantyProducts.has(productUrl.replace(/\/$/, ''));
+      let mileage = typeof b.mileage === 'string' ? b.mileage.trim() : '';
+      if (!mileage && Number.isSafeInteger(b.km) && b.km >= 0) {
+        mileage = `約 ${b.km.toLocaleString('zh-TW')} 公里`;
+      }
+      return {
+        id: String(b.source_url || i),
+        productId: /^\d+$/.test(String(b.source_product_id||''))?String(b.source_product_id):'',
+        store, brand, model, original_name: name, stock_number: stockNumber,
+        year: Number.isInteger(b.year) ? b.year : null,
+        price,
+        sourcePublishedAt: typeof b.source_published_at === 'string' ? Date.parse(b.source_published_at) : NaN,
+        sourceUpdatedAt: typeof b.source_updated_at === 'string' ? Date.parse(b.source_updated_at) : NaN,
+        isOffer: reducedPrice || /優惠|降價|特價/.test(name),
+        mileage,
+        slug,
+        image_url: String(b.image_url || ''),
+        image_urls: Array.isArray(b.image_urls) ? b.image_urls : [],
+        categories: vehicleCategories(b, brand, model),
+        warrantyStatus: asIs ? 'as-is' : hasWarranty ? 'warranty' : '',
+        searchText: normalizeSearchText([name, model, stockNumber, brandLabels.get(brand) || brand, store].join(' ')),
+        modelSearchText: normalizeSearchText(`${name} | ${model}`)
+      };
+    });
+    const updated = $('inventoryUpdated');
+    const modified = updated.dateTime || response.headers.get('Last-Modified');
+    const timestamp = modified ? Date.parse(modified) : NaN;
+    if (Number.isFinite(timestamp)) {
+      const date = new Date(timestamp);
+      updated.dateTime = date.toISOString();
+      updated.textContent = new Intl.DateTimeFormat('zh-TW', {
+        timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric',
+        hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+      }).format(date);
+    }
+    updateFilters();render(true);
+    $('syncStatus').textContent=`已載入 ${bikes.length} 筆公開商品資料。資料為定期更新，非即時庫存。`;
+    inventoryReady = true;
+    garageUI.sync();
+    for (const button of inventoryCategoryButtons.values()) button.disabled = false;
+    syncVehicleDetail();
+  } catch(error) {
+    $('syncStatus').textContent='目前無法讀取車庫資料，請確認 vehicles.json 已上傳及自動同步流程正常。';
+    $('empty').hidden = false;
+    $('empty').textContent = '車庫資料尚未準備完成。';
+    console.error('RenMotor load error:',error);
+  }
+}
+const garageUI=window.RenGarageUI({
+  bikes:()=>bikes,ready:()=>inventoryReady,escape:escapeHTML,image:imageUrl,money,
+  detail:openDetail,url:b=>vehicleHash(b)?'https://renmotor-tw.github.io/'+vehicleHash(b):'',
+  line:(message,opener)=>{dismissVehicleDetail();lineInquiry.open({
+    url:createLineChatUrl(message),message,profileUrl:LINE_URL,opener,title:'透過官方 LINE 詢問選取車款'
+  });}
+});
+$('pageSize').textContent = PAGE_SIZE;
+loadVehicles();
+</script>
+<script src="./purchase-campaign.js?v=457"></script>
+<script id="hp-rail-script">
+(() => {
+  "use strict";
+  const text={
+    zh:{pause:"暫停",play:"播放",prev:"往左看一台",next:"往右看一台",empty:"目前沒有符合的車款。",snapshot:"目前顯示庫存快照，實際在庫請向門市確認。",noPhoto:"車照暫無法載入",priceNA:"價格請洽門市",searchHint:"搜尋車款、品牌或車輛編號"},
+    en:{banner:"HOME PREVIEW · LIVE SITE UNCHANGED",hello:"Hi, I’m Ren 👋",job:"Used motorcycle sales",lead:"Buying or selling a bike? Not sure where to start?",leadFollow:"Tell me how you ride and I’ll help you find a fit.",line:"Chat with Ren ↗",search:"Search",searchHint:"Search model, brand or stock number",newTitle:"New arrivals",newDesc:"Sorted by original listing time",picksTitle:"Ren’s picks",picksDesc:"Commuting, two-up riding, sport and manual bikes",all:"See all bikes ↘",reviewTitle:"Customer reviews from our stores",reviewIntro:"Read the latest feedback here. No star filter or store labels.",reviewGo:"Original Google Maps reviews ↗",reviewCardBadge:"Layout sample",reviewOrder:"Newest first",reviewNotice:"Layout preview. The ratings and text are placeholders, not customer reviews.",reviewBody:"The original review goes here",reviewName:"Customer display name",reviewDate:"Review date",reviewMore:"See more reviews ↓",reviewLess:"Show fewer reviews ↑",reviewSource:"Customer feedback will appear here with consent. Google reviews are separate.",about:"About RenMotor",aboutA:"RenMotor is independently built and is not 2Motor’s official site.",aboutB:"The homepage’s chat-with-Ren button opens RenMotor’s LINE. Other inquiry links and the QR code still open 2Motor’s official LINE.",pause:"Pause",play:"Play",prev:"Previous bike",next:"Next bike",loading:"Loading public listings…",empty:"No matching listings.",snapshot:"Saved inventory preview; confirm availability with the store.",noPhoto:"Photo unavailable",priceNA:"Ask for price"},
+    vi:{banner:"BẢN XEM TRƯỚC · TRANG CHÍNH KHÔNG ĐỔI",hello:"Chào bạn, mình là Ren 👋",job:"Tư vấn xe máy đã qua sử dụng",lead:"Bạn muốn mua, bán xe hoặc chưa biết chọn xe nào?",leadFollow:"Mình có thể tư vấn theo nhu cầu và ngân sách của bạn.",line:"Trò chuyện với Ren ↗",search:"Tìm xe",searchHint:"Tìm theo mẫu xe, hãng hoặc mã xe",newTitle:"Xe mới đăng",newDesc:"Sắp theo thời điểm đăng",picksTitle:"Xe Ren chọn",picksDesc:"Xe đi làm, chở hai người, xe thể thao và xe côn tay",all:"Xem tất cả xe ↘",reviewTitle:"Đánh giá thật của khách hàng tại các cửa hàng",reviewIntro:"Xem nhận xét mới nhất ngay tại đây. Không lọc theo sao hay ghi tên chi nhánh.",reviewGo:"Đánh giá gốc trên Google Maps ↗",reviewCardBadge:"Mẫu bố cục",reviewOrder:"Mới nhất",reviewNotice:"Bản xem trước bố cục. Số sao và nội dung chỉ để minh họa, không phải đánh giá thật.",reviewBody:"Nội dung đánh giá sẽ hiển thị tại đây",reviewName:"Tên hiển thị của khách",reviewDate:"Ngày đánh giá",reviewMore:"Xem thêm đánh giá ↓",reviewLess:"Thu gọn đánh giá ↑",reviewSource:"Chỉ hiển thị phản hồi khi khách đồng ý công khai. Đánh giá Google được xem riêng.",about:"Về RenMotor",aboutA:"RenMotor là trang giới thiệu xe độc lập, không phải trang chính thức của 2Motor.",aboutB:"Nút trò chuyện với Ren trên trang chủ mở LINE của RenMotor. Các liên kết hỏi xe khác và mã QR vẫn mở LINE chính thức của 2Motor.",pause:"Tạm dừng",play:"Tiếp tục",prev:"Xe trước",next:"Xe tiếp theo",loading:"Đang tải danh sách xe…",empty:"Không có xe phù hợp.",snapshot:"Đang hiển thị dữ liệu đã lưu; vui lòng xác nhận xe với cửa hàng.",noPhoto:"Không có ảnh",priceNA:"Hỏi giá"}
+  };
+  for(const [language,labels] of Object.entries({"zh": {"reviewSampleLatest": "最新・版型示意", "reviewSample": "示意卡", "reviewToday": "回到今天", "reviewTomorrow": "模擬隔天", "reviewDayNow": "今天的示意輪換", "reviewDayNext": "隔天的示意輪換", "reviewPrev": "上一張評價", "reviewNext": "下一張評價"}, "en": {"reviewSampleLatest": "Latest · sample", "reviewSample": "Sample", "reviewToday": "Back to today", "reviewTomorrow": "Simulate tomorrow", "reviewDayNow": "Today’s sample rotation", "reviewDayNext": "Tomorrow’s sample rotation", "reviewPrev": "Previous review", "reviewNext": "Next review", "reviewIntro": "The newest two appear first; four more rotate daily. No star filter or branch label.", "reviewNotice": "Layout preview. The ratings and dates are test data; no Google reviews are imported.", "reviewGo": "Choose a store to see Google reviews", "reviewMore": "See more samples ↓", "reviewLess": "Hide samples ↑", "reviewStoreHint": "Each link opens just that store. If Maps shows the store profile, tap Reviews.", "reviewOfficial": "Verify official 2Motor locations ↗", "reviewSource": "The carousel is not connected to real data. Google reviews and feedback collected here are separate.", "store0": "Zhonghe ↗", "store1": "Xinzhuang–Sanchong ↗", "store2": "Shulin ↗", "store3": "Zhongli ↗", "store4": "Hsinchu ↗", "store5": "Taichung Flagship ↗", "store6": "South Taichung ↗", "store7": "Taiping ↗", "store8": "Tainan ↗", "store9": "Kaohsiung ↗", "store10": "Hualien ↗"}, "vi": {"reviewSampleLatest": "Mới nhất · mẫu", "reviewSample": "Mẫu", "reviewToday": "Về hôm nay", "reviewTomorrow": "Mô phỏng ngày mai", "reviewDayNow": "Mẫu hôm nay", "reviewDayNext": "Mẫu ngày mai", "reviewPrev": "Đánh giá trước", "reviewNext": "Đánh giá tiếp", "reviewIntro": "Hai đánh giá mới nhất ở đầu, bốn đánh giá khác đổi mỗi ngày. Không lọc theo sao hay hiện tên cửa hàng.", "reviewNotice": "Bản xem trước. Sao và ngày là dữ liệu mẫu, không lấy đánh giá từ Google.", "reviewGo": "Chọn cửa hàng để xem đánh giá Google", "reviewMore": "Xem thêm mẫu ↓", "reviewLess": "Thu gọn mẫu ↑", "reviewStoreHint": "Mỗi liên kết mở một cửa hàng. Nếu hiện trang cửa hàng, hãy chạm Đánh giá.", "reviewOfficial": "Đối chiếu cửa hàng chính thức 2Motor ↗", "reviewSource": "Băng chuyền chưa kết nối dữ liệu thật. Đánh giá Google và phản hồi tại đây là hai nguồn riêng.", "store0": "Zhonghe ↗", "store1": "Xinzhuang–Sanchong ↗", "store2": "Shulin ↗", "store3": "Zhongli ↗", "store4": "Hsinchu ↗", "store5": "Taichung Flagship ↗", "store6": "South Taichung ↗", "store7": "Taiping ↗", "store8": "Tainan ↗", "store9": "Kaohsiung ↗", "store10": "Hualien ↗"}}))Object.assign(text[language],labels);
+  for(const [language,labels] of Object.entries({"zh": {"reviewBody": "評價原文顯示於此", "reviewCardBadge": "版型示意", "reviewFeatured": "精選顧客回饋", "reviewLatestTitle": "最新 9 則", "reviewLatestNote": "按留言時間由新到舊，不挑星。下方不隨精選輪換而改變。"}, "en": {"reviewFeatured": "Featured feedback", "reviewLatestTitle": "9 latest reviews", "reviewLatestNote": "Newest first, all star ratings. This list does not change with the featured rotation.", "reviewIntro": "The newest two lead the featured row; it favors 4–5 star feedback in the other slots. The latest nine below are unfiltered."}, "vi": {"reviewFeatured": "Phản hồi nổi bật", "reviewLatestTitle": "9 đánh giá mới nhất", "reviewLatestNote": "Mới nhất trước, không lọc sao. Danh sách không đổi theo hàng nổi bật.", "reviewIntro": "Hai đánh giá mới nhất đứng đầu hàng nổi bật. Các vị trí còn lại ưu tiên 4–5 sao. Chín đánh giá bên dưới không lọc sao."}}))Object.assign(text[language],labels);
+  for(const [id,labels] of Object.entries({"en": {"layoutTitle": "Homepage lower section: layout preview", "layoutMobile": "Phones use a vertical layout. Open a wider window to see side-by-side.", "layoutA": "A · Stacked", "layoutB": "B · Side by side"}, "vi": {"layoutTitle": "Xem trước bố cục phần dưới trang chủ", "layoutMobile": "Trên điện thoại, hai mục xếp dọc. Mở cửa sổ rộng hơn để xem hai cột.", "layoutA": "A · Xếp dọc", "layoutB": "B · Hai cột"}}))Object.assign(text[id],labels);
+  document.querySelectorAll("[data-hpt]").forEach(el=>{text.zh[el.dataset.hpt] ||= el.textContent;});
+  const tr=k=>text[document.documentElement.lang]?.[k]||text.zh[k]||"";
+  const pickIds=["17853245","17776419","17951510","17936099","17957095","17964144","17938874","17661572"];
+  const snapshot=[{"productId":"17971043","model":"睿能 GOGORO DELIGHT","store":"花蓮店","price":35000,"year":2022,"sourcePublishedAt":1797394320000,"image_url":"https://cdn.store-assets.com/s/1336053/i/115025789.jpeg","slug":"-花蓮店-2022-睿能-gogoro-delight-5029"},{"productId":"17970942","model":"台鈴 GSX-R 150 (KEYLESS/ABS/貿易車/碟煞)","store":"台南店","price":58000,"year":2020,"sourcePublishedAt":1797392280000,"image_url":"https://cdn.store-assets.com/s/1336053/i/115026781.jpeg","slug":"-台南店-2020-台鈴-gsx-r-150-keyless-abs-貿易車-碟煞-1659"},{"productId":"17970936","model":"鈴木SUZUKI NEW NEX 125(碟煞)","store":"高雄店","price":59999,"year":2026,"sourcePublishedAt":1797392100000,"image_url":"https://cdn.store-assets.com/s/1336053/i/115026745.jpeg","slug":"-高雄店-2026-鈴木suzuki-new-nex-125-碟煞-0665"},{"productId":"17970910","model":"PGO UR2 KEYLESS (碟煞)","store":"台南店","price":18000,"year":2021,"sourcePublishedAt":1797391800000,"image_url":"https://cdn.store-assets.com/s/1336053/i/115026532.jpeg","slug":"-台南店-2021-pgo-ur2-keyless-碟煞-2526"},{"productId":"17970903","model":"山葉YAMAHA 勁戰六代(碟煞)(ABS)","store":"高雄店","price":69999,"year":2022,"sourcePublishedAt":1797391619000,"image_url":"https://cdn.store-assets.com/s/1336053/i/115026454.jpeg","slug":"-高雄店-2022-山葉yamaha-勁戰六代-碟煞-abs-6737"},{"productId":"17970864","model":"光陽KYMCO NICE 100(鼓煞)","store":"高雄店","price":29999,"year":2020,"sourcePublishedAt":1797391246000,"image_url":"https://cdn.store-assets.com/s/1336053/i/115026147.jpeg","slug":"-高雄店-2020-光陽kymco-nice-100-鼓煞-9207"},{"productId":"17704755","model":"三陽 JET SL 158","store":"新北中和店","price":90000,"year":2024,"sourcePublishedAt":1797353265000,"image_url":"https://cdn.store-assets.com/s/1336053/i/112907456.jpeg","slug":"-新北中和店-2024-光陽-jetsl-158-9573"},{"productId":"17734434","model":"光陽 GP125 鼓煞","store":"花蓮店","price":28000,"year":2016,"sourcePublishedAt":1797353238000,"image_url":"https://cdn.store-assets.com/s/1336053/i/113182273.jpeg","slug":"-花蓮店-2016-三陽-gp125-鼓煞-7610"},{"productId":"17967533","model":"光陽 KRV NERO 180 ABS+TCS+KEYLESS 雙碟","store":"桃園中壢店","price":73000,"year":2023,"sourcePublishedAt":1797337643000,"image_url":"https://cdn.store-assets.com/s/1336053/i/114997314.jpeg","slug":"-桃園中壢店-2023-光陽-krv-nero-180-abs-tcs-keyless-雙碟-9237"},{"productId":"17967515","model":"光陽 雷霆 S 150 雙碟","store":"桃園中壢店","price":48000,"year":2018,"sourcePublishedAt":1797337554000,"image_url":"https://cdn.store-assets.com/s/1336053/i/114997184.jpeg","slug":"-桃園中壢店-2018-光陽-雷霆-s-150-雙碟-5961-"},{"productId":"17853245","model":"光陽 GP 125 鼓煞","store":"台南店","price":38000,"year":2022,"sourcePublishedAt":1796117040000,"image_url":"https://cdn.store-assets.com/s/1336053/i/114164117.jpeg","slug":"-台南店-2022-光陽-gp-125-鼓煞-7170"},{"productId":"17776419","model":"三陽 新迪爵 125 碟煞 CBS","store":"台南店","price":45000,"year":2025,"sourcePublishedAt":1795149360000,"image_url":"https://cdn.store-assets.com/s/1336053/i/113570373.jpeg","slug":"-台南店-2025-三陽-新迪爵-125-碟煞-cbs-5517"},{"productId":"17951510","model":"三陽 CLBCU 125 鑰匙版","store":"台中旗艦店","price":65000,"year":2025,"sourcePublishedAt":1797142142000,"image_url":"https://cdn.store-assets.com/s/1336053/i/114893225.jpeg","slug":"-台中旗艦店-2025-三陽-clbcu-125-鑰匙版-7301"},{"productId":"17936099","model":"三陽 JET SL 125 (ABS+TCS/碟煞)","store":"台南店","price":75000,"year":2023,"sourcePublishedAt":1796956320000,"image_url":"https://cdn.store-assets.com/s/1336053/i/114783139.jpeg","slug":"-台南店-2023-三陽-jet-sl-125-abs-tcs-碟煞-3233"},{"productId":"17957095","model":"三陽 MMBCU 158 ABS+TCS","store":"南台中店","price":86000,"year":2024,"sourcePublishedAt":1797233806000,"image_url":"https://cdn.store-assets.com/s/1336053/i/114937918.jpeg","slug":"-南台中店-2024-三陽-mmbcu-158-abs-tcs-6262-"},{"productId":"17964144","model":"山葉 R15M (魔爪/ABS+TCS/公司車/雙碟/進檔快排)","store":"台南店","price":85000,"year":2022,"sourcePublishedAt":1797306180000,"image_url":"https://cdn.store-assets.com/s/1336053/i/114971444.jpeg","slug":"-台南店-2022-山葉-r15m-魔爪-abs-tcs-公司車-8709"},{"productId":"17938874","model":"山葉 勁豪125 (鼓煞)","store":"台南店","price":28000,"year":2018,"sourcePublishedAt":1796975280000,"image_url":"https://cdn.store-assets.com/s/1336053/i/114811089.jpeg","slug":"-台南店-2018-山葉-勁豪125-鼓煞-2520"},{"productId":"17661572","model":"山葉 MT-15 v2 155 (碟煞/ABS)","store":"台南店","price":73000,"year":2022,"sourcePublishedAt":1793712146000,"image_url":"https://cdn.store-assets.com/s/1336053/i/112551491.jpeg","slug":"-台南店-2022-山葉-mt-15-v2-155-碟煞-abs-6887"}];
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  function photo(s){try{const u=new URL(s);return u.origin==="https://cdn.store-assets.com"&&u.pathname.startsWith("/s/1336053/i/")?u.href:"";}catch{return "";}}
+  const distinct=ls=>[...new Map(ls.map(v=>[v.slug,v])).values()];
+  function select(data){
+    const usable=data.filter(b=>b.model&&b.slug&&photo(b.image_url));
+    return {new:distinct(usable.filter(b=>Number.isFinite(b.sourcePublishedAt)&&b.sourcePublishedAt<=Date.now()).sort((a,b)=>b.sourcePublishedAt-a.sourcePublishedAt)).slice(0,10),
+      picks:distinct(pickIds.map(id=>usable.find(b=>b.productId===id)).filter(Boolean))};
+  }
+  function buildCard(b,clone){
+    const a=document.createElement("a");a.className="hp-card";a.href="#vehicle/"+encodeURIComponent(b.slug);
+    if(clone){a.tabIndex=-1;a.setAttribute("aria-hidden","true");}
+    const frame=document.createElement("div");frame.className="hp-photo";
+    const img=document.createElement("img");img.alt=b.model;img.src=photo(b.image_url);img.loading="lazy";img.decoding="async";
+    img.addEventListener("error",()=>{const label=document.createElement("span");label.dataset.hpt="noPhoto";label.textContent=tr("noPhoto");frame.replaceChildren(label);},{once:true});frame.append(img);
+    const body=document.createElement("span");body.className="hp-body";
+    const meta=document.createElement("small");meta.textContent=[b.store,b.year].filter(Boolean).join(" · ");
+    const title=document.createElement("strong");title.textContent=b.model;title.title=b.model;
+    const price=document.createElement("b");if(b.price>0)price.textContent="NT$ "+b.price.toLocaleString("zh-TW");else{price.dataset.hpt="priceNA";price.textContent=tr("priceNA");}
+    body.append(meta,title,price);a.append(frame,body);return a;
+  }
+  const rails=[...document.querySelectorAll("[data-hp-rail]")].map(section=>{
+    const track=section.querySelector(".hp-track"),prev=section.querySelector("[data-hp-prev]"),next=section.querySelector("[data-hp-next]"),toggle=section.querySelector("[data-hp-toggle]");
+    let count=0,paused=reduced.matches,hover=false,focused=false,visible=false,touch=false,holdUntil=0,last=0,carry=0;
+    const stepWidth=()=>count>1?track.children[1].offsetLeft-track.children[0].offsetLeft:0;
+    const cycle=()=>stepWidth()*count;
+    function controls(){
+      const overflow=cycle()>track.clientWidth+10;
+      prev.disabled=next.disabled=toggle.disabled=!overflow;
+      track.querySelectorAll(".hp-card[aria-hidden]").forEach(el=>el.hidden=!overflow);
+      prev.setAttribute("aria-label",tr("prev"));next.setAttribute("aria-label",tr("next"));
+      toggle.textContent=tr(paused?"play":"pause");toggle.setAttribute("aria-pressed",String(paused));
+    }
+    function paint(list){
+      count=list.length;
+      track.replaceChildren(...list.map(b=>buildCard(b,false)),...list.map(b=>buildCard(b,true)));
+      if(!count){const p=document.createElement("p");p.className="hp-empty";p.dataset.hpt="empty";p.textContent=tr("empty");track.append(p);}
+      track.scrollLeft=0;controls();
+    }
+    function move(x){const length=cycle();if(length>0)track.scrollLeft=((x%length)+length)%length;}
+    const hold=()=>{holdUntil=performance.now()+3500;};
+    prev.addEventListener("click",()=>{hold();move(track.scrollLeft-stepWidth());});
+    next.addEventListener("click",()=>{hold();move(track.scrollLeft+stepWidth());});
+    toggle.addEventListener("click",()=>{paused=!paused;holdUntil=0;controls();});
+    track.addEventListener("focusin",()=>focused=true);
+    track.addEventListener("focusout",e=>{focused=track.contains(e.relatedTarget);hold();});
+    track.addEventListener("pointerenter",e=>{hover=e.pointerType!=="touch";});
+    track.addEventListener("pointerleave",()=>hover=false);
+    track.addEventListener("touchstart",()=>{touch=true;hold();},{passive:true});
+    for(const ev of ["touchend","touchcancel"])track.addEventListener(ev,()=>{touch=false;hold();},{passive:true});
+    track.addEventListener("wheel",hold,{passive:true});track.addEventListener("keydown",hold);
+    track.addEventListener("scroll",()=>{if(touch||performance.now()<holdUntil)hold();},{passive:true});
+    reduced.addEventListener("change",e=>{if(e.matches){paused=true;controls();}});
+    new ResizeObserver(controls).observe(track);
+    new IntersectionObserver(([entry])=>visible=entry.isIntersecting).observe(track);
+    function frame(now){
+      const dt=Math.min(48,now-(last||now));last=now;
+      if(visible&&!document.hidden&&!paused&&!hover&&!focused&&!touch&&now>=holdUntil&&!toggle.disabled){
+        carry+=dt*(section.dataset.hpRail==="new"?.032:.027);
+        if(carry>=1){const px=Math.floor(carry);carry-=px;move(track.scrollLeft+px);}
+      }else carry=0;
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);return {key:section.dataset.hpRail,paint,controls};
+  });
+  function translated(){
+    document.querySelectorAll("[data-hpt]").forEach(el=>{const s=tr(el.dataset.hpt);if(s&&el.textContent!==s)el.textContent=s;});
+    const entry=document.getElementById("hp-query");entry.placeholder=tr("searchHint");entry.setAttribute("aria-label",tr("searchHint"));rails.forEach(r=>r.controls());
+  }
+  new MutationObserver(translated).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});translated();
+  document.getElementById("hp-search").addEventListener("submit",e=>{
+    e.preventDefault();
+    const value=document.getElementById("hp-query").value.trim();if(!value)return;
+    document.getElementById("search").value=value;document.getElementById("filterForm").requestSubmit();
+    document.getElementById("inventory").scrollIntoView();
+  });
+  function use(data,isSnapshot){
+    const rows=select(data);rails.forEach(r=>r.paint(rows[r.key]));
+    const status=document.getElementById("hp-unavailable");status.hidden=!isSnapshot;status.dataset.hpt="snapshot";status.textContent=tr("snapshot");
+  }
+  // The dataset is deliberately synthetic; no live review API or customer data is used.
+  const dayKey = date => Math.floor((date.getTime()+28800000)/86400000);
+  const samples = [5,4,1,2,5,3,4,1,5,2,4,3,5,1].map((stars,index)=>({
+    id:index+1,stars,publishedAt:Date.UTC(2026,11,16-index,4)
+  }));
+  function newestReviews(input){
+    return [...new Map(input.map(r=>[r.id,r])).values()]
+      .sort((a,b)=>b.publishedAt-a.publishedAt||a.id-b.id);
+  }
+  function dailyReviews(input,day){
+    const rows=newestReviews(input),latest=rows.slice(0,2),rest=rows.slice(2);
+    const rotate=pool=>{
+      if(!pool.length)return [];
+      const offset=((day%pool.length)+pool.length)%pool.length;
+      return pool.slice(offset).concat(pool.slice(0,offset));
+    };
+    const high=rotate(rest.filter(r=>r.stars>=4)), others=rotate(rest.filter(r=>r.stars<4));
+    return latest.concat(high.concat(others).slice(0,4));
+  }
+  const rev=document.getElementById("hp-review-track"), more=document.getElementById("hp-review-more-cards");
+  const rt=document.getElementById("hp-review-toggle"), nextDay=document.getElementById("hp-review-day");
+  const counter=document.getElementById("hp-review-count");
+  const dayFmt=new Intl.DateTimeFormat("zh-TW",{month:"numeric",day:"numeric",timeZone:"Asia/Taipei"});
+  let previewTomorrow=false, rPaused=reduced.matches, focusR=false, hoverR=false, touchR=false,
+      rVisible=false,rUntil=0,rLast=0,rCarry=0,rCount=0,currentDay=null;
+  function reviewLabel(key,tag="span"){
+    const n=document.createElement(tag);n.dataset.hpt=key;n.textContent=tr(key);return n;
+  }
+  function reviewCard(r,latest,clone=false){
+    const node=document.createElement("article");node.className="hp-review-card";node.dataset.reviewId=String(r.id);
+    if(clone)node.setAttribute("aria-hidden","true");
+    if(latest)node.dataset.latest="true";
+    const top=document.createElement("div");top.className="hp-review-card-top";
+    const stars=document.createElement("span");stars.className="hp-review-stars";stars.setAttribute("aria-hidden","true");
+    for(let i=0;i<5;i++){const star=document.createElement(i<r.stars?"b":"i");star.textContent="★";stars.append(star);}
+    const rating=document.createElement("span");rating.className="visually-hidden";rating.textContent=r.stars+" / 5";
+    const sample=reviewLabel(latest?"reviewSampleLatest":"reviewCardBadge","small");sample.className="hp-review-pill";
+    top.append(stars,rating,sample);
+    const body=reviewLabel("reviewBody","p");
+    const lines=document.createElement("div");lines.className="hp-review-lines";lines.setAttribute("aria-hidden","true");lines.append(document.createElement("span"),document.createElement("span"));
+    const foot=document.createElement("div");foot.className="hp-review-meta";
+    const serial=document.createElement("span");serial.dataset.demoIndex=String(r.id);serial.textContent=tr("reviewSample")+" "+String(r.id).padStart(2,"0");
+    const date=document.createElement("time");date.dateTime=new Date(r.publishedAt).toISOString();date.textContent=dayFmt.format(r.publishedAt);
+    foot.append(serial,date);
+    node.append(top,body,lines,foot);return node;
+  }
+  const reviewStep=()=>rCount>1?rev.children[1].offsetLeft-rev.children[0].offsetLeft:0;
+  const reviewCycle=()=>reviewStep()*rCount;
+  const holdReview=()=>{rUntil=performance.now()+3500;};
+  function updateReviewLabels(){
+    rt.textContent=tr(rPaused?"play":"pause");rt.setAttribute("aria-pressed",String(rPaused));
+    nextDay.textContent=tr(previewTomorrow?"reviewToday":"reviewTomorrow");
+    document.getElementById("hp-review-prev").setAttribute("aria-label",tr("reviewPrev"));
+    document.getElementById("hp-review-next").setAttribute("aria-label",tr("reviewNext"));
+    rev.querySelectorAll("[data-demo-index]").forEach(el=>el.textContent=tr("reviewSample")+" "+el.dataset.demoIndex.padStart(2,"0"));
+    more.querySelectorAll("[data-demo-index]").forEach(el=>el.textContent=tr("reviewSample")+" "+el.dataset.demoIndex.padStart(2,"0"));
+    counter.textContent=tr(previewTomorrow?"reviewDayNext":"reviewDayNow")+" · "+rCount+" / 6";
+  }
+  function paintReview(){
+    const day=dayKey(new Date())+(previewTomorrow?1:0);currentDay=day;
+    const chosen=dailyReviews(samples,day);rCount=chosen.length;
+    rev.replaceChildren(...chosen.map((r,i)=>reviewCard(r,i<2)),...chosen.map((r,i)=>reviewCard(r,i<2,true)));
+    more.replaceChildren(...newestReviews(samples).slice(0,9).map(r=>reviewCard(r,false)));
+    rev.scrollLeft=0;rCarry=0;holdReview();updateReviewLabels();
+  }
+  const moveReview=x=>{const l=reviewCycle();if(l>0)rev.scrollLeft=((x%l)+l)%l;};
+  document.getElementById("hp-review-prev").addEventListener("click",()=>{holdReview();moveReview(rev.scrollLeft-reviewStep());});
+  document.getElementById("hp-review-next").addEventListener("click",()=>{holdReview();moveReview(rev.scrollLeft+reviewStep());});
+  rt.addEventListener("click",()=>{rPaused=!rPaused;rUntil=0;updateReviewLabels();});
+  nextDay.addEventListener("click",()=>{previewTomorrow=!previewTomorrow;paintReview();});
+  rev.addEventListener("pointerenter",e=>hoverR=e.pointerType!=="touch");rev.addEventListener("pointerleave",()=>hoverR=false);
+  rev.addEventListener("focusin",()=>focusR=true);rev.addEventListener("focusout",()=>{focusR=false;holdReview();});
+  rev.addEventListener("touchstart",()=>{touchR=true;holdReview();},{passive:true});
+  for(const ev of ["touchend","touchcancel"])rev.addEventListener(ev,()=>{touchR=false;holdReview();},{passive:true});
+  rev.addEventListener("scroll",()=>{if(touchR||performance.now()<rUntil)holdReview();},{passive:true});
+  rev.addEventListener("wheel",holdReview,{passive:true});rev.addEventListener("keydown",holdReview);
+  reduced.addEventListener("change",e=>{if(e.matches){rPaused=true;updateReviewLabels();}});
+  new IntersectionObserver(([e])=>{rVisible=e.isIntersecting;if(rVisible&&rev.scrollLeft===0)holdReview();}).observe(rev);
+  new MutationObserver(updateReviewLabels).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  function frameReviews(now){
+    const dt=Math.min(48,now-(rLast||now));rLast=now;
+    if(rVisible&&!document.hidden&&!rPaused&&!hoverR&&!focusR&&!touchR&&now>=rUntil&&rCount>1){
+      rCarry+=dt*.026;
+      if(rCarry>=1){const px=Math.floor(rCarry);rCarry-=px;moveReview(rev.scrollLeft+px);}
+    }else rCarry=0;
+    requestAnimationFrame(frameReviews);
+  }
+  paintReview();requestAnimationFrame(frameReviews);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&currentDay!==dayKey(new Date())+(previewTomorrow?1:0))paintReview();});
+  setInterval(()=>{if(!document.hidden&&currentDay!==dayKey(new Date())+(previewTomorrow?1:0))paintReview();},30000);
+  const compare=document.getElementById("hp-compare");
+  const choices=[...compare.querySelectorAll("[data-layout-choice]")];
+  function showComparison(layout,write=false){
+    const mode=layout==="b"?"b":"a";
+    compare.dataset.layout=mode;
+    choices.forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.layoutChoice===mode)));
+    if(write){
+      const link=new URL(location.href);link.searchParams.set("layout",mode);
+      history.replaceState(history.state,"",link.href);
+    }
+  }
+  choices.forEach(btn=>btn.addEventListener("click",()=>showComparison(btn.dataset.layoutChoice,true)));
+  showComparison(new URLSearchParams(location.search).get("layout"));
+  const started=performance.now();let shown=false;
+  const poll=setInterval(()=>{
+    if(typeof inventoryReady!=="undefined"&&inventoryReady&&Array.isArray(bikes)){use(bikes,false);clearInterval(poll);}
+    else if(!shown&&performance.now()-started>2700){use(snapshot,true);shown=true;}
+    else if(performance.now()-started>18000)clearInterval(poll);
+  },100);
+})();
+</script>
+<script id="hp-compare-i18n">document.addEventListener('DOMContentLoaded',()=>{
+(() => {
+'use strict';
+const map = new Map(Object.entries(window.RenMotorTranslations || {}).map(([key,value])=>[key.trim().replace(/\s+/g,' '),value]));
+for(const [key,value] of Object.entries({
+  "我的收藏": [
+    "Favorites",
+    "Yêu thích"
+  ],
+  "我的選車清單": [
+    "My shortlist",
+    "Danh sách xe của tôi"
+  ],
+  "車輛比較": [
+    "Compare vehicles",
+    "So sánh xe"
+  ],
+  "先收藏喜歡的車，再挑選最多 5 台比較。": [
+    "Save your favorites, then compare up to 5 vehicles.",
+    "Lưu xe yêu thích rồi chọn tối đa 5 xe để so sánh."
+  ],
+  "關閉選車清單": [
+    "Close the shortlist",
+    "Đóng danh sách xe"
+  ],
+  "選車清單分類": [
+    "Shortlist tabs",
+    "Các mục trong danh sách xe"
+  ],
+  "♡ 我的收藏": [
+    "♡ Favorites",
+    "♡ Yêu thích"
+  ],
+  "⚖ 車輛比較": [
+    "⚖ Compare vehicles",
+    "⚖ So sánh xe"
+  ],
+  "一鍵清除收藏": [
+    "Clear favorites",
+    "Xóa mục yêu thích"
+  ],
+  "一鍵清除比較": [
+    "Clear comparison",
+    "Xóa danh sách so sánh"
+  ],
+  "繼續找車": [
+    "Keep browsing",
+    "Tiếp tục tìm xe"
+  ],
+  "透過官方 LINE 詢問選取車款": [
+    "Ask about selected vehicles on LINE",
+    "Hỏi về xe đã chọn qua LINE"
+  ],
+  "清單儲存在此瀏覽器，無須登入；庫存及價格以門市確認為準。": [
+    "Saved in this browser without signing in. Confirm availability and prices with the store.",
+    "Lưu trong trình duyệt này, không cần đăng nhập. Vui lòng xác nhận xe còn hàng và giá với cửa hàng."
+  ],
+  "收藏": [
+    "Save",
+    "Lưu"
+  ],
+  "已收藏": [
+    "Saved",
+    "Đã lưu"
+  ],
+  "加入比較": [
+    "Add to compare",
+    "Thêm để so sánh"
+  ],
+  "已加入比較": [
+    "Added to comparison",
+    "Đã thêm vào danh sách so sánh"
+  ],
+  "已移除比較": [
+    "Removed from comparison",
+    "Đã xóa khỏi danh sách so sánh"
+  ],
+  "已取消收藏": [
+    "Removed from favorites",
+    "Đã xóa khỏi mục yêu thích"
+  ],
+  "最多比較 5 台，請先移除一台。": [
+    "Compare up to 5 vehicles. Remove one first.",
+    "Chỉ so sánh tối đa 5 xe. Hãy xóa một xe trước."
+  ],
+  "收藏清單已達上限。": [
+    "Your favorites list is full.",
+    "Danh sách yêu thích đã đầy."
+  ],
+  "庫存清單中": [
+    "Listed in inventory",
+    "Có trong danh sách xe"
+  ],
+  "目前未在庫存（可能已下架）": [
+    "Not in current inventory (may be delisted)",
+    "Không có trong danh sách hiện tại (có thể đã gỡ)"
+  ],
+  "庫存待確認": [
+    "Availability unconfirmed",
+    "Chưa xác nhận còn hàng"
+  ],
+  "移除車款": [
+    "Remove vehicle",
+    "Xóa xe"
+  ],
+  "車輛比較表": [
+    "Vehicle comparison table",
+    "Bảng so sánh xe"
+  ],
+  "比較項目": [
+    "Specifications",
+    "Thông số"
+  ],
+  "保固類型": [
+    "Warranty type",
+    "Loại bảo hành"
+  ],
+  "所在門市": [
+    "Store",
+    "Cửa hàng"
+  ],
+  "此瀏覽器無法儲存清單，關閉頁面後可能遺失。": [
+    "This browser cannot save your list. It may be lost when closed.",
+    "Trình duyệt không thể lưu danh sách. Dữ liệu có thể mất khi đóng trang."
+  ],
+  "最多比較 5 台車；未在最新庫存的車款不會列入 LINE 詢問。": [
+    "Compare up to 5. Unlisted vehicles are excluded from LINE inquiries.",
+    "So sánh tối đa 5 xe. Xe không có trong danh sách hiện tại sẽ không được hỏi qua LINE."
+  ],
+  "收藏可保留車款，未在最新庫存的車會保留紀錄。": [
+    "Favorites keep a record even after a vehicle is delisted.",
+    "Mục yêu thích vẫn lưu xe đã gỡ khỏi danh sách."
+  ],
+  "還沒有收藏車款": [
+    "No favorites yet",
+    "Chưa có xe yêu thích"
+  ],
+  "還沒有比較車款": [
+    "No vehicles selected",
+    "Chưa chọn xe để so sánh"
+  ],
+  "回到車庫，點選車卡上的收藏或加入比較。": [
+    "Use Save or Add to compare on any listing.",
+    "Chọn Lưu hoặc Thêm để so sánh ngay trên tin đăng."
+  ],
+  "手機可左右滑動比較。未提供的規格請向門市確認。": [
+    "Swipe sideways on a phone. Ask the store about missing details.",
+    "Vuốt ngang trên điện thoại. Hỏi cửa hàng về thông số còn thiếu."
+  ],
+  "已清除全部收藏": [
+    "Favorites cleared",
+    "Đã xóa toàn bộ mục yêu thích"
+  ],
+  "已清除全部比較": [
+    "Comparison cleared",
+    "Đã xóa toàn bộ danh sách so sánh"
+  ]
+})) map.set(key,value);
+const key = 'renmotor-language-v1';
+let lang = 'zh-Hant';
+try { const saved=localStorage.getItem(key); if(['zh-Hant','en','vi'].includes(saved))lang=saved; } catch {}
+const langIndex=()=>lang==='vi'?1:0;
+const pair=(en,vi)=>lang==='vi'?vi:en;
+const lookup=s=>map.get(s.trim().replace(/\s+/g,' '))?.[langIndex()];
+const cities={'新北':['New Taipei','Tân Bắc'],'台南':['Tainan','Đài Nam'],'臺南':['Tainan','Đài Nam'],'新竹':['Hsinchu','Tân Trúc'],'桃園':['Taoyuan','Đào Viên'],'花蓮':['Hualien','Hoa Liên'],'台中':['Taichung','Đài Trung'],'臺中':['Taichung','Đài Trung'],'高雄':['Kaohsiung','Cao Hùng'],'新莊':['Xinzhuang','Tân Trang'],'中和':['Zhonghe','Trung Hòa'],'樹林':['Shulin','Thụ Lâm'],'南台中':['South Taichung','Nam Đài Trung'],'太平':['Taiping','Thái Bình'],'旗艦':['Flagship','Cửa hàng chính'],'台中旗艦':['Taichung flagship','Cửa hàng chính Đài Trung']};
+const brands=/^(YAMAHA|SYM|KYMCO|HONDA|SUZUKI|KAWASAKI|GOGORO|AEON|HARTFORD|PGO|VESPA|BMW|Lambretta|CFMOTO|Aprilia|BRIXTON)(?:\s+[\u3400-\u9fff／]+)$/;
+function tr(input) {
+  const raw=String(input??'');
+  if(lang==='zh-Hant'||!(/[\u3400-\u9fff]/.test(raw)))return raw;
+  const s=raw.trim().replace(/\s+/g,' ');
+  let v=lookup(s),m;
+  if(v!==undefined)return raw.replace(raw.trim(),v);
+  if((m=s.match(/^(\d+)\s*期$/)))v=pair(m[1]+' installments',m[1]+' kỳ');
+  else if((m=s.match(/^第\s*(\d+)\s*[～–-]\s*(\d+)\s*期(?:每期\s*(NT\$\s*[\d,]+))?$/)))v=pair('Installments '+m[1]+'–'+m[2]+(m[3]?' · '+m[3]+' each':''),'Kỳ '+m[1]+'–'+m[2]+(m[3]?' · '+m[3]+'/kỳ':''));
+  else if((m=s.match(/^第\s*(\d+)\s*期$/)))v=pair('Installment '+m[1],'Kỳ '+m[1]);
+  else if((m=s.match(/^前\s*(\d+)\s*期每月$/)))v=pair('Each of the first '+m[1]+' installments','Mỗi tháng trong '+m[1]+' kỳ đầu');
+  else if((m=s.match(/^(\d+)\s*個表列方案（非核貸結果）$/)))v=pair(m[1]+' listed plans (not loan approval)',m[1]+' gói trả góp theo bảng (không phải kết quả xét duyệt khoản vay)');
+  else if((m=s.match(/^(\d{4})\s*年$/)))v=m[1];
+  else if((m=s.match(/^第\s*([—\d]+)\s*\/\s*([—\d]+)\s*頁$/)))v=pair('Page '+m[1]+' / '+m[2],'Trang '+m[1]+' / '+m[2]);
+  else if((m=s.match(/^已載入\s*(\d+)\s*筆公開商品資料。資料為定期更新，非即時庫存。$/)))v=pair('Loaded '+m[1]+' public listings. Inventory updates periodically, not in real time.','Đã tải '+m[1]+' tin đăng. Dữ liệu cập nhật định kỳ, không theo thời gian thực.');
+  else if((m=s.match(/^目前沒有符合條件的(.+)。$/)))v=pair('No matching '+tr(m[1])+'.','Không có '+tr(m[1])+' phù hợp.');
+  else if((m=s.match(/^資料整理\s*(.+)$/)))v=pair('Data compiled '+m[1],'Tổng hợp '+m[1]);
+  else if((m=s.match(/^交車費\s+(.+)$/)))v=pair('Delivery fee '+m[1],'Phí giao xe '+m[1]);
+  else if((m=s.match(/^資料版本：(.+)$/)))v=pair('Payment table version: '+m[1],'Phiên bản bảng trả góp: '+m[1]);
+  else if((m=s.match(/^編號\s*(.+)$/)))v=m[1]==='未提供'?pair('Stock number: not provided','Mã xe: chưa cung cấp'):pair('Stock #'+tr(m[1]),'Mã xe '+tr(m[1]));
+  else if((m=s.match(/^約\s*(.+)\s*公里$/)))v=pair('Approx. '+m[1]+' km','Khoảng '+m[1]+' km');
+  else if((m=s.match(/^([\d,.]+)\s*公里$/)))v=m[1]+' km';
+  else if((m=s.match(/^查看第\s*(\d+)\s*張照片$/)))v=pair('View photo '+m[1],'Xem ảnh '+m[1]);
+  else if((m=s.match(/^(.+)\s+第\s*(\d+)\s*張照片$/)))v=pair(m[1]+' — photo '+m[2],m[1]+' — ảnh '+m[2]);
+  else if((m=s.match(/^(.+)\s+車輛照片$/)))v=pair(m[1]+' — vehicle photos',m[1]+' — ảnh xe');
+  else if((m=s.match(/^查看\s+(.+)$/)))v=pair('View '+m[1],'Xem '+m[1]);
+  else if((m=s.match(brands)))v=m[1];
+  else if((m=s.match(/^(.+?)(門市|店)$/))&&cities[m[1]])v=pair(cities[m[1]][0]+(m[1].includes('旗艦')?'':' store'),cities[m[1]][1].startsWith('Cửa hàng')?cities[m[1]][1]:'Cửa hàng '+cities[m[1]][1]);
+  else if(cities[s])v=cities[s][langIndex()];
+  else if((m=s.match(/^([🧮📜📌💰🏍️🎁✅]+)\s*(.+)$/u))) {const t=tr(m[2]); if(t!==m[2])v=m[1]+' '+t;}
+  if(v===undefined && s.includes(' · ')) {const pieces=s.split(' · '), translated=pieces.map(tr);if(translated.some((p,i)=>p!==pieces[i]))v=translated.join(' · ');}
+  if(v===undefined && s.includes('｜')) {const pieces=s.split('｜'), translated=pieces.map(tr);if(translated.some((p,i)=>p!==pieces[i]))v=translated.join(' · ');}
+  if(v===undefined && (m=s.match(/^([^：]+)：非表列金額；可查 (.+) 或 (.+)，不自動進位。$/))) {
+    const title=m[1].replace(/^(東元|裕富|長鴻)\s+(.+)$/,(x,c,p)=>tr(c)+' '+tr(p));
+    v=title+pair(': Loan amount not listed; try '+m[2]+' or '+m[3]+'. The calculator does not round the loan amount automatically.',': Số tiền vay không có trong bảng; có thể tra cứu '+m[2]+' hoặc '+m[3]+'. Công cụ không tự động làm tròn số tiền vay.');
+  }
+  if(v===undefined)return raw;
+  return raw.replace(raw.trim(),v);
+}
+function translateQuote(s){
+  if(lang==='zh-Hant')return s;
+  return String(s).split('\n').map(line=>{
+    let m=line.match(/^【(.+)】$/);if(m)return '【'+tr(m[1])+'】';
+    let pos=line.indexOf('：');if(pos<0)return tr(line);
+    let label=tr(line.slice(0,pos)),value=line.slice(pos+1);
+    const tail=value.match(/^(.*?)（(.+)）$/);
+    if(tail)value=tr(tail[1])+' ('+tr(tail[2])+')';
+    else value=tr(value);
+    return label+': '+value;
+  }).join('\n');
+}
+window.RenMotorI18n={translate:tr,translateQuote,get language(){return lang;}};
+const originalText=new WeakMap(),originalAttr=new WeakMap();
+const ignore='script,style,textarea,[data-ren-lang],[data-ren-original],[contenteditable="true"]';
+const attrs=['placeholder','aria-label','title','alt'];
+function localizeNode(n){
+  const p=n.parentElement;
+  if(!p||p.closest(ignore))return;
+  const current=n.nodeValue, stored=originalText.get(n);
+  const original=stored&&stored.last===current?stored.original:current;
+  let out=tr(original);
+  // Add word spacing around inline text fragments originally written without spaces in Chinese.
+  if(lang!=='zh-Hant' && out!==original && p.tagName!=='OPTION' && p.tagName!=='TITLE') {
+    const prev=n.previousSibling, next=n.nextSibling;
+    if(prev && /[\p{L}\p{N}]$/u.test((prev.textContent||'').trimEnd()) && /^[\p{L}\p{N}]/u.test(out))out=' '+out;
+    if(next && /[\p{L}\p{N}]$/u.test(out) && /^[\p{L}\p{N}]/u.test((next.textContent||'').trimStart()))out+=' ';
+  }
+  // Select values without explicit value attributes must stay in the source language.
+  if(p.tagName==='OPTION'&&!p.hasAttribute('value')&&out!==current)p.setAttribute('value',p.value);
+  if(out!==current)n.nodeValue=out;
+  if(out!==original||stored)originalText.set(n,{original,last:out});
+}
+function localizeAttrs(el){
+  if(el.closest(ignore))return;
+  let states=originalAttr.get(el);
+  if(!states){states={};originalAttr.set(el,states);}
+  for(const name of attrs){
+    if(!el.hasAttribute(name))continue;
+    const current=el.getAttribute(name),stored=states[name];
+    const original=stored&&stored.last===current?stored.original:current;
+    const out=tr(original);
+    if(out!==current)el.setAttribute(name,out);
+    if(out!==original||stored)states[name]={original,last:out};
+  }
+}
+let titleOriginal=document.title;
+function apply(){
+  document.documentElement.lang=lang;
+  document.title=tr(titleOriginal);
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  let node;while((node=walker.nextNode()))localizeNode(node);
+  document.body.querySelectorAll('[placeholder],[aria-label],[title],[alt]').forEach(localizeAttrs);
+  document.querySelectorAll('[data-ren-lang-button]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.renLangButton===lang)));
+}
+const star=(cx,cy,r,inner=r*.382)=>Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,d=i%2?inner:r;return (cx+Math.cos(a)*d).toFixed(2)+','+(cy+Math.sin(a)*d).toFixed(2);}).join(' ');
+function flag(id){
+  if(id==='zh-Hant'){
+    const rays=Array.from({length:24},(_,i)=>{const a=-Math.PI/2+i*Math.PI/12,r=i%2?4.7:8;return (15+Math.cos(a)*r).toFixed(2)+','+(10+Math.sin(a)*r).toFixed(2);}).join(' ');
+    return '<svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#fe0000"/><rect width="30" height="20" fill="#000095"/><polygon points="'+rays+'" fill="#fff"/><circle cx="15" cy="10" r="4.45" fill="#000095"/><circle cx="15" cy="10" r="3.9" fill="#fff"/></svg>';
+  }
+  if(id==='vi')return '<svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#da251d"/><polygon points="'+star(30,20,12)+'" fill="#ff0"/></svg>';
+  const stripes=Array.from({length:7},(_,i)=>'<rect y="'+(i*6.154).toFixed(3)+'" width="76" height="3.077" fill="#b31942"/>').join('');
+  const stars=Array.from({length:9},(_,i)=>Array.from({length:i%2?5:6},(_,j)=>'<polygon points="'+star((i%2?5.1:2.6)+j*4.8,2.1+i*2.12,1.15)+'" fill="#fff"/>').join('')).join('');
+  return '<svg viewBox="0 0 76 40" aria-hidden="true"><rect width="76" height="40" fill="#fff"/>'+stripes+'<rect width="30.4" height="21.54" fill="#0a3161"/>'+stars+'</svg>';
+}
+const root=document.getElementById('ren-language-root');
+if(root){
+  root.setAttribute('data-ren-lang','');
+  const choices=[['zh-Hant','繁體中文'],['en','English'],['vi','Tiếng Việt']];
+  const controls=document.createElement('div');controls.className='ren-language-switch';controls.setAttribute('role','group');controls.setAttribute('aria-label','Language / Ngôn ngữ / 語言');
+  for(const [id,label] of choices){
+    const b=document.createElement('button');b.type='button';b.dataset.renLangButton=id;b.lang=id;b.innerHTML=flag(id)+'<span>'+label+'</span>';
+    b.addEventListener('click',()=>{lang=id;try{localStorage.setItem(key,id);}catch{}apply();});controls.append(b);
+  }
+  root.append(controls);
+}
+apply();
+let queued=false;
+const observer=new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;apply();});});
+observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:attrs});
+window.addEventListener('storage',event=>{if(event.key===key&&['zh-Hant','en','vi'].includes(event.newValue)){lang=event.newValue;apply();}});
+})();
+},{once:true});</script>
+</body>
+</html>
+
