@@ -677,26 +677,56 @@ $('clearInventoryCategory').addEventListener('click', () => {
   setInventoryCategory('');
   button?.focus({ preventScroll: true });
 });
-const finderFold=$('fitFold');
+const filterDrawer=$('filterDrawer');
+let drawerSnapshot=null,drawerApplied=false,drawerReset=false;
 filterToggle.addEventListener('click',()=>{
-  finderFold.open=true;
-  filterToggle.setAttribute('aria-expanded','true');
-  $('quickFind').scrollIntoView({block:'start'});
+  if(filterDrawer.open)return;
+  drawerSnapshot={inputs:readFilters(),purpose:finderPurpose,budget:finderBudget,band:riderFit.band,group:fitGroup,advanced:$('finderAdvanced').open};
+  drawerApplied=false;drawerReset=false;
+  $('finderDrawerMount').append(filterForm);
+  filterForm.setAttribute('aria-labelledby','filterTitle');
+  $('finderAdvanced').open=true;
+  $('finderSmart').open=false;
+  filterDrawer.showModal();filterToggle.setAttribute('aria-expanded','true');
   $('search').focus({preventScroll:true});
 });
-finderFold.addEventListener('toggle',()=>filterToggle.setAttribute('aria-expanded',String(finderFold.open)));
+$('closeFilters').addEventListener('click',()=>filterDrawer.close());
+filterDrawer.addEventListener('click',event=>{
+  if(event.target===filterDrawer&&event.clientX<filterDrawer.getBoundingClientRect().left)filterDrawer.close();
+});
+filterDrawer.addEventListener('close',()=>{
+  if(!drawerSnapshot)return;
+  const saved=drawerSnapshot,applied=drawerApplied;
+  drawerSnapshot=null;drawerApplied=false;drawerReset=false;
+  finderRequest++;finderCatalogStatus='';paintFinderStatus();
+  $('finderFormHome').append(filterForm);
+  filterForm.setAttribute('aria-labelledby','fitFoldTitle');
+  $('finderAdvanced').open=saved.advanced;
+  $('finderSmart').open=true;
+  filterToggle.setAttribute('aria-expanded','false');
+  if(!applied){
+    for(const id of filterIds)$(id).value=saved.inputs[id];
+    finderPurpose=saved.purpose;finderBudget=saved.budget;riderFit.band=saved.band;fitGroup=saved.group;
+  }
+  if(inventoryReady)render(applied);else paintFinderChoices();
+  if(applied)$('inventory').scrollIntoView();else filterToggle.focus({preventScroll:true});
+});
 function paintAdvancedLabel(){
   const lang=document.documentElement.lang.split('-')[0];
   $('finderAdvancedLabel').textContent={en:'Advanced filters',vi:'Bộ lọc nâng cao'}[lang]||'進階篩選';
+  $('finderSmartLabel').textContent={en:'Smart finder (advanced options)',vi:'Chọn xe thông minh (tùy chọn nâng cao)'}[lang]||'智慧選車（進階條件）';
 }
 new MutationObserver(paintAdvancedLabel).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 paintAdvancedLabel();
 filterForm.addEventListener('submit', event => {
   event.preventDefault();
+  if(finderCatalogStatus==='loading')return;
   activeFilters=readFilters();
+  if(drawerReset)offersOnly=false;
   for(const [kind,id] of [['brand','brandFilter'],['category','categoryFilter'],['warranty','warrantyFilter']])RenMotorOpsTracking.choice(kind,activeFilters[id]);
   if(activeFilters.search)RenMotorOpsTracking.choice('search','used');
   trackFinder('finder_results_view',{purpose:finderPurpose||'all',budget:finderBudget||'all'});
+  if(filterDrawer.open){drawerApplied=true;filterDrawer.close();return;}
   if(inventoryReady)render(true);
   $('inventory').scrollIntoView();
 });
@@ -827,16 +857,23 @@ function paintFinderStatus(){
   const lang=document.documentElement.lang.split('-')[0];
   const words={zh:['正在讀取車系用途…','暫時無法讀取車系用途，仍可依預算找車，或稍後再試。'],en:['Loading riding uses…','Riding uses are temporarily unavailable. You can still shop by budget or try again.'],vi:['Đang tải nhu cầu sử dụng…','Chưa tải được nhu cầu sử dụng. Bạn vẫn có thể chọn theo ngân sách hoặc thử lại.']};
   const el=$('finderCatalogStatus');el.hidden=!finderCatalogStatus;
+  for(const button of filterForm.querySelectorAll('button[type=submit]'))button.disabled=finderCatalogStatus==='loading';
   el.textContent=finderCatalogStatus?(words[lang]||words.zh)[finderCatalogStatus==='loading'?0:1]:'';
 }
 new MutationObserver(paintFinderStatus).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 function finderMessage(){
   return ['您好，我從阿人車庫智慧選車找到車款，想請教選車建議。','主要用途：'+(homeAdvicePurposes[finderPurpose]||'不限用途'),'購車預算：'+(finderBudgetNames[finderBudget]||'不限預算'),...(riderFit.band?['身高：'+fitBandLabels[riderFit.band]]:[]),'來源：阿人車庫-業務阿人介紹'].join('\n');
 }
-function updateFinder(count){
+function paintFinderChoices(){
   for(const [attr,key] of [['purpose',finderPurpose],['budget',finderBudget],['height-band',riderFit.band]]){
-    for(const button of $('quickFind').querySelectorAll('[data-'+attr+']'))button.setAttribute('aria-pressed',String(button.getAttribute('data-'+attr)===key));
+    for(const button of filterForm.querySelectorAll('[data-'+attr+']'))button.setAttribute('aria-pressed',String(button.getAttribute('data-'+attr)===key));
   }
+}
+function onFinderChoice(){
+  if(filterDrawer.open||!inventoryReady)paintFinderChoices();else render(true);
+}
+function updateFinder(count){
+  paintFinderChoices();
   $('previewSelectedPurpose').textContent=homeAdvicePurposes[finderPurpose]||'不限用途';
   $('previewSelectedBudget').textContent=finderBudgetNames[finderBudget]||'不限預算';
   $('previewMatchesCount').textContent=count;
@@ -859,14 +896,14 @@ async function chooseFinderPurpose(key){
   }
   finderCatalogStatus='';paintFinderStatus();finderPurpose=key;fitGroup='all';
   trackFinder('finder_purpose_select',{purpose:key||'all'});
-  if(inventoryReady)render(true);
+  onFinderChoice();
 }
 for(const button of $('quickFind').querySelectorAll('[data-purpose]'))button.addEventListener('click',()=>chooseFinderPurpose(button.dataset.purpose));
 for(const button of $('quickFind').querySelectorAll('[data-budget]'))button.addEventListener('click',()=>{
-  finderBudget=button.dataset.budget;fitGroup='all';trackFinder('finder_budget_select',{budget:finderBudget||'all'});if(inventoryReady)render(true);
+  finderBudget=button.dataset.budget;fitGroup='all';trackFinder('finder_budget_select',{budget:finderBudget||'all'});onFinderChoice();
 });
 for(const button of $('quickFind').querySelectorAll('[data-height-band]'))button.addEventListener('click',()=>{
-  riderFit.band=button.dataset.heightBand;fitGroup='all';if(inventoryReady)render(true);
+  riderFit.band=button.dataset.heightBand;fitGroup='all';onFinderChoice();
 });
 for(const button of $('quickFind').querySelectorAll('[data-fit-group]'))button.addEventListener('click',()=>{
   fitGroup=button.dataset.fitGroup;if(inventoryReady)render(true);$('inventory').scrollIntoView();
@@ -876,7 +913,10 @@ function clearFinder(scroll){
   if(inventoryReady)render(true);
   if(scroll)$('inventory').scrollIntoView();
 }
-$('previewReset').addEventListener('click',()=>clearFinder(false));
+$('previewReset').addEventListener('click',()=>{
+  if(filterDrawer.open){drawerReset=true;resetFinderState();filterForm.reset();paintFinderChoices();return;}
+  clearFinder(false);
+});
 $('previewClearAll').addEventListener('click',()=>clearFinder(true));
 $('previewRelaxBudget').addEventListener('click',()=>{finderBudget='';fitGroup='all';if(inventoryReady)render(true);});
 $('previewLine').addEventListener('click',event=>{

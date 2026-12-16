@@ -269,3 +269,24 @@
   .ren-home-header .ren-social-links .nav-icon{display:flex;justify-content:flex-start;align-items:center;padding-inline:0;width:30px;height:30px}
   .ren-home-header .ren-social-links :is(.ig-icon,.threads-icon){width:19px;height:19px}
 }
+
+/* The search drawer borrows the homepage's single form while open. */
+#finderFormHome #finderSmart>summary{display:none}
+#filterDrawer #filterForm{display:flex;flex-direction:column;gap:12px;padding:8px 0 0}
+#filterDrawer .finder-keyword{order:1;margin:0}
+#filterDrawer #finderAdvanced{order:2;margin:0;border:0;padding:0;background:none}
+#filterDrawer #finderAdvanced>summary{display:none}
+#filterDrawer #finderSmart{order:3}
+#filterDrawer .preview-finder-actions{order:4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#filterDrawer #previewLine{grid-column:1/-1}
+#filterDrawer .drawer-smart-options{background:#111810;border:1px solid #405736;border-radius:10px;padding:0 10px}
+#filterDrawer .drawer-smart-options>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;cursor:pointer;color:#e4ff8b;font-size:14px;list-style:none}
+#filterDrawer .drawer-smart-options>summary::-webkit-details-marker{display:none}
+#filterDrawer .drawer-smart-options>summary::after{content:'⌄';font-size:16px}
+#filterDrawer .drawer-smart-options[open]>summary::after{transform:rotate(180deg)}
+#filterDrawer .drawer-smart-options[open]{padding-bottom:12px}
+#filterDrawer .preview-steps{grid-template-columns:1fr;gap:12px;margin:10px 0}
+#filterDrawer .preview-options button{font-size:12px;padding:7px 9px;min-height:36px}
+#filterDrawer .fit-groups{display:none!important}
+#filterDrawer .filter-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#filterDrawer .field select{width:100%}
