@@ -32,3 +32,47 @@
   .ren-home-preview-header .ren-language-switch button{gap:4px;padding-inline:5px;font-size:11px}
   .ren-home-preview-header .nav-actions :is(#homeMenuToggle,#openFilters,#garageNav){width:34px;min-width:34px;padding-inline:0}
 }
+
+/* Preview routes must reuse the same approved rail controller. Loading the
+   old home-rails.js on the companion home restores continuous mobile motion. */
+.ren-home-approved-rails .hp-photo.is-square-crop .hp-subject{
+  width:100%;height:100%;object-fit:cover
+}
+@media(min-width:641px) and (max-width:650px){
+  :is(.ren-home-approved-rails,.homepage-preview .fit-shared-rails) .hp-track{--rail-gap:8px}
+  :is(.ren-home-approved-rails,.homepage-preview .fit-shared-rails) .hp-track>.hp-card{
+    flex-basis:calc((100% - 16px)/3);width:calc((100% - 16px)/3)
+  }
+}
+@media(min-width:851px){
+  .ren-home-approved-rails .hp-track{scroll-snap-type:none}
+  .ren-home-approved-rails .hp-track>.hp-card{
+    flex-basis:clamp(171px,17vw,230px);width:clamp(171px,17vw,230px)
+  }
+}
+
+/* Keep actions on one baseline in both previews. Put the counter in flow
+   so it cannot float over the icons or outside the button. */
+:is(.ren-home-preview-header,.homepage-preview header) .nav-actions :is(#openFilters,#garageNav){
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  width:auto;min-width:40px;height:40px;min-height:40px;margin-inline:0;padding-inline:7px;
+  white-space:nowrap;line-height:1
+}
+:is(.ren-home-preview-header,.homepage-preview header) .nav-actions .ren-action-icon{
+  display:block;width:20px;height:20px;flex:0 0 20px
+}
+:is(.ren-home-preview-header,.homepage-preview header) .nav-actions .ren-nav-label{
+  display:block;font-size:12px;line-height:1.2
+}
+:is(.ren-home-preview-header,.homepage-preview header) #garageNavCount{
+  position:static;min-width:16px;height:16px;line-height:1;flex:none
+}
+@media(max-width:650px){
+  :is(.ren-home-preview-header,.homepage-preview header) .nav-actions #openFilters .ren-nav-label{display:none}
+  :is(.ren-home-preview-header,.homepage-preview header) .nav-actions :is(#openFilters,#garageNav){
+    min-width:34px;height:44px;min-height:44px;padding-inline:4px;gap:3px
+  }
+}
+@media(max-width:365px){
+  :is(.ren-home-preview-header,.homepage-preview header) .nav-actions #garageNav .ren-nav-label{font-size:10px}
+}
