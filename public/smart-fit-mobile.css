@@ -1,0 +1,4 @@
+.fit-shared-rails{margin-top:1.25rem;margin-bottom:1.25rem}
+#hp-featured{scroll-margin-top:6rem}
+.fit-shared-rails .hp-track{touch-action:pan-x pan-y pinch-zoom}
+@media(max-width:600px){.fit-shared-rails .hp-head{flex-wrap:wrap;gap:8px}.fit-shared-rails .hp-track>.hp-card{flex-basis:min(78%,300px);width:min(78%,300px)}}
