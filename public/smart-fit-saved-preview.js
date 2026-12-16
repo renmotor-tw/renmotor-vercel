@@ -551,13 +551,13 @@ function showVehicleDetail(b, opener = document.activeElement) {
     ${b.sourceUpdatedAt === b.sourcePublishedAt ? '' : vehicleDateCell('官方更新時間', b.sourceUpdatedAt)}
   </div>
   ${knowledgeDetail(b)}
+  </div>
   <section class="vehicle-contact" aria-labelledby="vehicleContactTitle">
     <h3 id="vehicleContactTitle">看中這台車了嗎？</h3>
     <p>透過阿人車庫找到喜歡的車款後，歡迎使用貳輪嶼官方 LINE 進行諮詢，我們將協助您確認車輛資訊、安排賞車及後續購車事宜。</p>
     <button class="line-btn line-action" id="openVehicleLineDialog" type="button" aria-haspopup="dialog" aria-controls="vehicleLineDialog">透過貳輪嶼官方 LINE 詢問</button>
     <p class="vehicle-contact-note">※ 點擊後將導向貳輪嶼全公司官方 LINE，建議提供車輛名稱或截圖，並告知客服『從阿人車庫 RenMotor_ 看到此車』。</p>
-  </section>
-</div>`;
+  </section>`;
   modal.classList.add('open');
   setupGallery(photos, b.model);
   setupVehiclePreviewTriggers();

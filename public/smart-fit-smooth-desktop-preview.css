@@ -23,3 +23,15 @@
 .services-preview-trigger .services-trigger-icon{flex:none}
 .services-preview-list{margin:0;padding:0;list-style:none}
 .services-preview-list li+li{margin-top:5px}
+
+/* Desktop puts the existing inquiry card directly beneath the photo column.
+   On narrow screens the DOM stays in photo–details–inquiry order. */
+@media (min-width:691px){
+  #modalContent{grid-template-rows:max-content minmax(0,1fr)}
+  #modalContent>.vehicle-gallery{grid-area:1 / 1}
+  #modalContent>.modal-info{grid-area:1 / 2 / span 2 / 3}
+  #modalContent>.vehicle-contact{grid-area:2 / 1;align-self:start;margin:0 16px 16px;min-width:0}
+}
+@media (max-width:690px){
+  #modalContent>.vehicle-contact{margin:2px 16px 16px;min-width:0}
+}
