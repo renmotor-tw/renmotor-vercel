@@ -29,7 +29,8 @@ const PAGE_SIZE = 50;
 const VEHICLE_HASH_PREFIX = '#vehicle/';
 let bikes = [];
 let previewPurpose='',previewBudget='';
-let riderFit={height:0,inseam:0,preference:''};
+let riderFit={band:'',preference:''};
+const fitBandLabels={"":"不限身高","le150":"150 cm 以下","151-155":"151–155 cm","156-160":"156–160 cm","161-165":"161–165 cm","166-170":"166–170 cm","171-175":"171–175 cm","176-180":"176–180 cm","ge181":"181 cm 以上"},fitPreferenceLabels={"":"不限","flat":"希望雙腳平踩","slight":"可接受微踮腳","light":"輕巧好牽","space":"腿部空間寬敞"};
 const previewPurposeNames={commute:'日常通勤',sport:'運動操控',tour:'舒適跑旅',two:'雙載實用',manual:'街車／仿賽'};
 const previewBudgetNames={under:'未滿 3 萬','30to40':'3–4 萬','40to50':'4–5 萬','50to60':'5–6 萬','60to80':'6–8 萬',high:'8 萬以上'};
 const previewBudgetRanges={under:[0,30000],'30to40':[30000,40000],'40to50':[40000,50000],'50to60':[50000,60000],'60to80':[60000,80000],high:[80000,Infinity]};
@@ -39,13 +40,12 @@ async function loadKnowledge(){
  try{const r=await fetch('./vehicle-knowledge/catalog.json',{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);knowledgeIndex=RenMotorKnowledge.build(await r.json())}catch(error){console.warn('Knowledge catalog unavailable',error)}
 }
 function purposeScores(b){return knowledgeIndex?knowledgeIndex.score(b):{}}
-function fitActive(){return Boolean(riderFit.height||riderFit.inseam||riderFit.preference)}
-function readFit(){const val=(id,min,max)=>{const n=Number($(id).value);return Number.isFinite(n)&&n>=min&&n<=max?n:0};riderFit={height:val('fitHeight',130,210),inseam:val('fitInseam',45,110),preference:$('fitPreference').value};}
-function resetFit(){riderFit={height:0,inseam:0,preference:''};for(const id of ['fitHeight','fitInseam','fitPreference'])$(id).value=''}
-function fitAssessment(b){return RenRiderFit.assess(b,riderFit)}
-function fitBadge(b){if(!fitActive())return '';const a=fitAssessment(b);return '<div class="fit-badge">'+(a.near?escapeHTML('相近試坐樣本：'+RenRiderFit.names[a.near.p.outcome]):a.available.length?'有車型試坐參考，尚無相近身形樣本':'落腳資料待查證')+'</div>'}
-function fitDetail(b){const a=fitAssessment(b);const show=a.available.map(r=>'<div class="fit-reference"><strong>'+escapeHTML(r.name)+' · '+r.testYear+' 年測試</strong><p>參考座高：'+r.seatMm+' mm</p>'+r.points.map(p=>'<p>'+escapeHTML((p.inseamMm?'跨高 '+(p.inseamMm/10)+' cm':'身高 '+p.heightCm+' cm')+'：'+RenRiderFit.names[p.outcome])+'</p>').join('')+'<a href="'+escapeHTML(r.source)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(r.sourceTitle)+'</a></div>').join('');
- return '<section class="vehicle-knowledge fit-detail"><h3>📏 身高與落腳參考</h3><p>男女皆可評估，依個人身形及實車判斷。</p>'+(a.near?'<p class="knowledge-warning">相近試坐樣本：'+escapeHTML(RenRiderFit.names[a.near.p.outcome])+'（非你的落腳結果）</p>':'')+(show||'<p>目前沒有可確認的試坐資料，建議到店試坐。</p>')+'<p class="knowledge-disclaimer">以上為個別試坐者紀錄，座墊寬度、鞋子、懸吊與車況都會影響落腳。不得視為適合或不適合的安全保證。</p></section>'}
+function fitActive(){return Boolean(riderFit.band||riderFit.preference)}
+function readFit(){}
+function resetFit(){riderFit={band:'',preference:''}}
+function fitAssessment(b){return RenRiderFit.assessBand(b,riderFit)}
+function fitSummary(b){const a=fitAssessment(b);if(!riderFit.band||!a.outcome)return '';return a.outcome==='flat'?'相近身高樣本可平踩，建議試坐':a.outcome==='slight'?'相近身高樣本微踮腳，建議試坐':a.outcome==='tip'?'相近身高樣本需踮腳，建議試坐':a.outcome==='difficult'?'相近身高樣本落腳較吃力，建議試坐':'相近身高樣本可著地，建議試坐'}
+function fitBadge(b){const text=fitSummary(b);return text?'<div class="fit-badge">'+escapeHTML(text)+'</div>':''}
 function knowledgeBadge(b){
  if(!previewPurpose||!knowledgeIndex)return '';
  const r=knowledgeIndex.recommendation(b,previewPurpose);
@@ -55,16 +55,17 @@ function knowledgeBadge(b){
  return '<div class="preview-match-badge">'+label+' · '+escapeHTML(previewPurposeNames[previewPurpose])+' · '+source+'</div>';
 }
 function knowledgeDetail(b){
- if(!knowledgeIndex)return '';
- const {family,reference,exact}=knowledgeIndex.research(b);
- if(!family)return '<section class="vehicle-knowledge"><h3>🧠 車型知識庫</h3><p>此車系尚待辨識，請以門市提供的實車資訊為準。</p></section>';
- const labels={cc:'排氣量',seatMm:'座高',weight:'重量',tankL:'油箱容量',storageL:'車廂容量'},units={cc:' cc',seatMm:' mm',tankL:' L',storageL:' L'};
- const purposes=Object.keys(previewPurposeNames).map(p=>[p,knowledgeIndex.recommendation(b,p)]).filter(([,r])=>r.level>0);
- const purpose=purposes.map(([p,r])=>'<span class="knowledge-chip">'+escapeHTML(previewPurposeNames[p])+' · '+(r.level===3?'主要推薦':r.level===2?'亦適合':'可列入考慮')+(r.status==='reference'?' · 有年式參考':' · 暫定')+'</span>').join('');
- const reason=exact?purposes.filter(([,r])=>r.status==='reference'&&r.reason).map(([p,r])=>'<li><strong>'+escapeHTML(previewPurposeNames[p])+'：</strong>'+escapeHTML(r.reason)+'</li>').join(''):'';
- const spec=reference?Object.entries(reference.specs||{}).filter(([k])=>labels[k]).map(([k,v])=>'<div><small>'+labels[k]+'</small><strong>'+escapeHTML(String(v)+(units[k]||''))+'</strong></div>').join(''):'';
- const links=reference?reference.sources.filter(s=>/^https:\/\//.test(s.url)).map(s=>'<li><a href="'+escapeHTML(s.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(s.title)+'</a> <small>（'+(s.type==='manufacturer'?'原廠':s.type==='owner_experience'?'車主個人心得':'媒體試乘／報導')+'）</small></li>').join(''):'';
- return '<section class="vehicle-knowledge"><h3>🧠 車型知識庫</h3><p class="knowledge-family">'+escapeHTML(family.brand+' '+family.name)+'</p><div class="knowledge-chips">'+purpose+'</div>'+(reason?'<ul class="knowledge-reasons">'+reason+'</ul>':'')+(reference?'<details><summary>查看車系參考資料與來源</summary><p class="knowledge-warning">'+(exact?'名稱及年份符合參考範圍，仍非實車規格確認。':'尚未確認與本車同一版本；以下僅供比較，不是本車規格。')+'</p><h4>'+escapeHTML(reference.label)+'</h4><div class="knowledge-specs">'+spec+'</div><p>'+escapeHTML(reference.caution)+'</p><ul class="knowledge-sources">'+links+'</ul><small>資料查閱：'+escapeHTML(reference.reviewedAt)+'</small></details>':'<p>車系用途為暫定建議，規格及推薦理由仍待研究。</p>')+'<p class="knowledge-disclaimer">選車建議非品質排名；配備、改裝、車況及實際騎乘感受以實車為準。</p></section>';
+ const info=knowledgeIndex?knowledgeIndex.research(b):{family:null,exact:null},family=info.family,exact=info.exact;
+ const purposes=family?Object.keys(previewPurposeNames).map(p=>[p,knowledgeIndex.recommendation(b,p)]).filter(([,r])=>r.level>0).sort((a,b)=>b[1].level-a[1].level):[];
+ const chips=purposes.map(([p])=>'<span class="knowledge-chip">'+escapeHTML(previewPurposeNames[p])+'</span>').join('');
+ const reasons=exact?purposes.filter(([,r])=>r.status==='reference'&&r.reason).slice(0,2).map(([,r])=>'<li>'+escapeHTML(r.reason)+'</li>').join(''):'';
+ const fit=fitAssessment(b),sameSeats=[...new Set(fit.available.filter(r=>r.testYear===Number(b.year)&&Number.isFinite(r.seatMm)).map(r=>r.seatMm))];
+ const exactSeat=exact?.specs?.seatMm;
+ const allSeats=[...new Set([...sameSeats,...(Number.isFinite(exactSeat)?[exactSeat]:[])])];
+ const seat=allSeats.length===1?allSeats[0]:null;
+ const summary=fitSummary(b);
+ const fitText=summary||((riderFit.band||riderFit.preference)?'建議到店試坐確認落腳及操控感受。':'依個人身形評估，歡迎到店試坐。');
+ return '<section class="vehicle-knowledge compact-advice"><h3>💡 阿人選車建議</h3>'+(chips?'<div class="advice-label">適合用途（車系參考）</div><div class="knowledge-chips">'+chips+'</div>':'<p>歡迎洽詢適合的騎乘用途。</p>')+(reasons?'<div class="advice-label">選車重點</div><ul class="knowledge-reasons">'+reasons+'</ul>':'')+'<div class="advice-fit"><div class="advice-label">📏 身形適配</div>'+(seat?'<p>參考座高：'+seat+' mm</p>':'')+'<p>'+escapeHTML(fitText)+'</p><p>男女皆可，依個人身形評估。</p></div><p class="knowledge-disclaimer">車系建議與參考規格不代表實車配備；落腳及操控因人而異，請現場試坐確認。</p></section>';
 }
 function purposeTags(b){return Object.keys(purposeScores(b))}
 function purposeScore(b,purpose){return purposeScores(b)[purpose]||0}
@@ -323,7 +324,7 @@ function render(reset=false) {
   $('cards').querySelectorAll('.bike-card').forEach(el=>{el.addEventListener('click',()=>openDetail(el.dataset.id));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetail(el.dataset.id)}})});
   renderPages(totalPages,result.length);
   previewUpdate(result.length);
-  $('fitStatus').textContent=fitActive()?'相近且同測試年參考：'+result.filter(b=>fitAssessment(b).scoped).length+' 台；其餘車款仍保留，請實車確認。':'';
+  $('fitStatus').textContent=fitActive()?(riderFit.preference==='light'||riderFit.preference==='space'?'已選擇騎乘偏好；目前資料不足以排序，請洽詢試坐。':result.some(b=>fitAssessment(b).scoped)?'有相近身高試坐資料的車款優先參考，其餘車款仍可瀏覽。':'目前沒有相近身高試坐資料；不排除任何車款，建議到店試坐。'):'';
 }
 function renderPages(total,count) {
   const holder=$('pagination');holder.replaceChildren();if(count<=PAGE_SIZE)return;
@@ -543,7 +544,6 @@ function showVehicleDetail(b, opener = document.activeElement) {
     ${b.sourceUpdatedAt === b.sourcePublishedAt ? '' : vehicleDateCell('官方更新時間', b.sourceUpdatedAt)}
   </div>
   ${knowledgeDetail(b)}
-  ${fitDetail(b)}
   <section class="vehicle-contact" aria-labelledby="vehicleContactTitle">
     <h3 id="vehicleContactTitle">看中這台車了嗎？</h3>
     <p>透過阿人車庫找到喜歡的車款後，歡迎使用貳輪嶼官方 LINE 進行諮詢，我們將協助您確認車輛資訊、安排賞車及後續購車事宜。</p>
@@ -795,16 +795,18 @@ function previewTrack(event,params={}){
 }
 function previewMessage(){
  const purpose=previewPurposeNames[previewPurpose]||'尚未決定',budget=previewBudgetNames[previewBudget]||'尚未決定';
- return ['您好，我是從阿人車庫的智慧選車看到車款，想請教選車建議。','主要用途：'+purpose,'購車預算：'+budget,...(activeFilters.search?['搜尋車款：'+activeFilters.search]:[]),...(activeFilters.storeFilter?['希望門市：'+activeFilters.storeFilter]:[]),'來源：阿人車庫-業務阿人介紹'].join('\n');
+ return ['您好，我是從阿人車庫的智慧選車看到車款，想請教選車建議。','主要用途：'+purpose,'購車預算：'+budget,...(riderFit.band?['身高：'+fitBandLabels[riderFit.band]]:[]),...(riderFit.preference?['騎乘偏好：'+fitPreferenceLabels[riderFit.preference]]:[]),...(activeFilters.search?['搜尋車款：'+activeFilters.search]:[]),...(activeFilters.storeFilter?['希望門市：'+activeFilters.storeFilter]:[]),'來源：阿人車庫-業務阿人介紹'].join('\n');
 }
 function previewUpdate(n){
  for(const b of document.querySelectorAll('[data-purpose]'))b.setAttribute('aria-pressed',String(b.dataset.purpose===previewPurpose));
  for(const b of document.querySelectorAll('[data-budget]'))b.setAttribute('aria-pressed',String(b.dataset.budget===previewBudget));
+ for(const b of document.querySelectorAll('[data-height-band]'))b.setAttribute('aria-pressed',String(b.dataset.heightBand===riderFit.band));
+ for(const b of document.querySelectorAll('[data-ride-fit]'))b.setAttribute('aria-pressed',String(b.dataset.rideFit===riderFit.preference));
  $('previewSelectedPurpose').textContent=previewPurposeNames[previewPurpose]||'不限用途';
  $('previewSelectedBudget').textContent=previewBudgetNames[previewBudget]||'不限預算';
  if(typeof n==='number')$('previewMatchesCount').textContent=n;
  $('previewNoResults').hidden=!(inventoryReady&&Number($('previewMatchesCount').textContent)===0);
- const labels=[previewPurposeNames[previewPurpose],previewBudgetNames[previewBudget],...(riderFit.height?['身高 '+riderFit.height+' cm']:[]),...(riderFit.inseam?['跨高 '+riderFit.inseam+' cm']:[]),...(riderFit.preference?[riderFit.preference==='flat'?'希望雙腳平踩':'可接受雙腳微踮']:[]),activeFilters.search,activeFilters.storeFilter,activeFilters.brandFilter,activeFilters.categoryFilter&&$('categoryFilter').querySelector('option[value="'+CSS.escape(activeFilters.categoryFilter)+'"]')?.textContent,activeFilters.warrantyFilter&&inventoryCategoryCopy[activeFilters.warrantyFilter]?.title,offersOnly?'優惠車款':''].filter(Boolean);
+ const labels=[previewPurposeNames[previewPurpose],previewBudgetNames[previewBudget],...(riderFit.band?[fitBandLabels[riderFit.band]]:[]),...(riderFit.preference?[fitPreferenceLabels[riderFit.preference]]:[]),activeFilters.search,activeFilters.storeFilter,activeFilters.brandFilter,activeFilters.categoryFilter&&$('categoryFilter').querySelector('option[value="'+CSS.escape(activeFilters.categoryFilter)+'"]')?.textContent,activeFilters.warrantyFilter&&inventoryCategoryCopy[activeFilters.warrantyFilter]?.title,offersOnly?'優惠車款':''].filter(Boolean);
  const hasFilters=Boolean(previewPurpose||previewBudget||fitActive()||offersOnly||filterIds.some(id=>activeFilters[id]!==defaultFilters[id]));
  filterToggle.classList.toggle('has-filters',hasFilters);
  filterToggle.setAttribute('aria-label',hasFilters?'篩選車款，已套用條件':'篩選車款');
@@ -891,7 +893,8 @@ for(const b of document.querySelectorAll('[data-purpose]'))b.addEventListener('c
 for(const b of document.querySelectorAll('[data-budget]'))b.addEventListener('click',()=>{previewBudget=b.dataset.budget;previewTrack('finder_budget_select',{budget:previewBudget||'all'});render(true)});
 $('previewApply').onclick=()=>{readFit();previewTrack('finder_results_view',{purpose:previewPurpose||'all',budget:previewBudget||'all'});render(true);$('inventory').scrollIntoView()};
 function previewResetAll(scroll=true){previewPurpose='';previewBudget='';resetFit();filterForm.reset();activeFilters=readFilters();offersOnly=false;if(scroll)refreshInventory();else render(true)}
-for(const id of ['fitHeight','fitInseam','fitPreference'])$(id).addEventListener('change',()=>{readFit();render(true)});
+for(const b of document.querySelectorAll('[data-height-band]'))b.onclick=()=>{riderFit.band=b.dataset.heightBand;render(true)};
+for(const b of document.querySelectorAll('[data-ride-fit]'))b.onclick=()=>{riderFit.preference=b.dataset.rideFit;render(true)};
 $('previewReset').onclick=()=>previewResetAll(false);
 $('previewClearAll').onclick=()=>previewResetAll();
 $('previewBrowseAll').onclick=()=>previewResetAll(false);
