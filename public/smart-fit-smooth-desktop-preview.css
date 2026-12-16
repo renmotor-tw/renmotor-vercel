@@ -1,0 +1,9 @@
+@media (min-width:851px){
+ .homepage-preview .fit-shared-rails .hp-track{scroll-snap-type:none}
+}
+@media (min-width:971px){
+ .homepage-preview #contact .hp-footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) minmax(0,1fr);align-items:center}
+ .homepage-preview #contact .hp-footer-grid>.hp-footer-about{justify-self:center;width:100%;max-width:52ch;text-align:center}
+ .homepage-preview #contact .hp-footer-grid>.line-contact{grid-template-columns:minmax(0,1fr) 112px;align-items:center;gap:12px}
+ .homepage-preview #contact .hp-footer-grid .line-contact .line-qr{width:112px;height:112px;max-width:none;justify-self:end}
+}
