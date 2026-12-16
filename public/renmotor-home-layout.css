@@ -300,28 +300,29 @@
 /* The Find button stays white; keep the shared keyboard focus outline. */
 .ren-home-header .nav-actions #openFilters{color:var(--text,#f4f4f4)}
 
-/* Desktop Chinese gift card: reserve room for the full title. Cash and other locales keep their layouts. */
+/* Match both desktop Chinese cards' original icon, title and action columns. */
 @media(min-width:851px){
-  html:lang(zh) #purchaseCampaign-box{container:ren-gift / inline-size}
+  html:lang(zh) :is(#purchaseCampaign,#purchaseCampaign-box){container:ren-gift / inline-size}
   html:lang(zh) #purchaseCampaign-box>.purchase-banner{
-    grid-template-columns:auto minmax(max-content,1fr) auto auto;
-    column-gap:clamp(10px,2.2cqw,18px);
-    padding-inline:clamp(13px,3cqw,24px)
+    grid-template-columns:auto minmax(max-content,1fr) auto auto
   }
   html:lang(zh) #purchaseCampaign-box .purchase-banner-copy>strong{white-space:nowrap}
-  html:lang(zh) #purchaseCampaign-box .purchase-banner-action{padding-inline-start:clamp(10px,2cqw,18px)}
+  html:lang(zh) #purchaseCampaign-box .purchase-banner-amount>strong{
+    font-size:clamp(15px,calc((100cqw - 480px) / 8.2),24px)
+  }
   @container ren-gift (max-width:629px){
-    html:lang(zh) #purchaseCampaign-box>.purchase-banner{
+    html:lang(zh) :is(#purchaseCampaign,#purchaseCampaign-box)>.purchase-banner{
       grid-template-columns:auto minmax(0,1fr) auto;
       grid-template-areas:"icon copy action" "icon benefit action";
       row-gap:5px
     }
-    html:lang(zh) #purchaseCampaign-box .purchase-ticket-icon{grid-area:icon;width:42px;height:42px}
-    html:lang(zh) #purchaseCampaign-box .purchase-banner-copy{grid-area:copy}
-    html:lang(zh) #purchaseCampaign-box .purchase-banner-copy>strong{font-size:clamp(15px,4cqw,22px)}
-    html:lang(zh) #purchaseCampaign-box .purchase-banner-amount{grid-area:benefit;min-width:0;white-space:normal}
-    html:lang(zh) #purchaseCampaign-box .purchase-banner-amount>strong{font-size:clamp(15px,4.25cqw,23px);line-height:1.15}
-    html:lang(zh) #purchaseCampaign-box .purchase-banner-action{grid-area:action;gap:7px}
-    html:lang(zh) #purchaseCampaign-box .purchase-banner-arrow{width:27px;height:27px}
+    html:lang(zh) :is(#purchaseCampaign,#purchaseCampaign-box) .purchase-ticket-icon{grid-area:icon}
+    html:lang(zh) :is(#purchaseCampaign,#purchaseCampaign-box) .purchase-banner-copy{grid-area:copy}
+    html:lang(zh) :is(#purchaseCampaign,#purchaseCampaign-box) .purchase-banner-copy>strong{font-size:clamp(13px,4cqw,22px)}
+    html:lang(zh) :is(#purchaseCampaign,#purchaseCampaign-box) .purchase-banner-amount{grid-area:benefit;min-width:0;white-space:normal}
+    html:lang(zh) :is(#purchaseCampaign,#purchaseCampaign-box) .purchase-banner-amount>strong{font-size:clamp(13px,3.9cqw,23px);line-height:1.15;overflow-wrap:anywhere}
+    html:lang(zh) :is(#purchaseCampaign,#purchaseCampaign-box) .purchase-banner-action{grid-area:action}
+    html:lang(zh) #purchaseCampaign .purchase-banner-amount>strong{font-size:clamp(20px,6.3cqw,35px)}
+    html:lang(zh) #purchaseCampaign .purchase-banner-copy>strong{white-space:nowrap}
   }
 }
