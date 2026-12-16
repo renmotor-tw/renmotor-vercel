@@ -1,0 +1,14 @@
+.homepage-preview .ren-mobile-social{display:none}
+@media(max-width:650px){
+  .homepage-preview .ren-language-root{display:flex;align-items:center;justify-content:flex-end;gap:7px;padding-inline:10px}
+  .homepage-preview .ren-mobile-social{display:flex;align-items:center;gap:3px;flex:none;margin-inline-end:auto}
+  .homepage-preview .ren-mobile-social .nav-icon{display:inline-flex;align-items:center;justify-content:center;width:35px;min-width:35px;height:36px;padding:0}
+  .homepage-preview .ren-mobile-social .ig-icon,.homepage-preview .ren-mobile-social .threads-icon{width:19px;height:19px}
+  .homepage-preview .ren-language-switch{flex-wrap:nowrap;gap:4px}
+  .homepage-preview .ren-language-switch button{white-space:nowrap}
+}
+@media(max-width:365px){
+  .homepage-preview .ren-language-root{gap:5px;padding-inline:7px}
+  .homepage-preview .ren-mobile-social .nav-icon{width:31px;min-width:31px}
+  .homepage-preview .ren-language-switch button{gap:4px;padding-inline:5px;font-size:11px}
+}
