@@ -1,0 +1,16 @@
+/* Visible saved/comparison entry and safe crops only for reviewed cover photos. */
+.homepage-preview .fit-social-menu-link{display:none}
+.homepage-preview .nav-actions #garageNav{display:inline-flex;align-items:center;justify-content:center;gap:4px;width:auto;min-width:0;white-space:nowrap;padding:0 7px;border-radius:8px}
+.homepage-preview #garageNav .fit-garage-label{font-size:12px;line-height:1.2}
+.homepage-preview #garageNav small{position:static;line-height:1}
+#garageQuickCompare{display:none!important}
+.homepage-preview #modalContent .garage-card-actions{max-width:350px}
+.fit-shared-rails .hp-photo .hp-subject{border-radius:8px}
+.fit-shared-rails .hp-photo.is-square-crop .hp-subject{width:100%;height:100%;object-fit:cover}
+@media(max-width:650px){
+ .homepage-preview .nav-actions>a.nav-icon{display:none}
+ .homepage-preview .fit-social-menu-link{display:inline-flex}
+ .homepage-preview .nav-actions #garageNav{min-height:44px;padding-inline:5px}
+ .homepage-preview .nav-actions #previewMenu,.homepage-preview .nav-actions #openFilters{width:34px;min-width:34px}
+ .homepage-preview .nav .brand{font-size:15px}
+}
