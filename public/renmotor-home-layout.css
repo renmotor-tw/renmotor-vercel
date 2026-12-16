@@ -252,3 +252,20 @@
 #inventory .preview-active-wrap{margin-bottom:12px}
 @media(max-width:720px){#quickFind .preview-finder{padding:16px}.preview-steps{grid-template-columns:1fr;gap:15px}.fit-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.preview-finder-actions>*{min-height:44px}.preview-active-filter{align-items:flex-start}.preview-active-filter .btn{flex:none;padding:9px}}
 @media(max-width:400px){#quickFind .preview-options button{min-height:40px;padding:7px 9px}#quickFind .preview-finder-actions>*{flex:1 0 auto}}
+
+/* One search input and one set of inventory filters inside the finder. */
+.finder-keyword{margin:2px 0 15px}
+.finder-search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.finder-search-row .btn{min-height:44px}
+.finder-advanced{margin:14px 0;background:#111810;border:1px solid #405736;border-radius:10px;padding:0 12px}
+.finder-advanced summary{display:list-item;min-height:44px;line-height:44px;padding:0 3px;color:#e4ff8b}
+.finder-advanced[open]{padding-bottom:12px}
+.finder-advanced .filter-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.finder-advanced .field-wide{grid-column:1/-1}
+@media(min-width:651px){
+  .ren-home-header .ren-social-brand{--ren-logo-width:44px;--ren-brand-gap:12px}
+  .ren-home-header .ren-social-brand .brand{gap:var(--ren-brand-gap)}
+  .ren-home-header .ren-social-links{margin-inline-start:calc(var(--ren-logo-width) + var(--ren-brand-gap));gap:8px}
+  .ren-home-header .ren-social-links .nav-icon{display:flex;justify-content:flex-start;align-items:center;padding-inline:0;width:30px;height:30px}
+  .ren-home-header .ren-social-links :is(.ig-icon,.threads-icon){width:19px;height:19px}
+}

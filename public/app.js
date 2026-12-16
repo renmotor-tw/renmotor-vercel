@@ -110,7 +110,6 @@ const confirmedWarrantyProducts = new Set([
 const brandLabels = new Map([...$('brandFilter').options].map(option => [option.value, option.text]));
 const filterIds = ['search', 'storeFilter', 'brandFilter', 'categoryFilter', 'warrantyFilter', 'sortFilter'];
 const filterForm = $('filterForm');
-const filterDrawer = $('filterDrawer');
 const filterToggle = $('openFilters');
 const inventoryCategoryButtons = new Map(
   [...document.querySelectorAll('button[data-inventory-category]')]
@@ -661,6 +660,7 @@ function refreshInventory() {
 function setInventoryCategory(category) {
   offersOnly = category === 'offers';
   activeFilters.warrantyFilter = offersOnly ? '' : category;
+  $('warrantyFilter').value=activeFilters.warrantyFilter;
   refreshInventory();
 }
 for (const [category, button] of inventoryCategoryButtons) {
@@ -677,38 +677,28 @@ $('clearInventoryCategory').addEventListener('click', () => {
   setInventoryCategory('');
   button?.focus({ preventScroll: true });
 });
-filterToggle.addEventListener('click', () => {
-  for (const id of filterIds) $(id).value = activeFilters[id];
-  filterDrawer.showModal();
-  filterToggle.setAttribute('aria-expanded', 'true');
+const finderFold=$('fitFold');
+filterToggle.addEventListener('click',()=>{
+  finderFold.open=true;
+  filterToggle.setAttribute('aria-expanded','true');
+  $('quickFind').scrollIntoView({block:'start'});
+  $('search').focus({preventScroll:true});
 });
-$('closeFilters').addEventListener('click', () => filterDrawer.close());
-$('search').addEventListener('keydown', event => {
-  if (event.key !== 'Escape') return;
-  event.preventDefault();
-  filterDrawer.close();
-});
-filterDrawer.addEventListener('click', event => {
-  if (event.target === filterDrawer && event.clientX < filterDrawer.getBoundingClientRect().left) filterDrawer.close();
-});
-filterDrawer.addEventListener('close', () => {
-  filterToggle.setAttribute('aria-expanded', 'false');
-  filterToggle.focus({ preventScroll: true });
-});
+finderFold.addEventListener('toggle',()=>filterToggle.setAttribute('aria-expanded',String(finderFold.open)));
+function paintAdvancedLabel(){
+  const lang=document.documentElement.lang.split('-')[0];
+  $('finderAdvancedLabel').textContent={en:'Advanced filters',vi:'Bộ lọc nâng cao'}[lang]||'進階篩選';
+}
+new MutationObserver(paintAdvancedLabel).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+paintAdvancedLabel();
 filterForm.addEventListener('submit', event => {
   event.preventDefault();
-  filterDrawer.close();
-  activeFilters = readFilters();
-  for(const [kind,id] of [['brand','brandFilter'],['category','categoryFilter'],['warranty','warrantyFilter']]) RenMotorOpsTracking.choice(kind,activeFilters[id]);
-  if(activeFilters.search.trim())RenMotorOpsTracking.choice('search','used');
-  refreshInventory();
-});
-$('resetBtn').addEventListener('click', () => {
-  filterForm.reset();
-  resetFinderState();
-  offersOnly = false;
-  activeFilters = readFilters();
-  refreshInventory();
+  activeFilters=readFilters();
+  for(const [kind,id] of [['brand','brandFilter'],['category','categoryFilter'],['warranty','warrantyFilter']])RenMotorOpsTracking.choice(kind,activeFilters[id]);
+  if(activeFilters.search)RenMotorOpsTracking.choice('search','used');
+  trackFinder('finder_results_view',{purpose:finderPurpose||'all',budget:finderBudget||'all'});
+  if(inventoryReady)render(true);
+  $('inventory').scrollIntoView();
 });
 function inventoryBrand(value, name, model) {
   const raw = String(value || '').normalize('NFKC').trim().toUpperCase();
@@ -881,11 +871,6 @@ for(const button of $('quickFind').querySelectorAll('[data-height-band]'))button
 for(const button of $('quickFind').querySelectorAll('[data-fit-group]'))button.addEventListener('click',()=>{
   fitGroup=button.dataset.fitGroup;if(inventoryReady)render(true);$('inventory').scrollIntoView();
 });
-$('previewApply').addEventListener('click',()=>{
-  trackFinder('finder_results_view',{purpose:finderPurpose||'all',budget:finderBudget||'all'});
-  if(inventoryReady)render(true);
-  $('inventory').scrollIntoView();
-});
 function clearFinder(scroll){
   resetFinderState();filterForm.reset();offersOnly=false;activeFilters=readFilters();
   if(inventoryReady)render(true);
@@ -899,12 +884,6 @@ $('previewLine').addEventListener('click',event=>{
   if(event.button!==0||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
   event.preventDefault();const message=finderMessage();
   lineInquiry.open({url:createLineChatUrl(message),message,profileUrl:LINE_URL,opener:event.currentTarget});
-});
-$('hp-search').addEventListener('submit',event=>{
-  event.preventDefault();const q=$('hp-query').value.trim();
-  $('search').value=q;activeFilters={...activeFilters,search:q};
-  if(q)RenMotorOpsTracking.choice('search','used');
-  refreshInventory();
 });
 
 $('pageSize').textContent = PAGE_SIZE;
