@@ -1,0 +1,3 @@
+/* Keep original photo pixels unscaled relative to one another; square only the outside composition. */
+.fit-shared-rails .hp-photo .hp-square-compose{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:8px;pointer-events:none}
+.fit-shared-rails .hp-photo.has-square-compose .hp-subject{opacity:0}
