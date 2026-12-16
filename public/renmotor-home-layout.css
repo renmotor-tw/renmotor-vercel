@@ -296,3 +296,6 @@
 #filterDrawer .finder-drawer-selects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;padding:3px 0 2px}
 #filterDrawer .finder-drawer-selects .field-wide{grid-column:1/-1}
 #filterDrawer #finderSmart :is(.preview-steps,.preview-fit,#fitFoldIntro){display:none}
+
+/* The Find button stays white; keep the shared keyboard focus outline. */
+.ren-home-header .nav-actions #openFilters{color:var(--text,#f4f4f4)}
