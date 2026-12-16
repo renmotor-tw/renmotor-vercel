@@ -435,7 +435,7 @@ function scheduleVehiclePreviewClose(event) {
 function setupVehiclePreviewTriggers() {
   for (const trigger of $('modalContent').querySelectorAll('[data-vehicle-preview]')) {
     trigger.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse' && trigger.dataset.vehiclePreview !== 'servicesPreview') showVehiclePreview(trigger);
+      if (event.pointerType === 'mouse') showVehiclePreview(trigger);
     });
     trigger.addEventListener('pointerleave', scheduleVehiclePreviewClose);
     trigger.addEventListener('click', event => {
