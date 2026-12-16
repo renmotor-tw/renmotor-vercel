@@ -1,0 +1,34 @@
+/* Localized gift title and benefit occupy separate rows; keep the cash banner unchanged. */
+@media(min-width:561px){
+  html:is(:lang(en),:lang(vi)) #purchaseCampaign-box>.purchase-banner{
+    grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:"icon copy action" "icon benefit action";
+    column-gap:clamp(10px,1.6vw,24px);
+    row-gap:6px;
+  }
+  html:is(:lang(en),:lang(vi)) #purchaseCampaign-box .purchase-ticket-icon{grid-area:icon}
+  html:is(:lang(en),:lang(vi)) #purchaseCampaign-box .purchase-banner-copy{grid-area:copy;min-width:0}
+  html:is(:lang(en),:lang(vi)) #purchaseCampaign-box .purchase-banner-amount{grid-area:benefit;column-gap:6px;row-gap:4px;min-width:0}
+  html:is(:lang(en),:lang(vi)) #purchaseCampaign-box :is(.purchase-banner-copy strong,.purchase-banner-amount strong){white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+  html:is(:lang(en),:lang(vi)) #purchaseCampaign-box .purchase-banner-action{grid-area:action;padding-inline-start:clamp(8px,1.2vw,20px)}
+}
+.ren-home-preview-header .ren-mobile-social,.ren-home-preview-header #homeMenuToggle{display:none}
+@media(max-width:650px){
+  .ren-home-preview-header .ren-language-root{display:flex;align-items:center;justify-content:flex-end;gap:7px;padding-inline:10px}
+  .ren-home-preview-header .ren-mobile-social{display:flex;align-items:center;gap:3px;flex:none;margin-inline-end:auto}
+  .ren-home-preview-header .ren-mobile-social .nav-icon{display:inline-flex;align-items:center;justify-content:center;width:35px;min-width:35px;height:36px;padding:0}
+  .ren-home-preview-header .ren-mobile-social :is(.ig-icon,.threads-icon){width:19px;height:19px}
+  .ren-home-preview-header .ren-language-switch{flex-wrap:nowrap;gap:4px}
+  .ren-home-preview-header .ren-language-switch button{white-space:nowrap}
+  .ren-home-preview-header .ren-social-links,.ren-home-preview-header:not(.home-menu-open) .navlinks{display:none}
+  .ren-home-preview-header #homeMenuToggle{display:grid;place-items:center;min-width:38px;width:38px;min-height:40px;padding:0;font-size:1.25rem}
+  .ren-home-preview-header.home-menu-open .navlinks{display:grid;grid-template-columns:minmax(0,1fr);gap:0;white-space:normal}
+  .ren-home-preview-header .navlinks a{width:100%}
+  .ren-home-preview-header .brand{gap:8px}
+}
+@media(max-width:365px){
+  .ren-home-preview-header .ren-language-root{gap:5px;padding-inline:7px}
+  .ren-home-preview-header .ren-mobile-social .nav-icon{width:31px;min-width:31px}
+  .ren-home-preview-header .ren-language-switch button{gap:4px;padding-inline:5px;font-size:11px}
+  .ren-home-preview-header .nav-actions :is(#homeMenuToggle,#openFilters,#garageNav){width:34px;min-width:34px;padding-inline:0}
+}
