@@ -53,5 +53,7 @@
   "smart-fit.js",
   "social.html",
   "store-names.js",
-  "styles.css"
+  "styles.css",
+  "vehicle-post.html",
+  "vehicle-post.js"
 ]
